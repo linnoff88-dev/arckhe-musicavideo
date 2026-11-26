@@ -62,7 +62,7 @@ def test_letra_final_e_lei(outdir, plano_ok, tmp_path):
     assert p["musica"]["letra"]["texto"] == arq.read_text(encoding="utf-8")
 
 
-# Até 2026-08-21 não havia como pedir outro idioma: pt-BR era chumbado no
+# Até 2026-08-21 nêo havia como pedir outro idioma: pt-BR era chumbado no
 # `setdefault` e repetido em inglês no prompt de estilo. Quem quisesse música em
 # inglês só podia escrever isso no texto livre e torcer.
 def test_idioma_pedido_manda(outdir, plano_ok):
@@ -76,9 +76,9 @@ def test_sem_idioma_continua_pt_br(outdir, plano_ok):
     assert p["musica"]["letra"]["idioma"] == "pt-BR"
 
 
-# Metade garantida não garante nada: quem CANTA é o provedor, e ele só lê o
+# Metade garantida nêo garante nada: quem CANTA é o provedor, e ele só lê o
 # `prompt_estilo`. O campo `letra.idioma` já era chumbado; a frase do estilo era
-# só instrução no prompt, e o modelo podia ignorá-la em silêncio.
+# só instruçêo no prompt, e o modelo podia ignorá-la em silêncio.
 def test_idioma_pedido_entra_no_prompt_estilo(outdir, plano_ok):
     p = gerar_plano("x", "s-estilo-idioma", {"idioma": "en-US"}, outdir,
                     chamar_llm=_fake_llm(plano_ok))
@@ -124,7 +124,7 @@ def test_idioma_pedido_vence_com_letra_do_usuario(outdir, plano_ok, tmp_path):
     assert p["musica"]["letra"]["idioma"] == "en-US"
 
 
-# O planejador tem que RECEBER o pedido, senão escreve a letra em português e
+# O planejador tem que RECEBER o pedido, senêo escreve a letra em português e
 # termina o prompt de estilo com "Lyrics in Brazilian Portuguese".
 def test_contexto_leva_o_idioma_ao_planejador(outdir):
     from src.planner import montar_contexto
@@ -133,12 +133,12 @@ def test_contexto_leva_o_idioma_ao_planejador(outdir):
     assert "Lyrics in en-US" in ctx
 
 
-# Portão, não aviso. Em 2026-08-21, com a Agnes fora do ar no meio de um clipe,
+# Portêo, nêo aviso. Em 2026-08-21, com a Agnes fora do ar no meio de um clipe,
 # um `--motor clipe=kling:...` "óbvio" queimou 105 créditos da conta do dono
-# antes de alguém perceber. Trocar para provedor que gasta é decisão dele.
-# `--flag=valor` e `--flag valor` são a mesma coisa. Antes só a segunda
+# antes de alguém perceber. Trocar para provedor que gasta é decisêo dele.
+# `--flag=valor` e `--flag valor` sêo a mesma coisa. Antes só a segunda
 # funcionava: `--idioma=en-US` sobrava nos argumentos livres e virava parte da
-# SOLICITAÇÃO — pedido de idioma virando letra de música, em silêncio.
+# SOLICITAÇêO — pedido de idioma virando letra de música, em silêncio.
 def test_flag_com_igual_e_com_espaco_sao_iguais():
     import shlex
     from src.planner import _parse_opts
@@ -148,8 +148,8 @@ def test_flag_com_igual_e_com_espaco_sao_iguais():
     assert com_igual == (['balada'], {'idioma': 'en-US', 'estilo': 'anthem-pop-rock'})
 
 
-# O `--motor` tem `=` no PRÓPRIO valor (`parte=provedor:modelo`): a divisão é no
-# primeiro `=`, senão a forma com igual comeria a parte.
+# O `--motor` tem `=` no PRÓPRIO valor (`parte=provedor:modelo`): a divisêo é no
+# primeiro `=`, senêo a forma com igual comeria a parte.
 def test_motor_com_igual_nao_perde_a_parte():
     import shlex
     from src.planner import _parse_opts
@@ -163,7 +163,7 @@ def test_faixa_pronta_nasce_pronta_e_ancora_a_duracao(outdir, plano_ok, tmp_path
     from src.estado import carregar_estado
     faixa = tmp_path / "minha.mp3"
     faixa.write_bytes(b"audio")
-    # 10s: a duração REAL da fixture, para a validação de cobertura (o clipe
+    # 10s: a duraçêo REAL da fixture, para a validaçêo de cobertura (o clipe
     # tem que cobrir a música) continuar valendo — é ela que o `--faixa-pronta`
     # passa a ancorar no arquivo em vez de num palpite de 180s.
     monkeypatch.setattr("src.planner.duracao_de", lambda a: 10)
@@ -176,14 +176,14 @@ def test_faixa_pronta_nasce_pronta_e_ancora_a_duracao(outdir, plano_ok, tmp_path
     assert e["partes"]["musica"]["artefato"] == "faixa-1.mp3"
     assert e["partes"]["musica"]["custo_real_usd"] == 0.0
     # O arquivo é COPIADO para dentro do slug — o original do usuário fica onde
-    # está, e o pacote/montagem não precisam saber de onde ele veio.
+    # está, e o pacote/montagem nêo precisam saber de onde ele veio.
     assert (outdir / "s-pronta" / "faixa-1.mp3").exists()
     assert faixa.exists()
 
 
 def test_faixa_pronta_inexistente_erra_claro(outdir, plano_ok):
     import pytest as _p
-    with _p.raises(ValueError, match="não encontrada"):
+    with _p.raises(ValueError, match="nêo encontrada"):
         gerar_plano("x", "s-sem-faixa", {"faixa_pronta": "/nao/existe.mp3"},
                     outdir, chamar_llm=_fake_llm(plano_ok))
 
@@ -200,7 +200,7 @@ def test_motor_pago_exige_autorizacao():
     from src.planner import exigir_autorizacao_de_motor
     import pytest as _p
     for motor in ("kling:kling-v2_5", "fal:kling-v3-turbo", "kie:suno-v4.5"):
-        with _p.raises(ValueError, match="sem autorização"):
+        with _p.raises(ValueError, match="sem autorizaçêo"):
             exigir_autorizacao_de_motor({"motor": {"clipe": motor}})
 
 
@@ -210,8 +210,8 @@ def test_motor_pago_passa_com_autorizacao():
                                  "autorizo_pago": True})
 
 
-# Os DEFAULTS do plano não são afetados: a música nasce em kie e isso é sabido.
-# O portão é sobre TROCAR de motor na linha de comando.
+# Os DEFAULTS do plano nêo sêo afetados: a música nasce em kie e isso é sabido.
+# O portêo é sobre TROCAR de motor na linha de comando.
 def test_motor_gratis_e_plano_sem_motor_passam(outdir, plano_ok):
     from src.planner import exigir_autorizacao_de_motor
     exigir_autorizacao_de_motor({})
@@ -234,15 +234,15 @@ def test_slug_existente_sem_forca_erra(outdir, plano_ok):
 
 
 def test_render_md_mostra_indisponivel(plano_ok):
-    md = render_plano_md(plano_ok, {"kie": (False, "kie: indisponível — KIE_API_KEY não encontrada")})
+    md = render_plano_md(plano_ok, {"kie": (False, "kie: indisponível — KIE_API_KEY nêo encontrada")})
     assert "indisponível" in md and "KIE_API_KEY" in md
 
 
 # O PLANO.md tem que sair mesmo quando `musica.estrutura` vem como lista de
-# dicts. O esquema só exige lista, e o planejador é livre para detalhar a seção
+# dicts. O esquema só exige lista, e o planejador é livre para detalhar a seçêo
 # com tempos — foi o que o Fable devolveu no MVD#87 (2026-08-21), e o
 # `' · '.join` estourou TypeError DEPOIS de gravar o plano.json: trabalho caro
-# feito, fase falhada na formatação, duas tentativas queimadas.
+# feito, fase falhada na formataçêo, duas tentativas queimadas.
 def test_render_md_aceita_estrutura_detalhada(plano_ok):
     plano = dict(plano_ok)
     plano["musica"] = dict(plano_ok["musica"])
@@ -260,7 +260,7 @@ def test_render_md_continua_aceitando_estrutura_simples(plano_ok):
 
 
 def test_clipe_mais_curto_que_a_musica_e_rejeitado(outdir, plano_ok):
-    """Clipe que não cobre a faixa vira vídeo em loop — não é um clipe."""
+    """Clipe que nêo cobre a faixa vira vídeo em loop — nêo é um clipe."""
     from src.planner import cobertura_do_clipe
     plano_ok["musica"]["params"]["duracao_s"] = 180      # 3 min de música...
     assert cobertura_do_clipe(plano_ok)                   # ...com 10s de decupagem
@@ -281,7 +281,7 @@ def test_contexto_pede_a_musica_inteira(outdir):
 
 
 def test_contexto_injeta_referencias_do_analisevideo(outdir, tmp_path, monkeypatch):
-    """O planejamento visual deve se apoiar em vídeo medido, não só nos templates."""
+    """O planejamento visual deve se apoiar em vídeo medido, nêo só nos templates."""
     import json as _json
     from src.planner import montar_contexto
     b = tmp_path / "av"
@@ -302,7 +302,7 @@ def test_contexto_sem_banco_de_referencias_nao_quebra(outdir, tmp_path, monkeypa
     from src.planner import montar_contexto
     monkeypatch.setenv("MUSICAVIDEO_ANALISEVIDEO", str(tmp_path / "vazio"))
     ctx = montar_contexto("rock", {}, outdir)
-    assert "REFERÊNCIAS VISUAIS MEDIDAS" not in ctx and "SOLICITAÇÃO" in ctx
+    assert "REFERÊNCIAS VISUAIS MEDIDAS" not in ctx and "SOLICITAÇêO" in ctx
 
 
 def test_contexto_pede_o_plano_b_de_cada_shot(outdir):
@@ -312,14 +312,14 @@ def test_contexto_pede_o_plano_b_de_cada_shot(outdir):
 
 
 def test_parse_opts_le_versao_e_tagline():
-    """Flag com VALOR que o parser não conhece vira argumento LIVRE em silêncio —
-    e no `arte` o valor caía na posição do título: `--versao 1` renomeava a
+    """Flag com VALOR que o parser nêo conhece vira argumento LIVRE em silêncio —
+    e no `arte` o valor caía na posiçêo do título: `--versao 1` renomeava a
     música para "1". Mesmo defeito que o `--idioma=en-US` teve em 2026-08-21."""
     from src.planner import _parse_opts
-    livres, opts = _parse_opts(["slug", "--versao", "2", "--tagline", "o mar não espera"])
+    livres, opts = _parse_opts(["slug", "--versao", "2", "--tagline", "o mar nêo espera"])
     assert livres == ["slug"]
     assert opts["versao"] == "2"
-    assert opts["tagline"] == "o mar não espera"
+    assert opts["tagline"] == "o mar nêo espera"
     assert _parse_opts(["slug", "--versao=2"])[1]["versao"] == "2"
 
 
@@ -330,7 +330,7 @@ def test_ritmo_auto_e_o_default_e_manda_o_planejador_decidir():
     assert _ritmo({}) == "auto"
     txt = _instrucao_ritmo({})
     assert "você decide" in txt and "REFERÊNCIAS MEDIDAS" in txt
-    assert media_shot_s({}) == 5          # auto dimensiona pelo padrão
+    assert media_shot_s({}) == 5          # auto dimensiona pelo padrêo
 
 
 def test_ritmo_dinamico_pede_mais_shots_que_o_calmo():
@@ -357,7 +357,7 @@ def test_ritmo_invalido_cai_no_auto_sem_quebrar():
 def test_todo_ritmo_proibe_duracao_parelha():
     from src.planner import _instrucao_ritmo, RITMOS
     for nome in RITMOS:
-        assert "NÃO é parelha" in _instrucao_ritmo({"ritmo": nome})
+        assert "NêO é parelha" in _instrucao_ritmo({"ritmo": nome})
 
 
 def test_flag_ritmo_e_lida():
@@ -367,8 +367,8 @@ def test_flag_ritmo_e_lida():
 
 
 def test_contexto_proibe_descrever_a_boca_cantando(tmp_path):
-    """O gerador não ouve a faixa: boca aberta vira careta parada, e boca em
-    movimento vira mímica que não bate com som nenhum (MVD 'Stay')."""
+    """O gerador nêo ouve a faixa: boca aberta vira careta parada, e boca em
+    movimento vira mímica que nêo bate com som nenhum (MVD 'Stay')."""
     from src.planner import montar_contexto
     ctx = montar_contexto("balada sobre recomeço", {}, tmp_path)
     assert "NUNCA descreva a boca" in ctx
@@ -399,13 +399,13 @@ def test_capa_manda_variar_o_olhar(tmp_path):
     ctx = montar_contexto("balada pop", {}, tmp_path)
     assert "CAPA — o olhar VARIA" in ctx
     for proibido in ("chin raised", "chin lifted", "head tilted back", "eyes closed"):
-        assert proibido in ctx          # citados como o que NÃO repetir
+        assert proibido in ctx          # citados como o que NêO repetir
     assert "capa SEM pessoa nenhuma" in ctx
 
 
 def test_chamar_fable_timeout_vira_runtime_error(monkeypatch):
     """MVD#132: o `claude -p` pendurou 900 s e o `TimeoutExpired` subiu como
-    traceback — `cmd_plano` só pega ValueError/RuntimeError, então o job morria
+    traceback — `cmd_plano` só pega ValueError/RuntimeError, entêo o job morria
     com "saiu com código 1" sem dizer o motivo. Tem que virar RuntimeError."""
     import subprocess
 
@@ -423,7 +423,7 @@ def test_o_numero_mvd_nasce_com_a_producao(outdir, plano_ok):
     """O bot manda `--mvd {{ref}}` (`MVD146`) e o estado já nasce numerado.
 
     Antes o número só chegava num `reindex` posterior — até lá o painel e a
-    vitrine mostravam a produção sem identificação, e quem numerava depois tinha
+    vitrine mostravam a produçêo sem identificaçêo, e quem numerava depois tinha
     de adivinhar de qual fluxo a pasta veio.
     """
     plano = gerar_plano("uma cantora sertaneja", None, {"mvd": "MVD146"}, outdir,
@@ -435,7 +435,7 @@ def test_o_numero_mvd_nasce_com_a_producao(outdir, plano_ok):
 
 
 def test_sem_mvd_a_producao_nasce_sem_numero(outdir, plano_ok):
-    """Rodado à mão, sem o bot: continua sendo o `reindex` que numera."""
+    """Rodado à mêo, sem o bot: continua sendo o `reindex` que numera."""
     plano = gerar_plano("uma cantora sertaneja", None, {}, outdir,
                         chamar_llm=_fake_llm(plano_ok))
     est = json.loads((outdir / plano["slug"] / "estado.json").read_text(encoding="utf-8"))
@@ -479,9 +479,9 @@ def test_faixa_pronta_erra_com_recado_util(tmp_path):
     import pytest
     from src.planner import resolver_faixa_pronta as R
     base = _acervo(tmp_path)
-    with pytest.raises(ValueError, match="não achei"):
+    with pytest.raises(ValueError, match="nêo achei"):
         R("MVD#999:1", base)
-    with pytest.raises(ValueError, match="não tem faixa-9"):
+    with pytest.raises(ValueError, match="nêo tem faixa-9"):
         R("MVD#125:9", base)
 
 

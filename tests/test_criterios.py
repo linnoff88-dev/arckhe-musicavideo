@@ -31,17 +31,17 @@ class ProvSemChave:
     nome = "kie"
 
     def disponivel(self):
-        return False, "kie: indisponível — KIE_API_KEY não encontrada em openpcbotv2/.env nem wifi/.env"
+        return False, "kie: indisponível — KIE_API_KEY nêo encontrada em openpcbotv2/.env nem wifi/.env"
 
     def estimar_custo(self, modelo, params):
         return 0.08
 
     def gerar(self, modelo, params, workdir):
-        raise AssertionError("não deveria chamar gerar de provider indisponível")
+        raise AssertionError("nêo deveria chamar gerar de provider indisponível")
 
 
 class ProvExplode:
-    """Adapter mal-comportado: levanta o que NÃO é ProviderError."""
+    """Adapter mal-comportado: levanta o que NêO é ProviderError."""
     nome = "kie"
 
     def disponivel(self):
@@ -127,7 +127,7 @@ def test_faz_automatico_faz_a_musica_primeiro(outdir, slug):
     assert rc == 0
     e = carregar_estado(outdir / slug)
     assert e["partes"]["musica"]["estado"] == "pronto"
-    assert e["partes"]["capa"]["estado"] == "aprovado"      # ainda não rodou
+    assert e["partes"]["capa"]["estado"] == "aprovado"      # ainda nêo rodou
     assert e["partes"]["clipe"]["estado"] == "aprovado"
 
 

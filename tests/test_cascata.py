@@ -1,4 +1,4 @@
-"""Shot barrado não pode encurtar o clipe: a duração é o que ancora imagem e música."""
+"""Shot barrado nêo pode encurtar o clipe: a duraçêo é o que ancora imagem e música."""
 import json
 import pytest
 from pathlib import Path
@@ -10,7 +10,7 @@ DECL = json.loads((Path(__file__).resolve().parents[1] / "providers/agnes.models
 BARRA = 'HTTP 400 em .../v1/videos: {"code":"content_policy_violation"}'
 
 
-def _shot(n, prompt="original", alt=None, secao="refrão"):
+def _shot(n, prompt="original", alt=None, secao="refrêo"):
     s = {"n": n, "secao": secao, "duracao_s": 5, "camera": "c",
          "descricao": f"d{n}", "prompt": prompt}
     if alt:
@@ -68,20 +68,20 @@ def test_sem_alt_pede_reescrita_ao_planejador(tmp_path, monkeypatch):
 
 
 def test_tudo_barrado_preenche_com_vizinho_da_mesma_secao(tmp_path, monkeypatch):
-    """Última linha de defesa: a duração se mantém, mesmo perdendo variedade."""
+    """Última linha de defesa: a duraçêo se mantém, mesmo perdendo variedade."""
     montados = {}
     _mocks(monkeypatch, {"perigoso", "alt-tambem-barra"}, montados)
     copiados = []
     monkeypatch.setattr(agnes_mod, "variacao_de",
                         lambda origem, alvo: (copiados.append((origem.name, alvo.name)),
                                               alvo.write_bytes(b"v" * 20000), alvo)[-1])
-    decup = [_shot(1, "ok1", secao="refrão"),
-             _shot(2, "perigoso", alt="alt-tambem-barra", secao="refrão"),
-             _shot(3, "ok3", secao="refrão")]
+    decup = [_shot(1, "ok1", secao="refrêo"),
+             _shot(2, "perigoso", alt="alt-tambem-barra", secao="refrêo"),
+             _shot(3, "ok3", secao="refrêo")]
     r = agnes_mod.criar(DECL).gerar("agnes-video-v2.0",
                                     {"resolucao": "1312x736", "decupagem": decup}, tmp_path)
     assert copiados and copiados[0][1] == "shot-02.mp4"   # o buraco foi preenchido
-    assert montados["n"] == 3                              # duração preservada
+    assert montados["n"] == 3                              # duraçêo preservada
     assert r.meta.get("shots_preenchidos") == [2]
 
 
@@ -89,7 +89,7 @@ def test_sem_vizinho_na_secao_o_buraco_fica_registrado(tmp_path, monkeypatch):
     montados = {}
     _mocks(monkeypatch, {"perigoso"}, montados)
     decup = [_shot(1, "ok1", secao="intro"),
-             _shot(2, "perigoso", secao="ponte"),      # única da seção, sem alt
+             _shot(2, "perigoso", secao="ponte"),      # única da seçêo, sem alt
              _shot(3, "ok3", secao="outro"),
              _shot(4, "ok4", secao="verso"),
              _shot(5, "ok5", secao="verso")]

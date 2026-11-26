@@ -6,7 +6,7 @@ Os primeiros testes foram feitos em 09 e 10/10/2026, na música **Stay** (`~/pro
 
 ## Por que pelo site
 
-- A CLI `kling` e o MCP não aceitam áudio de entrada: não têm lip-sync nem avatar.
+- A CLI `kling` e o MCP nêo aceitam áudio de entrada: nêo têm lip-sync nem avatar.
 - O Lip Sync existe só no site: `https://kling.ai/app/lip-sync/new`. O Avatar fica em `/app/ai-human/new`.
 - Ele roda pela assinatura (créditos da conta), por meio de um Chromium com o login do Nei. Nenhuma API é usada.
 
@@ -17,14 +17,14 @@ O perfil `~/.cache/inemaccbot/perfil-kling` já está logado (login feito pelo N
 Antes de subir, confira se a porta 9333 está livre com `ss -ltn | grep 9333`. Depois:
 
 ```bash
-rm -f ~/.cache/inemaccbot/perfil-kling/Singleton{Lock,Cookie,Socket}   # se sobrou trava de execução anterior
+rm -f ~/.cache/inemaccbot/perfil-kling/Singleton{Lock,Cookie,Socket}   # se sobrou trava de execuçêo anterior
 DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome --no-sandbox \
   --user-data-dir=$HOME/.cache/inemaccbot/perfil-kling --remote-debugging-port=9333 \
   --password-store=basic --no-first-run --no-default-browser-check --window-size=1400,950 \
   https://kling.ai/app/lip-sync/new >/dev/null 2>&1 &
 ```
 
-- Sem `--password-store=basic` o Chromium fica parado e não abre a porta.
+- Sem `--password-store=basic` o Chromium fica parado e nêo abre a porta.
 - A tela `:99` (Xvfb do `explicavideos-display`) funciona. A janela no RDP (`:10`) deixou de renderizar screenshots.
 - `node docs/lipsync-kling/kling_shot.mjs /tmp/x.png` tira uma foto da aba, para conferir.
 - Se o login vencer, abra a janela na tela do Nei e peça a ele que entre na conta.
@@ -40,13 +40,13 @@ DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome
      ~/projetos/inemavox/venv/bin/python docs/lipsync-kling/sep_vocals.py faixa.mp3 vocals.wav inst.wav
    ```
 
-   - O demucs 4.1.0 exige `sphn`, que não compila nesta máquina. Use a 4.0.1.
+   - O demucs 4.1.0 exige `sphn`, que nêo compila nesta máquina. Use a 4.0.1.
    - O `sep_vocals.py` grava com soundfile, porque o torchaudio pede torchcodec.
-   - Não use `python -I`: ele ignora o PYTHONPATH.
+   - Nêo use `python -I`: ele ignora o PYTHONPATH.
 
 2. **Achar os cortes reais do clipe montado.**
 
-   O `clipe.mp4` NÃO segue as 20 tomadas de 10 s do `plano.json`. Ele segue a montagem do `ritmo-44.json`: 44 cortes de 2 a 12 s, e a mesma tomada volta várias vezes.
+   O `clipe.mp4` NêO segue as 20 tomadas de 10 s do `plano.json`. Ele segue a montagem do `ritmo-44.json`: 44 cortes de 2 a 12 s, e a mesma tomada volta várias vezes.
 
    ```bash
    ffmpeg -i clipe.mp4 -vf "select='gt(scene,0.12)',showinfo" -an -f null - 2>&1 | grep -o "pts_time:[0-9.]*"
@@ -63,13 +63,13 @@ DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome
    bash docs/lipsync-kling/cortar.sh clipe.mp4 vocals.wav <dir> 0:2 2:12 21:29 ...
    ```
 
-4. **Enviar ao Kling.** O script confere o custo mostrado no botão antes de clicar:
+4. **Enviar ao Kling.** O script confere o custo mostrado no botêo antes de clicar:
 
    ```bash
    node docs/lipsync-kling/kling_lote.mjs <dir> 05:5 06:5 08:10 ...   # nn:custo esperado
    ```
 
-   - Se o custo for diferente do esperado ou o áudio não aparecer, o script pula o trecho e não cobra nada. O registro fica em `<dir>/lote.log`.
+   - Se o custo for diferente do esperado ou o áudio nêo aparecer, o script pula o trecho e nêo cobra nada. O registro fica em `<dir>/lote.log`.
    - O Kling mostra o aviso "audio longer than the video", e o script clica em Proceed.
    - Se o áudio demorar a subir, o trecho é pulado: reenvie só ele.
 
@@ -107,10 +107,10 @@ DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome
 |---|---|---|---|
 | 01 | 0:00–0:02 | close de abertura | **falta** (5 cr) |
 | 02 | 0:02–0:12 | plano médio no teatro | feito (mudança discreta, rosto pequeno) |
-| 03 | 0:21–0:29 | palco, mãos nas poltronas | feito |
-| 04 | 0:37–0:45 | palco, mãos nas poltronas | feito |
-| 05–07 | 0:45–0:48, 0:51–0:54, 0:57–1:00 | closes do refrão | feito (melhor resultado) |
-| 08 | 1:03–1:10 | close do refrão | feito |
+| 03 | 0:21–0:29 | palco, mêos nas poltronas | feito |
+| 04 | 0:37–0:45 | palco, mêos nas poltronas | feito |
+| 05–07 | 0:45–0:48, 0:51–0:54, 0:57–1:00 | closes do refrêo | feito (melhor resultado) |
+| 08 | 1:03–1:10 | close do refrêo | feito |
 | 09–12 | 1:35–1:38, 1:44–1:47, 1:53–1:56, 2:02–2:05 | close vestido dourado | feito |
 | 13 | 2:05–2:15 | plano médio no teatro | feito |
 | 14 | 2:29–2:32 | aeroporto, de frente | **falta** (5 cr) |
@@ -120,21 +120,21 @@ DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome
 | 18 | 2:53–2:56 | aeroporto | **falta** (5 cr) |
 | 19 | 3:04–3:08 | igreja | **falta** (5 cr) |
 
-Os cortes dos 19 trechos (vídeo e voz) foram feitos na pasta temporária da sessão. Para os 7 que faltam, refaça com `cortar.sh` usando os mesmos tempos e os números 01 e 14–19.
+Os cortes dos 19 trechos (vídeo e voz) foram feitos na pasta temporária da sessêo. Para os 7 que faltam, refaça com `cortar.sh` usando os mesmos tempos e os números 01 e 14–19.
 
 Arquivos:
 
 - `stay-kling/lipsync-v2/stay-clipe-lipsync.mp4`: clipe inteiro com os 12 trechos. Enviado ao bot v3.
 - `stay-kling/lipsync-v2/ks02–ks13.mp4`: trechos devolvidos pelo Kling, mais `segs.txt` e `qcheck.jpg`.
-- `stay-kling/lipsync-teste/`: o 1º teste (cenas 1 e 6 cortadas das tomadas cruas). Foi encaixado no lugar errado; serve só para comparação.
+- `stay-kling/lipsync-teste/`: o 1º teste (cenas 1 e 6 cortadas das tomadas cruas). Foi encaixado no lugar errado; serve só para comparaçêo.
 - `stay-kling/lipsync-teste/stay-voz-isolada.wav`: a voz da música inteira.
 
 ## O que aprendemos
 
-- **Cortar do clipe montado, não das tomadas do plano.** No 1º teste o encaixe caiu em cortes errados.
+- **Cortar do clipe montado, nêo das tomadas do plano.** No 1º teste o encaixe caiu em cortes errados.
 - **Funciona melhor em close ou plano médio**, com a boca visível. Com o rosto pequeno no quadro, a mudança é pequena.
-- Se a tomada original estiver com a boca escancarada o tempo todo, o Kling não fecha a boca no silêncio. Foi o caso da cena 1 do teste.
-- **Botões do site só respondem a clique de mouse** (coordenada ou `getBoundingClientRect`), não a `click()` do DOM.
+- Se a tomada original estiver com a boca escancarada o tempo todo, o Kling nêo fecha a boca no silêncio. Foi o caso da cena 1 do teste.
+- **Botões do site só respondem a clique de mouse** (coordenada ou `getBoundingClientRect`), nêo a `click()` do DOM.
 - **Upload pelo input de arquivo:**
   - vídeo em `input[accept='.mp4,.mov']`;
   - áudio em `input[accept='.wav,.aac,.ogg,.flac,.mp3,.m4a']`.
@@ -143,5 +143,5 @@ Arquivos:
 
 - Fazer os 7 trechos que faltam (~35 créditos).
 - Comparar com o Avatar do Kling (`/app/ai-human/new`) nos closes.
-- Testar sem a marca: o histórico tem `downloadInfo.fileTypes[].watermark` e a configuração fica no site.
+- Testar sem a marca: o histórico tem `downloadInfo.fileTypes[].watermark` e a configuraçêo fica no site.
 - Levar o fluxo para outra música do musicavideo cantada em inglês.

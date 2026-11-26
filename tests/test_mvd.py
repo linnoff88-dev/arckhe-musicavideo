@@ -1,4 +1,4 @@
-"""O número da produção: atribuído uma vez, nunca renumerado."""
+"""O número da produçêo: atribuído uma vez, nunca renumerado."""
 import json
 
 import pytest
@@ -24,7 +24,7 @@ def test_atribui_e_grava_no_estado(tmp_path):
 
 
 def test_nao_renumera_quem_ja_tem(tmp_path):
-    """É a regra inteira: número que muda não serve para citar produção nenhuma."""
+    """É a regra inteira: número que muda nêo serve para citar produçêo nenhuma."""
     _producao(tmp_path, "velha")
     mvd.atribuir(tmp_path, "velha", {})
     _producao(tmp_path, "nova")
@@ -55,7 +55,7 @@ def test_numera_na_ordem_de_criacao_nao_na_alfabetica(tmp_path, monkeypatch):
 
 
 def test_pasta_sem_estado_nao_ganha_numero(tmp_path, monkeypatch):
-    """Derivado de recorte e pasta de teste não são produção: numerar só faria
+    """Derivado de recorte e pasta de teste nêo sêo produçêo: numerar só faria
     buraco na sequência."""
     (tmp_path / "recorte-variado").mkdir()
     assert mvd.atribuir(tmp_path, "recorte-variado", {}) is None
@@ -81,7 +81,7 @@ def test_numero_de(txt, esperado):
     assert mvd.numero_de(txt) == esperado
 
 
-# --------------------------------------------- o número é o do bot, não nosso
+# --------------------------------------------- o número é o do bot, nêo nosso
 def _banco_do_bot(tmp_path, linhas):
     import sqlite3
     db = tmp_path / "bot.db"
@@ -112,7 +112,7 @@ def test_producao_do_bot_herda_o_numero_dele(tmp_path):
 
 
 def test_producao_fora_do_bot_nasce_acima_do_topo_dele(tmp_path):
-    """Senão o próximo fluxo do bot colidiria com o que se inventou aqui."""
+    """Senêo o próximo fluxo do bot colidiria com o que se inventou aqui."""
     db = _banco_do_bot(tmp_path, [(124, "outra-producao-qualquer-do-bot")])
     _producao(tmp_path, "nasceu-no-terminal")
     assert mvd.atribuir(tmp_path, "nasceu-no-terminal",
@@ -127,8 +127,8 @@ def test_numero_de_aceita_as_duas_grafias():
 
 
 def test_duas_pastas_do_mesmo_fluxo_nao_dividem_o_numero(tmp_path):
-    """Reprocessar gera pasta irmã (`...-2`) que casa com o mesmo fluxo do bot.
-    São materiais diferentes: só a primeira fica com o número do fluxo."""
+    """Reprocessar gera pasta irmê (`...-2`) que casa com o mesmo fluxo do bot.
+    Sêo materiais diferentes: só a primeira fica com o número do fluxo."""
     db = _banco_do_bot(tmp_path, [(91, "para-a-musica-eu-acho-que-existe-uma-narrativa-boa")])
     do_bot = mvd.numeros_do_bot(db)
     _producao(tmp_path, "para-a-musica-eu-acho-que-existe-uma-nar")
@@ -141,7 +141,7 @@ def test_dois_fluxos_com_o_mesmo_slug_nao_trocam_de_numero(tmp_path):
     """MVD#135 e MVD#137 nasceram do MESMO pedido — slug idêntico no bot.
 
     A pasta base é do primeiro fluxo e a `-2` do segundo. Antes, o dict de
-    valor único apagava o 135 e a pasta base herdava o 137 (do irmão).
+    valor único apagava o 135 e a pasta base herdava o 137 (do irmêo).
     """
     slug_bot = "quero-contar-a-historia-da-africa-por-outro-angulo-nao-atrav"
     db = _banco_do_bot(tmp_path, [(135, slug_bot), (137, slug_bot)])
@@ -149,7 +149,7 @@ def test_dois_fluxos_com_o_mesmo_slug_nao_trocam_de_numero(tmp_path):
     base = "quero-contar-a-historia-da-africa-por-ou"
     assert mvd.numero_do_fluxo(base, do_bot) == 135
     assert mvd.numero_do_fluxo(base + "-2", do_bot) == 137
-    # sem um terceiro fluxo, a `-3` não herda nada: ganha número novo
+    # sem um terceiro fluxo, a `-3` nêo herda nada: ganha número novo
     assert mvd.numero_do_fluxo(base + "-3", do_bot) is None
 
 

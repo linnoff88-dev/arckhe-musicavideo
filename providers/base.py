@@ -58,7 +58,7 @@ def ler_env_chave(nomes: list[str]) -> str | None:
 
 
 def motivo_indisponivel(nomes: list[str]) -> str:
-    return f"{'/'.join(nomes)} não encontrada em openpcbotv2/.env nem wifi/.env"
+    return f"{'/'.join(nomes)} nêo encontrada em openpcbotv2/.env nem wifi/.env"
 
 
 def http_json(url: str, metodo: str = "GET", corpo: dict | None = None,
@@ -81,10 +81,10 @@ def http_json(url: str, metodo: str = "GET", corpo: dict | None = None,
                 continue
             raise ProviderError(f"rede indisponível em {url}: {e.reason}") from e
         except TimeoutError as e:
-            # TIMEOUT DE LEITURA NÃO É FALHA — é o provedor engasgado. O
-            # `urlopen` embrulha timeout de CONEXÃO em URLError, mas o de
+            # TIMEOUT DE LEITURA NêO É FALHA — é o provedor engasgado. O
+            # `urlopen` embrulha timeout de CONEXêO em URLError, mas o de
             # LEITURA (conectou, e ficou >timeout sem devolver byte) sobe como
-            # `TimeoutError` cru, que não era pego aqui nem no adaptador, e
+            # `TimeoutError` cru, que nêo era pego aqui nem no adaptador, e
             # derrubava o clipe com música e capa já pagas. Custou MVD#103,
             # #119, #122 (ago/2026) e #174, #175 (2026-09-13) — a Agnes engasga
             # de vez em quando por minutos e volta sozinha.
@@ -101,8 +101,8 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) musicavideo/1.0"
 def baixar(url: str, destino: Path, timeout: int = 300, tentativas: int = 3) -> Path:
     """Baixa NA HORA (URLs de provedores expiram).
 
-    O User-Agent não é enfeite: o CDN do Suno (tempfile.aiquickdraw.com)
-    responde 403 ao UA padrão do urllib.
+    O User-Agent nêo é enfeite: o CDN do Suno (tempfile.aiquickdraw.com)
+    responde 403 ao UA padrêo do urllib.
     """
     destino.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -112,7 +112,7 @@ def baixar(url: str, destino: Path, timeout: int = 300, tentativas: int = 3) -> 
                 destino.write_bytes(r.read())
             return destino
         except (TimeoutError, urllib.error.URLError) as e:
-            # mesma proteção do `http_json`: CDN engasgado se repete, não aborta
+            # mesma proteçêo do `http_json`: CDN engasgado se repete, nêo aborta
             if i < tentativas - 1:
                 time.sleep(2 ** (i + 1))
                 continue
@@ -133,13 +133,13 @@ def gravar_raw(workdir: Path, nome: str, payload: dict) -> None:
 # TRADUZIR O TEXTO TAMBÉM É PAPEL DO ADAPTADOR.
 #
 # O plano nasce antes de se saber qual motor vai rodar — é o que já vale para
-# resolução e duração, traduzidas em cada provider. O TEXTO do prompt era a
-# exceção: saía do planejador e ia byte por byte para qualquer API.
+# resoluçêo e duraçêo, traduzidas em cada provider. O TEXTO do prompt era a
+# exceçêo: saía do planejador e ia byte por byte para qualquer API.
 #
 # Só que ele nunca foi neutro. Sai em inglês porque a Agnes recusa português
 # com 400; termina em "cinematic 24fps" porque o v2.0 tem `frame_rate` (o 2.5
 # recusa esse campo); e carrega defesas contra defeitos medidos NO v2.0. Trocar
-# de motor mantinha a redação escrita para o motor antigo.
+# de motor mantinha a redaçêo escrita para o motor antigo.
 #
 # Aqui cada modelo declara, no seu `.models.json`, o que fazer com o texto:
 #
@@ -147,15 +147,15 @@ def gravar_raw(workdir: Path, nome: str, payload: dict) -> None:
 #
 # Sem bloco `prompt` o texto passa intacto — que é o comportamento de sempre,
 # e é de propósito o default.
-PT_MARCADORES = (" que ", " para ", " uma ", " com ", " dos ", " nas ", "ção ", "ções ")
+PT_MARCADORES = (" que ", " para ", " uma ", " com ", " dos ", " nas ", "çêo ", "ções ")
 
 
 def parece_portugues(texto: str) -> bool:
-    """Heurística de palavra funcional — NÃO é detecção de idioma.
+    """Heurística de palavra funcional — NêO é detecçêo de idioma.
 
     Só existe para transformar um 400 mudo em erro que fala: prompt em
     português morre na Agnes como `HTTP 400`, que o `_barrou()` lê como filtro
-    de conteúdo, e o shot aparece no log como "BARRADO". Acento não serve de
+    de conteúdo, e o shot aparece no log como "BARRADO". Acento nêo serve de
     sinal (nome próprio tem acento e passa) — por isso, palavra funcional.
     """
     t = f" {(texto or '').lower()} "
@@ -189,7 +189,7 @@ def adaptar_prompt(regras: dict | None, prompt: str) -> str:
 
 
 def regras_de_prompt(decl: dict, modelo: str) -> dict:
-    """O bloco `prompt` do modelo no `.models.json` (vazio se não houver)."""
+    """O bloco `prompt` do modelo no `.models.json` (vazio se nêo houver)."""
     for m in decl.get("modelos") or []:
         if m.get("id") == modelo:
             return m.get("prompt") or {}

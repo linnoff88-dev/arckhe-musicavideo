@@ -72,7 +72,7 @@ def test_first_success_ignora_faixa_sem_audiourl(tmp_path, monkeypatch):
     """FIRST_SUCCESS traz faixa ainda sem audioUrl — usar só a que tem áudio.
 
     Aqui a segunda NUNCA chega: passado o tempo de espera, entrega-se a que
-    existe. Segurar a produção inteira por causa da irmã atrasada seria pior.
+    existe. Segurar a produçêo inteira por causa da irmê atrasada seria pior.
     """
     monkeypatch.setattr(kie_mod, "ESPERA_SEGUNDA_S", 0)
     baixados = []
@@ -96,7 +96,7 @@ def test_first_success_ignora_faixa_sem_audiourl(tmp_path, monkeypatch):
 
 
 def test_retry_reaproveita_geracao_ja_paga(tmp_path, monkeypatch):
-    """Falha pós-geração (ex.: 403 no download) não deve pagar de novo."""
+    """Falha pós-geraçêo (ex.: 403 no download) nêo deve pagar de novo."""
     posts = []
     (tmp_path / "raw").mkdir()
     (tmp_path / "raw" / "kie-generate.json").write_text(json.dumps({"taskId": "TJA"}))
@@ -114,7 +114,7 @@ def test_retry_reaproveita_geracao_ja_paga(tmp_path, monkeypatch):
     monkeypatch.setattr(kie_mod, "ler_env_chave", lambda n: "k")
     r = kie_mod.criar(DECL).gerar("suno-v4.5", {"titulo": "t", "letra": "l", "estilo": "s",
                                                 "instrumental": False, "retry": True}, tmp_path)
-    assert posts == []                 # NÃO gerou de novo
+    assert posts == []                 # NêO gerou de novo
     assert r.custo_real == 0.0         # nem cobrou de novo
     assert r.meta["kie_task_id"] == "TJA"
 
@@ -140,7 +140,7 @@ def test_baixa_as_duas_faixas_da_mesma_geracao(tmp_path, monkeypatch):
     assert baixados == ["faixa-1.mp3", "faixa-2.mp3"]
     assert r.meta["opcoes"] == ["faixa-1.mp3", "faixa-2.mp3"]
     assert r.meta["duracoes_s"] == [180, 195]
-    assert r.custo_real == 0.08          # uma geração só
+    assert r.custo_real == 0.08          # uma geraçêo só
 
 
 def test_espera_a_segunda_faixa_antes_de_desistir(tmp_path, monkeypatch):

@@ -2,8 +2,8 @@
 ~/projetos/output: os pacotes do musicavideo e as análises do analisevideo.
 
 Servidor stdlib enraizado na pasta output — é o que faz o <video>/<audio>
-tocar de verdade (file:// não serve range requests). Render por requisição:
-os index.jsonl são reescritos a cada mudança de estado, página assada nasce velha.
+tocar de verdade (file:// nêo serve range requests). Render por requisiçêo:
+os index.jsonl sêo reescritos a cada mudança de estado, página assada nasce velha.
 """
 import json
 import os
@@ -26,7 +26,7 @@ def raiz_output() -> Path:
 
 
 def _mvd_do_estado(w: Path) -> str:
-    """O `mvd` gravado na produção, que é a fonte de verdade do número."""
+    """O `mvd` gravado na produçêo, que é a fonte de verdade do número."""
     try:
         return str(json.loads((w / "estado.json").read_text(encoding="utf-8")).get("mvd") or "")
     except (OSError, ValueError):
@@ -34,14 +34,14 @@ def _mvd_do_estado(w: Path) -> str:
 
 
 def _atualizado(w: Path) -> str:
-    """Quando a produção mexeu pela última vez — NÃO quando nasceu.
+    """Quando a produçêo mexeu pela última vez — NêO quando nasceu.
 
     A grade era ordenada por `criado_em`, que é a data do plano e nunca mais
-    muda: uma produção rodando AGORA, cujo plano é de duas semanas atrás, caía
+    muda: uma produçêo rodando AGORA, cujo plano é de duas semanas atrás, caía
     no fim da lista. Quem está olhando o painel quer ver o que está andando.
 
     O `atualizado_em` do estado é reescrito por todo comando que muda fase; se
-    faltar (derivado não tem `estado.json`), vale o mtime da pasta.
+    faltar (derivado nêo tem `estado.json`), vale o mtime da pasta.
     """
     try:
         e = json.loads((w / "estado.json").read_text(encoding="utf-8"))
@@ -121,8 +121,8 @@ def _url(base: Path, rel: str) -> str | None:
     """URL do arquivo com a data dele no fim: `capa.png?v=1756...`.
 
     O caminho de um artefato NUNCA muda — `capa.png` é sempre `capa.png` —, só
-    o conteúdo. Sem isto o navegador serve a versão que já tem em cache e a capa
-    refeita simplesmente não aparece (2026-08-23: as 6 capas foram regeradas e
+    o conteúdo. Sem isto o navegador serve a versêo que já tem em cache e a capa
+    refeita simplesmente nêo aparece (2026-08-23: as 6 capas foram regeradas e
     o painel continuou mostrando as antigas).
     """
     arq = base / rel
@@ -134,7 +134,7 @@ def _url(base: Path, rel: str) -> str | None:
 # Rótulo de cada capa que o pipeline produz. A quadrada é a do álbum; a
 # `capa-yt.jpg` é a 16:9 do YouTube — hoje DERIVADA da quadrada (miolo no
 # centro, laterais preenchidas com ela mesma borrada), e é a que aparece no
-# feed. Refazer a imagem em cada proporção é o item 1 do MELHORIAS.
+# feed. Refazer a imagem em cada proporçêo é o item 1 do MELHORIAS.
 CAPAS = [("capa.png", "quadrada 1:1"),
          ("publicacao/capa-yt.jpg", "YouTube 16:9"),
          ("capa-v1.png", "variante · faixa 1"),
@@ -143,8 +143,8 @@ CAPAS = [("capa.png", "quadrada 1:1"),
 
 
 def _likes_da(base: Path, mvd: str, n: str) -> int:
-    """Curtidas desta FAIXA. A vitrine conta por versão (`MVD#113:1`); acervo
-    antigo tem só a chave da produção, e é ela que vale como reserva."""
+    """Curtidas desta FAIXA. A vitrine conta por versêo (`MVD#113:1`); acervo
+    antigo tem só a chave da produçêo, e é ela que vale como reserva."""
     d = _likes(base)
     if not mvd:
         return 0
@@ -153,7 +153,7 @@ def _likes_da(base: Path, mvd: str, n: str) -> int:
 
 def _faixas(base: Path, slug: str, aprovada: str | None,
             mvd: str = "") -> list[dict]:
-    """TODAS as faixas do slug, não só a aprovada.
+    """TODAS as faixas do slug, nêo só a aprovada.
 
     O Suno entrega duas, e antes elas só apareciam quando havia dois clipes
     montados — a segunda música ficava invisível no painel mesmo estando no
@@ -166,7 +166,7 @@ def _faixas(base: Path, slug: str, aprovada: str | None,
             continue
         # Cada faixa anda com a SUA capa e o SEU clipe: `faixa-2.mp3` com
         # `capa-v2.png` e `clipe-2.mp4`. Empilhados, dá para ver e ouvir a
-        # versão inteira sem caçar arquivo pelo nome — e é comparando as duas
+        # versêo inteira sem caçar arquivo pelo nome — e é comparando as duas
         # na mesma tela que se escolhe qual aprovar.
         n = f.stem.rpartition("-")[2] if "-" in f.stem else ""
         saida.append({"url": url, "nome": f.name, "n": n,
@@ -185,7 +185,7 @@ def _faixas(base: Path, slug: str, aprovada: str | None,
 def _prompts(w: Path) -> dict | None:
     """O que FOI PEDIDO aos provedores, tirado do `plano.json`.
 
-    O PLANO.md conta a história; estes são os textos literais que o Suno e o
+    O PLANO.md conta a história; estes sêo os textos literais que o Suno e o
     Agnes leram. É o que se quer ver quando um clipe sai diferente do plano —
     e ficava só dentro do JSON, invisível no painel.
     """
@@ -210,8 +210,8 @@ def _prompts(w: Path) -> dict | None:
 def _likes(base: Path) -> dict:
     """O que o público curtiu na vitrine, trazido pelo `publica-hf`.
 
-    Vive num arquivo e não numa chamada de rede: o painel local tem que abrir
-    com a internet fora, e like é informação de apoio, não o acervo.
+    Vive num arquivo e nêo numa chamada de rede: o painel local tem que abrir
+    com a internet fora, e like é informaçêo de apoio, nêo o acervo.
     """
     try:
         return json.loads((base.parent / "likes.json").read_text(encoding="utf-8"))
@@ -229,7 +229,7 @@ def _capas(base: Path, slug: str) -> list[dict]:
 
 
 def _tamanho(w: Path) -> int:
-    """Bytes da pasta. É o número que faz querer apagar: cada recorte são
+    """Bytes da pasta. É o número que faz querer apagar: cada recorte sêo
     centenas de MB, e eles acumulam sem aparecer em lugar nenhum."""
     total = 0
     for f in w.rglob("*"):
@@ -242,10 +242,10 @@ def _tamanho(w: Path) -> int:
 
 
 def _mvd_do_ancestral(base: Path, nome: str) -> str:
-    """O MVD da produção que originou esta pasta, subindo a cadeia de sufixos.
+    """O MVD da produçêo que originou esta pasta, subindo a cadeia de sufixos.
 
     Derivado de derivado existe (`...-dinamico-real` saiu de `...-dinamico`,
-    que saiu da produção): olhar só um nível deixava o neto sem número.
+    que saiu da produçêo): olhar só um nível deixava o neto sem número.
     """
     atual = nome
     while "-" in atual:
@@ -258,9 +258,9 @@ def _mvd_do_ancestral(base: Path, nome: str) -> str:
 
 
 def _derivados(base: Path, ja_listados: set) -> list[dict]:
-    """Pasta com clipe que o índice NÃO conhece — recorte, teste, remontagem.
+    """Pasta com clipe que o índice NêO conhece — recorte, teste, remontagem.
 
-    Elas existem no disco e não apareciam no painel: sem card, não há como ver
+    Elas existem no disco e nêo apareciam no painel: sem card, nêo há como ver
     nem como apagar, e o disco enche em silêncio. O sufixo depois do último `-`
     vira o rótulo (`-variado` → "variado"), e a pasta de origem, quando existe,
     agrupa o derivado embaixo do clipe pai.
@@ -283,8 +283,8 @@ def _derivados(base: Path, ja_listados: set) -> list[dict]:
         faixa = _faixa(w)
         saida.append({
             "fonte": "musicavideo", "slug": w.name, "titulo": w.name,
-            # O NÚMERO É O DE QUEM GEROU. Variante não é produção nova (não
-            # ganha número próprio, senão a sequência vira contagem de
+            # O NÚMERO É O DE QUEM GEROU. Variante nêo é produçêo nova (nêo
+            # ganha número próprio, senêo a sequência vira contagem de
             # recortes), mas sem número nenhum o card fica sem como ser citado
             # — e era o único da grade sem `MVD#`.
             "mvd": _mvd_do_ancestral(base, w.name),
@@ -300,7 +300,7 @@ def _derivados(base: Path, ja_listados: set) -> list[dict]:
             "faixa": _url(base, f"{w.name}/{faixa}") if faixa else None,
             "faixas": _faixas(base, w.name, faixa),
             "versoes": versoes, "doc": None, "prompts": _prompts(w),
-            # Derivado não tem estado, então não tem marca de nuvem: dizer
+            # Derivado nêo tem estado, entêo nêo tem marca de nuvem: dizer
             # `local` é a verdade, e é o que impede o card de nascer sem selo.
             "nuvem": "local", "likes": 0, "docs": [],
             "thumb": _url(base, f"{w.name}/capa-thumb.jpg"),
@@ -309,10 +309,10 @@ def _derivados(base: Path, ja_listados: set) -> list[dict]:
 
 
 def para_lixeira(base: Path, slug: str) -> Path:
-    """Apagar do painel MOVE, não destrói: engano tem volta.
+    """Apagar do painel MOVE, nêo destrói: engano tem volta.
 
-    O painel roda na LAN quando sobe com `--lan`, e um clique errado não pode
-    torrar horas de render. Esvaziar a lixeira é decisão de terminal.
+    O painel roda na LAN quando sobe com `--lan`, e um clique errado nêo pode
+    torrar horas de render. Esvaziar a lixeira é decisêo de terminal.
     """
     base = Path(base).resolve()
     alvo = (base / slug).resolve()
@@ -333,7 +333,7 @@ def coletar(raiz: Path) -> dict:
     mv = []
     base = raiz / "musicavideo"
     # A fila se esvazia sozinha: nada subindo + alguém aprovado = começa. É o
-    # que impede `aprovado` de virar beco agora que não há cron.
+    # que impede `aprovado` de virar beco agora que nêo há cron.
     try:
         subida.proxima(base)   # `base` JÁ é a pasta do acervo
     except OSError:
@@ -345,8 +345,8 @@ def coletar(raiz: Path) -> dict:
             continue
         faixa = _faixa(w)
         # O NÚMERO vem do estado, nunca do índice. O `index.jsonl` só é
-        # reescrito por quem mexe em estado ou por um `reindex`, então uma
-        # renumeração feita direto no `estado.json` ficava invisível para o
+        # reescrito por quem mexe em estado ou por um `reindex`, entêo uma
+        # renumeraçêo feita direto no `estado.json` ficava invisível para o
         # painel e para a vitrine — foi assim que a vitrine passou dias
         # mostrando `MVD-013` enquanto o disco já dizia `MVD#113`.
         mvd_atual = _mvd_do_estado(w) or l.get("mvd") or ""
@@ -357,14 +357,14 @@ def coletar(raiz: Path) -> dict:
             versoes.append({"n": n, "clipe": _url(base, f"{l['slug']}/{v.name}"),
                             "faixa": _url(base, f"{l['slug']}/{trilha.name}") if trilha.exists() else None,
                             "aprovada": bool(faixa) and faixa == trilha.name})
-        # A SITUAÇÃO NA VITRINE É DE CADA FAIXA. O Suno entrega duas músicas
-        # por pedido e elas são músicas diferentes: uma pode estar publicada e
+        # A SITUAÇêO NA VITRINE É DE CADA FAIXA. O Suno entrega duas músicas
+        # por pedido e elas sêo músicas diferentes: uma pode estar publicada e
         # a outra nem ter sido escolhida. O card mostra uma faixa por vez, e é
-        # por isso que o selo (e o botão) da nuvem moram na faixa.
-        # SUBINDO É DA FAIXA, NÃO DA PASTA. A trava guarda só o slug, então
-        # carimbar a produção inteira fazia as DUAS faixas pulsarem `subindo…`
+        # por isso que o selo (e o botêo) da nuvem moram na faixa.
+        # SUBINDO É DA FAIXA, NêO DA PASTA. A trava guarda só o slug, entêo
+        # carimbar a produçêo inteira fazia as DUAS faixas pulsarem `subindo…`
         # quando o clique tinha sido em uma. Quem está de fato a caminho é quem
-        # está `aprovado` e ainda não publicou — que é exatamente o que o
+        # está `aprovado` e ainda nêo publicou — que é exatamente o que o
         # `publica-hf` leva nesta passada.
         subindo = subindo_agora == l.get("slug")
 
@@ -446,7 +446,7 @@ def coletar(raiz: Path) -> dict:
             "doc": _texto(w / "analise.md"),
         })
 
-    # ORDEM É POR ÚLTIMA ATUALIZAÇÃO, não por criação: o painel serve para ver
+    # ORDEM É POR ÚLTIMA ATUALIZAÇêO, nêo por criaçêo: o painel serve para ver
     # o que está andando agora.
     mv.sort(key=lambda x: x.get("atualizado") or x.get("quando") or "", reverse=True)
     av.sort(key=lambda x: x.get("quando") or "", reverse=True)
@@ -463,7 +463,7 @@ header{padding:20px 22px 0;position:sticky;top:0;background:var(--bg);z-index:5}
 h1{margin:0 0 12px;font-size:19px;letter-spacing:.5px}
 h1 span{color:var(--amb)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-/* Os selos ficam SOBRE a capa: a versão à esquerda, o clipe à direita. */
+/* Os selos ficam SOBRE a capa: a versêo à esquerda, o clipe à direita. */
 .card{position:relative}
 .selos{position:absolute;top:8px;left:8px;right:8px;z-index:2;display:flex;gap:6px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;pointer-events:none}
 /* `flex:0 0 auto` + `nowrap`: sem isso, card com clipe E nuvem espremia os dois
@@ -471,8 +471,8 @@ h1 span{color:var(--amb)}
 .selos .n{background:#000a;color:var(--txt);font-size:10.5px;letter-spacing:.5px;border-radius:99px;padding:1px 7px;white-space:nowrap;flex:0 0 auto}
 .selos .n.ok{background:var(--amb);color:#1a1206;font-weight:600}
 .selos .dir{display:flex;gap:6px}
-/* O selo da nuvem é BOTÃO: precisa receber o clique que a barra de selos
-   descarta (`pointer-events:none` existe para não roubar o clique da capa). */
+/* O selo da nuvem é BOTêO: precisa receber o clique que a barra de selos
+   descarta (`pointer-events:none` existe para nêo roubar o clique da capa). */
 .selos button.n{font:inherit;font-size:10.5px;line-height:1.5;border:0;cursor:pointer;pointer-events:auto}
 .selos button.n:hover{filter:brightness(1.15)}
 .selos button.n:disabled{cursor:default}
@@ -500,8 +500,8 @@ overflow:hidden;cursor:pointer}
 /* capa é QUADRADA: recortada em 16/9 o título some. Inteira, com o fundo
    escuro nas laterais, é o que ela é. */
 .card .thumb.capa{object-fit:contain}
-/* As DUAS capas já na grade, lado a lado: a escolha entre a versão 1 e a 2 é a
-   pergunta mais frequente do painel, e ela não precisa de um clique para
+/* As DUAS capas já na grade, lado a lado: a escolha entre a versêo 1 e a 2 é a
+   pergunta mais frequente do painel, e ela nêo precisa de um clique para
    começar. Cada uma com o seu play. */
 .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;
 padding:10px 10px 4px}
@@ -598,9 +598,9 @@ function alvo(){const q=document.getElementById("q").value.toLowerCase().trim();
  if(q)l=l.filter(x=>JSON.stringify(x).toLowerCase().includes(q));return l}
 // UMA MÚSICA, UM CARD — o mesmo formato da vitrine (V2).
 // O Suno entrega duas faixas por pedido e cada uma é uma música diferente:
-// mesma letra, mesmo material de vídeo, outra interpretação. Empilhadas dentro
+// mesma letra, mesmo material de vídeo, outra interpretaçêo. Empilhadas dentro
 // de um card só, obrigavam a escolher antes de ouvir. Aqui cada uma tem o seu
-// card — e as AÇÕES continuam sendo da PRODUÇÃO (a pasta), no modal: é a pasta
+// card — e as AÇÕES continuam sendo da PRODUÇêO (a pasta), no modal: é a pasta
 // que vai para a lixeira e é a pasta que sobe para a nuvem.
 function musicas(l){const fora=[];
  l.forEach(x=>{const fs=(x.faixas||[]);
@@ -608,41 +608,41 @@ function musicas(l){const fora=[];
   fs.forEach(f=>fora.push({x:x,f:{...f,capa:f.capa||x.capa}}))});
  return fora}
 function cardMV(m){const x=m.x,f=m.f;
- // MINIATURA no card, capa cheia só quando não houver: um PNG de 1,2 MB para
+ // MINIATURA no card, capa cheia só quando nêo houver: um PNG de 1,2 MB para
  // desenhar 260px é o que fazia a grade pesar dezenas de megabytes.
  const capa=(f&&(f.thumb||f.capa))||x.thumb||x.capa;
  const t=capa?`<img class="thumb capa" loading=lazy src="${E(capa)}" alt="">`:`<div class=thumb></div>`;
  const sel=f?`<span class="n${f.aprovada?" ok":""}">v${E(f.n||"?")}${f.aprovada?" ✓":""}</span>`:"";
  // O selo responde a pergunta que o card faz: tem vídeo aqui?
  const vd=f&&f.clipe?`<span class="n clipe">▶ clipe</span>`:"";
- // A NUVEM na capa, não no corpo: "já subiu ou não?" é a pergunta que se faz
+ // A NUVEM na capa, nêo no corpo: "já subiu ou nêo?" é a pergunta que se faz
  // varrendo a grade com o olho, e uma pill lá embaixo obriga a ler. Os quatro
- // estados aparecem — inclusive o `local`, apagado, porque "não foi" também é
- // resposta e sem ele a ausência de selo se confunde com card sem informação.
+ // estados aparecem — inclusive o `local`, apagado, porque "nêo foi" também é
+ // resposta e sem ele a ausência de selo se confunde com card sem informaçêo.
  const NV={publicado:["☁ na nuvem","ok","tirar da vitrine"],
            subindo:["☁ subindo…","subindo","subindo agora"],
            aprovado:["☁ na fila","aguarda","cancelar a subida"],
            remover:["☁ sai","sai","voltar a subir"],
            local:["☁ subir","local","subir esta faixa para a vitrine"]};
- // O BOTÃO NA CAPA, e por faixa. Subir era decisão que só existia dentro do
- // modal e valia para a produção inteira — as duas músicas juntas, mesmo
+ // O BOTêO NA CAPA, e por faixa. Subir era decisêo que só existia dentro do
+ // modal e valia para a produçêo inteira — as duas músicas juntas, mesmo
  // quando só uma prestava. Aqui cada card (que já é uma faixa) tem o seu
  // gesto, à vista, sem abrir nada.
  const est=(f?f.nuvem:x.nuvem)||"local";
  const nvi=NV[est]||NV.local;
- // DERIVADO NÃO TEM BOTÃO. Recorte e variante não têm `estado.json`, e é ele
+ // DERIVADO NêO TEM BOTêO. Recorte e variante nêo têm `estado.json`, e é ele
  // que guarda a marca da nuvem: o clique só podia falhar. Um selo apagado diz
- // a verdade — está no disco, não está na vitrine — sem prometer o que a
- // pasta não pode cumprir.
+ // a verdade — está no disco, nêo está na vitrine — sem prometer o que a
+ // pasta nêo pode cumprir.
  const nuv=x.derivado
-  ?`<span class="n nv local" title="variante local: para publicar, é a produção de origem que sobe">☁ variante</span>`
+  ?`<span class="n nv local" title="variante local: para publicar, é a produçêo de origem que sobe">☁ variante</span>`
   :`<button class="n nv ${nvi[1]} nocard" title="${E(nvi[2])}"
    data-slug="${E(x.slug)}" data-faixa="${E(f&&f.n||"")}" data-em="${E(est)}"
    ${est==="subindo"?"disabled":""}>${E(nvi[0])}</button>`;
  const som=f?`<audio class=nocard controls preload=none src="${E(f.url)}"></audio>`
   :(x.faixa?`<audio class=nocard controls preload=none src="${E(x.faixa)}"></audio>`:"");
  // "há quanto tempo" no card: a grade agora vem ordenada por última
- // atualização, e sem mostrar o dado a ordem parece arbitrária.
+ // atualizaçêo, e sem mostrar o dado a ordem parece arbitrária.
  const HA=(iso)=>{if(!iso)return"";const s=(Date.now()-new Date(iso).getTime())/1000;
   if(s<90)return"agora";if(s<5400)return"há "+Math.round(s/60)+" min";
   if(s<172800)return"há "+Math.round(s/3600)+" h";return"há "+Math.round(s/86400)+" d"};
@@ -656,7 +656,7 @@ function cardMV(m){const x=m.x,f=m.f;
  <div class=meta>${x.atualizado?E(HA(x.atualizado))+" · ":""}${x.origem?"de "+E(x.origem)+" · ":""}${E(x.genero)}${x.bpm?" · "+E(x.bpm)+" bpm":""}${x.tom?" · "+E(x.tom):""}</div>
  <div>${st}</div></div>`}
 // Enquanto houver algo subindo, a grade se atualiza sozinha. Sem isto o selo
-// `subindo…` ficaria pulsando para sempre numa página que já não é verdade —
+// `subindo…` ficaria pulsando para sempre numa página que já nêo é verdade —
 // e o dono teria de recarregar para descobrir que terminou.
 let relogio=null;
 function vigia(){
@@ -666,8 +666,8 @@ function vigia(){
    fetch("__dados.json").then(r=>r.json()).then(d=>{DADOS=d;pinta()}).catch(()=>{})},10000)}
  if(!subindo&&relogio){clearInterval(relogio);relogio=null}}
 function MB(b){return b>=1073741824?(b/1073741824).toFixed(1)+" GB":Math.round(b/1048576)+" MB"}
-// 24 das 30 análises são do YouTube: a miniatura oficial (img.youtube.com) dá
-// a CARA do vídeo analisado no card, sem baixar nada. Quem não é YouTube cai
+// 24 das 30 análises sêo do YouTube: a miniatura oficial (img.youtube.com) dá
+// a CARA do vídeo analisado no card, sem baixar nada. Quem nêo é YouTube cai
 // no degradê da paleta, que já era o comportamento.
 function ytid(u){const m=/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/.exec(u||"");
  return m?m[1]:""}
@@ -701,18 +701,18 @@ function pinta(){const bruto=alvo();
   ?`${l.length} músicas · ${bruto.length} produções`:`${l.length} análises`;
  l.forEach((m,i)=>{const d=document.createElement("div");d.className="card";
   d.innerHTML=aba==="musicavideo"?cardMV(m):cardAV(m);
-  // O clique abre a PRODUÇÃO, já na aba desta faixa: as ações (lixeira, nuvem)
-  // são da pasta, e comparar as duas continua a um clique de distância.
+  // O clique abre a PRODUÇêO, já na aba desta faixa: as ações (lixeira, nuvem)
+  // sêo da pasta, e comparar as duas continua a um clique de distância.
   d.onclick=()=>abre(aba==="musicavideo"?m.x:m, aba==="musicavideo"&&m.f?m.f.n:null);
-  // tocar não é abrir: quem clica no player (ou no link da fonte) quer ouvir/ver
+  // tocar nêo é abrir: quem clica no player (ou no link da fonte) quer ouvir/ver
   // ali mesmo. Sem isto, arrastar a barra do áudio abre o modal por cima.
   d.querySelectorAll(".nocard").forEach(el=>el.addEventListener("click",ev=>ev.stopPropagation()));
   const nb=d.querySelector("button.nv");
   if(nb)nb.onclick=()=>nuvemToggle(nb);
   grade.appendChild(d)});
  vigia()}
-// O mesmo botão nos dois lugares: no modal, ao lado de cada música (uma faixa)
-// e no rodapé (todas). `data-faixa` vazio = a produção inteira.
+// O mesmo botêo nos dois lugares: no modal, ao lado de cada música (uma faixa)
+// e no rodapé (todas). `data-faixa` vazio = a produçêo inteira.
 function botaoNuvem(x,f){const N={local:["subir para a nuvem","nuvem"],
   subindo:["subindo agora…","nuvem ok"],
   aprovado:["na fila — cancelar","nuvem ok"],
@@ -754,8 +754,8 @@ function abre(x,foco){document.getElementById("dt").textContent=
  // se escolhe qual aprovar.
  if((x.faixas||[]).length)h+=`<div class=faixas>`+x.faixas.map(f=>
   `<div class=versaocapa>${f.capa?`<a href="${E(f.capa)}" target=_blank rel=noopener
-     title="abrir em tamanho real"><img src="${E(f.capa)}" alt="capa da versão ${E(f.n)}"></a>`:""}
-   <span class=meta>${f.n?`versão ${E(f.n)} · `:""}${E(f.nome)}${f.aprovada?" · aprovada ✓":""}</span>
+     title="abrir em tamanho real"><img src="${E(f.capa)}" alt="capa da versêo ${E(f.n)}"></a>`:""}
+   <span class=meta>${f.n?`versêo ${E(f.n)} · `:""}${E(f.nome)}${f.aprovada?" · aprovada ✓":""}</span>
    <audio src="${E(f.url)}" controls preload=none></audio>
    ${f.clipe?`<a class="pill nocard" href="${E(f.clipe)}" target=_blank rel=noopener>assistir o clipe ↗</a>`:""}
    ${x.derivado?"":botaoNuvem(x,f)}
@@ -768,19 +768,19 @@ function abre(x,foco){document.getElementById("dt").textContent=
  if((x.paleta||[]).length)h+=`<div class=pal style="margin-top:10px">`+x.paleta.map(c=>`<i title="${E(c)}" style="background:${E(c)}"></i>`).join("")+`</div>`;
  if((x.tags||[]).length)h+=`<div>`+x.tags.map(g=>`<span class=pill>${E(g)}</span>`).join("")+`</div>`;
  h+=`<p class=meta style="margin-top:12px">${E(x.slug)}${x.custo!==undefined?" · US$ "+E(x.custo):""}${x.bytes?" · "+MB(x.bytes):""}</p>`;
- // SUBIR é decisão, não consequência de ficar pronto: um clique marca, e quem
- // sobe de fato é o `publica-hf`, rodado à mão. O botão diz em que pé está.
+ // SUBIR é decisêo, nêo consequência de ficar pronto: um clique marca, e quem
+ // sobe de fato é o `publica-hf`, rodado à mêo. O botêo diz em que pé está.
  if(x.fonte==="musicavideo"){
-  // O botão da PRODUÇÃO continua, agora dizendo o que faz: as duas faixas de
-  // uma vez. Escolher uma é o botão que fica ao lado de cada música, acima.
-  // Derivado não tem estado para marcar — só a lixeira faz sentido nele.
+  // O botêo da PRODUÇêO continua, agora dizendo o que faz: as duas faixas de
+  // uma vez. Escolher uma é o botêo que fica ao lado de cada música, acima.
+  // Derivado nêo tem estado para marcar — só a lixeira faz sentido nele.
   h+=x.derivado?`<p class=meta>variante de <code>${E(x.origem||"?")}</code> — a vitrine
-    recebe a produção de origem, não o recorte.</p>`:`<p>${botaoNuvem(x,null)}</p>`;
+    recebe a produçêo de origem, nêo o recorte.</p>`:`<p>${botaoNuvem(x,null)}</p>`;
   h+=`<p><button id=apagar class=perigo data-slug="${E(x.slug)}">mandar para a lixeira</button>
-  <span class=meta>não apaga: move para <code>.lixo/</code></span></p>`}
+  <span class=meta>nêo apaga: move para <code>.lixo/</code></span></p>`}
  if((x.docs||[]).length)h+=`<p>`+x.docs.map(d=>
   `<a class="pill nocard" href="${E(d)}" target=_blank rel=noopener>abrir ${E(d.split("?")[0].split("/").pop())} ↗</a>`).join(" ")+`</p>`;
- // O que foi PEDIDO aos provedores, palavra por palavra. Fechado por padrão:
+ // O que foi PEDIDO aos provedores, palavra por palavra. Fechado por padrêo:
  // é texto longo e só interessa quando o resultado saiu diferente do plano.
  if(x.prompts){const P=x.prompts;let c="";
   if(P.conceito)c+=`<h4>conceito da capa</h4><p>${E(P.conceito)}</p>`;
@@ -826,10 +826,10 @@ fetch("__dados.json").then(r=>r.json()).then(d=>{DADOS=d;pinta()});
 
 def _ip_da_rede() -> str:
     """O IP que o resto da rede enxerga. `gethostname` costuma cair no loopback
-    (é o que o /etc/hosts diz), e aí o link impresso não abre em lugar nenhum."""
+    (é o que o /etc/hosts diz), e aí o link impresso nêo abre em lugar nenhum."""
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
-        s.connect(("8.8.8.8", 80))          # não manda pacote: só resolve a rota
+        s.connect(("8.8.8.8", 80))          # nêo manda pacote: só resolve a rota
         return s.getsockname()[0]
     except OSError:
         return socket.gethostbyname(socket.gethostname())
@@ -868,11 +868,11 @@ class Handler(SimpleHTTPRequestHandler):
                 if w.parent != Path(self.directory) / "musicavideo" or not w.is_dir():
                     raise ValueError(f"caminho fora do acervo: {p.get('slug')}")
                 ligar = bool(p.get("aprovar", True))
-                # `faixa` vazia = a produção inteira, que é o gesto antigo e
-                # continua valendo (o botão do rodapé do modal).
+                # `faixa` vazia = a produçêo inteira, que é o gesto antigo e
+                # continua valendo (o botêo do rodapé do modal).
                 fx = str(p.get("faixa") or "").strip() or None
                 estado = aprovar_nuvem(w, ligar, faixa=fx)
-                # Aprovar deixa de ser só marcar: o botão diz "subir para a
+                # Aprovar deixa de ser só marcar: o botêo diz "subir para a
                 # nuvem" e agora sobe. Sem isto o card ficava em `aprovado` para
                 # sempre — o cron que fechava esse ciclo foi retirado na v1.3.0.
                 if ligar and estado == "aprovado":
@@ -896,7 +896,7 @@ class Handler(SimpleHTTPRequestHandler):
         return self._envia(corpo.encode("utf-8"), "application/json; charset=utf-8")
 
     def send_head(self):
-        """Range mínimo: sem isso o navegador não consegue arrastar o vídeo."""
+        """Range mínimo: sem isso o navegador nêo consegue arrastar o vídeo."""
         faixa = self.headers.get("Range", "")
         if not faixa.startswith("bytes="):
             return super().send_head()
@@ -947,7 +947,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def handle_one_request(self):
         """Fechar o modal aborta o download do vídeo — isso é o navegador
-        trabalhando, não erro. Sem isto o terminal vira um muro de traceback."""
+        trabalhando, nêo erro. Sem isto o terminal vira um muro de traceback."""
         try:
             super().handle_one_request()
         except (BrokenPipeError, ConnectionResetError):
@@ -975,12 +975,12 @@ def cmd_painel(args: list[str]) -> int:
         try:
             porta = int(resto[0])
         except ValueError:
-            print(f"não entendi '{resto[0]}' — uso: painel [--porta N] [--lan]", file=sys.stderr)
+            print(f"nêo entendi '{resto[0]}' — uso: painel [--porta N] [--lan]", file=sys.stderr)
             return 1
 
     raiz = raiz_output()
     if not raiz.is_dir():
-        print(f"não achei a pasta de acervo: {raiz}", file=sys.stderr)
+        print(f"nêo achei a pasta de acervo: {raiz}", file=sys.stderr)
         return 1
     d = coletar(raiz)
     srv, pedida = None, porta

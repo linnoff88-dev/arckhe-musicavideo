@@ -8,7 +8,7 @@ def test_estimativa_por_parte(plano_ok):
     assert est["musica"] == 0.08
     assert est["capa"] == 0.0
     assert est["clipe"] == 0.0
-    # kling cobra em CRÉDITOS do plano, não em dólar: a estimativa em dólar é 0
+    # kling cobra em CRÉDITOS do plano, nêo em dólar: a estimativa em dólar é 0
     plano_ok["clipe"]["motor"] = "kling:kling-v2_5"
     assert estimar_partes(plano_ok, carregar_registry(), ["clipe"])["clipe"] == 0.0
     # fal cobra em dólar por segundo — aí a estimativa é real

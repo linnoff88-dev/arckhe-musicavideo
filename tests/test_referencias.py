@@ -54,7 +54,7 @@ def test_resumo_e_compacto_e_traz_o_que_importa(banco):
     txt = resumir_para_contexto(refs)
     assert "war-drums-viking" in txt
     assert "dolly-in" in txt and "#C0873F" in txt and "42" in txt
-    assert len(txt) < 2000            # não pode inchar o contexto do planejador
+    assert len(txt) < 2000            # nêo pode inchar o contexto do planejador
 
 
 def test_resumo_vazio_nao_quebra():
@@ -62,15 +62,15 @@ def test_resumo_vazio_nao_quebra():
 
 
 def test_referencia_fraca_nao_pega_carona(banco):
-    """Infográfico não deve entrar como referência de clipe de rock."""
+    """Infográfico nêo deve entrar como referência de clipe de rock."""
     refs = referencias_visuais("clipe de rock épico sobre batalha",
                                mood=["épico"], genero="anthem rock")
     assert all(r["slug"] != "tornado-infografico" for r in refs)
 
 
 def test_resumo_leva_a_montagem_medida(banco):
-    """O `index.jsonl` não projeta `montagem` — o resumo tem que abrir o
-    `analise.json` da referência escolhida, senão a ligação entre planos some."""
+    """O `index.jsonl` nêo projeta `montagem` — o resumo tem que abrir o
+    `analise.json` da referência escolhida, senêo a ligaçêo entre planos some."""
     d = banco / "war-drums-viking"
     d.mkdir()
     (d / "analise.json").write_text(json.dumps({
@@ -83,13 +83,13 @@ def test_resumo_leva_a_montagem_medida(banco):
     txt = resumir_para_contexto(referencias_visuais("rock épico", mood=["épico"], genero="rock"))
     assert "whip pan de IA" in txt
     assert "corte no beat" in txt and "slowmo/speedramp" in txt
-    assert "match cut" not in txt          # false não vira sugestão
+    assert "match cut" not in txt          # false nêo vira sugestêo
     assert "Teal & Gold" in txt and "impactos nos drops" in txt
 
 
 def test_analise_quebrada_nao_derruba_o_resumo(banco):
     d = banco / "war-drums-viking"
     d.mkdir()
-    (d / "analise.json").write_text("{isso não é json", encoding="utf-8")
+    (d / "analise.json").write_text("{isso nêo é json", encoding="utf-8")
     txt = resumir_para_contexto(referencias_visuais("rock épico", mood=["épico"], genero="rock"))
     assert "war-drums-viking" in txt      # segue com o que o índice já tinha

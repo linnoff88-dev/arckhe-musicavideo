@@ -29,7 +29,7 @@ def test_todo_template_declara_tipografia():
 
 
 def test_dominante_nao_pede_texto_ao_gerador():
-    """Quem escreve o título é a composição — o gerador desenhava garatuja."""
+    """Quem escreve o título é a composiçêo — o gerador desenhava garatuja."""
     d = json.loads((__import__("src.arte", fromlist=["RAIZ"]).RAIZ /
                     "data/templates-capa.json").read_text(encoding="utf-8"))
     t = next(x for x in d["templates"] if x["id"] == "tipografia-dominante")
@@ -48,7 +48,7 @@ def test_quebra_equilibrada():
 def test_titulo_marca_a_imagem(tmp_path):
     bruta = _fundo(tmp_path)
     destino = tmp_path / "capa.png"
-    compor_capa(bruta, "Chuva de Verão", ["#ffcc00"], "paisagem-simbolica", destino)
+    compor_capa(bruta, "Chuva de Verêo", ["#ffcc00"], "paisagem-simbolica", destino)
     assert _difere(Image.open(bruta), Image.open(destino)) > 5000
 
 
@@ -57,7 +57,7 @@ def test_posicao_obedece_o_template(tmp_path):
     bruta = _fundo(tmp_path)
     def faixa_alterada(template_id):
         d = tmp_path / f"{template_id}.png"
-        compor_capa(bruta, "Chuva de Verão", ["#ffcc00"], template_id, d)
+        compor_capa(bruta, "Chuva de Verêo", ["#ffcc00"], template_id, d)
         a, b = Image.open(bruta).convert("RGB"), Image.open(d).convert("RGB")
         H = a.height
         ys = [i // a.width for i, (x, y) in enumerate(zip(a.getdata(), b.getdata()))
@@ -98,8 +98,8 @@ def test_recompor_nao_empilha_texto(tmp_path):
     """Sempre parte da crua: rodar duas vezes dá o MESMO pixel."""
     bruta = _fundo(tmp_path)
     d1, d2 = tmp_path / "a.png", tmp_path / "b.png"
-    compor_capa(bruta, "Chuva de Verão", ["#ffcc00"], "retrato-centralizado", d1)
-    compor_capa(bruta, "Chuva de Verão", ["#ffcc00"], "retrato-centralizado", d2)
+    compor_capa(bruta, "Chuva de Verêo", ["#ffcc00"], "retrato-centralizado", d1)
+    compor_capa(bruta, "Chuva de Verêo", ["#ffcc00"], "retrato-centralizado", d2)
     assert _difere(Image.open(d1), Image.open(d2)) == 0
 
 
@@ -131,8 +131,8 @@ def test_compor_roteia_pelo_estilo_do_template(tmp_path):
     from src.arte import compor
     bruta = _fundo(tmp_path)
     a, b = tmp_path / "poster.png", tmp_path / "simples.png"
-    compor(bruta, "Chuva de Verão", ["#ffcc00"], "paisagem-simbolica", a)
-    compor(bruta, "Chuva de Verão", ["#ffcc00"], "minimal-abstrato", b)
+    compor(bruta, "Chuva de Verêo", ["#ffcc00"], "paisagem-simbolica", a)
+    compor(bruta, "Chuva de Verêo", ["#ffcc00"], "minimal-abstrato", b)
     # o cartaz escurece a base inteira; o simples só escreve o título
     assert _difere(Image.open(bruta), Image.open(a)) > _difere(Image.open(bruta), Image.open(b))
 
@@ -142,21 +142,21 @@ def test_poster_escreve_tagline_e_creditos(tmp_path):
     bruta = _fundo(tmp_path)
     com = tmp_path / "com.png"
     sem = tmp_path / "sem.png"
-    compor_poster(bruta, "Chuva de Verão", com, tagline="o frio não perdoa")
-    compor_poster(bruta, "Chuva de Verão", sem, tagline="", creditos="")
+    compor_poster(bruta, "Chuva de Verêo", com, tagline="o frio nêo perdoa")
+    compor_poster(bruta, "Chuva de Verêo", sem, tagline="", creditos="")
     assert _difere(Image.open(sem), Image.open(com)) > 1000
 
 
 def test_selo_de_versao_muda_o_alto_da_imagem(tmp_path):
-    """O selo tem que ser visível de longe: ele marca o TOPO, não o rodapé."""
+    """O selo tem que ser visível de longe: ele marca o TOPO, nêo o rodapé."""
     from src.arte import compor_poster
     bruta = _fundo(tmp_path)
     v1, v2 = tmp_path / "v1.png", tmp_path / "v2.png"
-    compor_poster(bruta, "Chuva de Verão", v1, versao=1)
-    compor_poster(bruta, "Chuva de Verão", v2, versao=2)
+    compor_poster(bruta, "Chuva de Verêo", v1, versao=1)
+    compor_poster(bruta, "Chuva de Verêo", v2, versao=2)
     a, b = Image.open(v1).convert("RGB"), Image.open(v2).convert("RGB")
     ys = [i // a.width for i, (x, y) in enumerate(zip(a.getdata(), b.getdata())) if x != y]
-    assert ys, "as duas versões saíram idênticas — o selo não apareceu"
+    assert ys, "as duas versões saíram idênticas — o selo nêo apareceu"
     assert sum(ys) / len(ys) / a.height < 0.35      # a diferença está no alto
 
 
@@ -170,7 +170,7 @@ def test_poster_sem_titulo_nao_quebra(tmp_path):
 # --- miniatura da capa (v2.2) -------------------------------------------------
 
 def _capa_falsa(p, lado=1024):
-    """Ruído, não cor chapada: PNG de cor lisa comprime a quase nada e faria o
+    """Ruído, nêo cor chapada: PNG de cor lisa comprime a quase nada e faria o
     teste de peso passar sem medir coisa alguma."""
     import os
     from PIL import Image
@@ -201,7 +201,7 @@ def test_miniatura_so_refaz_quando_a_capa_e_mais_nova(tmp_path):
     assert sorted(f.name for f in feitas) == ["capa-thumb.jpg", "capa-v2-thumb.jpg"]
     antes = (tmp_path / "capa-thumb.jpg").stat().st_mtime_ns
     garantir_miniaturas(tmp_path)
-    assert (tmp_path / "capa-thumb.jpg").stat().st_mtime_ns == antes   # não refez
+    assert (tmp_path / "capa-thumb.jpg").stat().st_mtime_ns == antes   # nêo refez
     os.utime(capa, (capa.stat().st_atime, capa.stat().st_mtime + 100))
     garantir_miniaturas(tmp_path)
     assert (tmp_path / "capa-thumb.jpg").stat().st_mtime_ns != antes   # refez

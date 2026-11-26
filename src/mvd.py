@@ -1,13 +1,13 @@
-"""MVD-000: o número estável de cada produção.
+"""MVD-000: o número estável de cada produçêo.
 
-O slug é um pedaço da solicitação (`woman-young-athetic-toned-wild-haired-gl`):
-não se diz em voz alta, repete entre produções parecidas e não cabe numa linha
+O slug é um pedaço da solicitaçêo (`woman-young-athetic-toned-wild-haired-gl`):
+nêo se diz em voz alta, repete entre produções parecidas e nêo cabe numa linha
 de FALHAS. Na prática já se fala "o MVD gaúcho", "o MVD#89" — este módulo
 transforma esse apelido num identificador de verdade.
 
 A regra que importa: o número é atribuído UMA VEZ e nunca mais muda. Renomear
-pasta, apagar produção, reindexar ou reordenar o acervo não renumera ninguém —
-senão o número não serve para citar nada, que é justamente para o que ele existe.
+pasta, apagar produçêo, reindexar ou reordenar o acervo nêo renumera ninguém —
+senêo o número nêo serve para citar nada, que é justamente para o que ele existe.
 """
 import json
 import re
@@ -16,9 +16,9 @@ from pathlib import Path
 
 # O NÚMERO É O DO BOT. `MVD#122` já existe: é assim que o inemaccbot numera os
 # fluxos, é o que aparece no Telegram, no `/aprovar MVD#N` e nas linhas de
-# FALHAS deste repo. Criar uma segunda numeração aqui produzia dois "MVD 25"
+# FALHAS deste repo. Criar uma segunda numeraçêo aqui produzia dois "MVD 25"
 # falando de produções diferentes — que é o oposto do que um identificador
-# serve. Então o acervo ADOTA o número do fluxo que gerou a produção, e só
+# serve. Entêo o acervo ADOTA o número do fluxo que gerou a produçêo, e só
 # inventa número (na mesma sequência, acima do topo do bot) para o que nasceu
 # fora dele.
 FORMATO = "MVD#%d"
@@ -45,7 +45,7 @@ def numeros_do_bot(db: Path | None = None) -> dict[str, list[int]]:
     """`slug do bot -> ids dos fluxos`, lido do banco do bot em SOMENTE LEITURA.
 
     O bot guarda o slug INTEIRO (60 caracteres) e a pasta usa os 40 primeiros —
-    por isso o casamento é por prefixo, não por igualdade. Banco ausente ou
+    por isso o casamento é por prefixo, nêo por igualdade. Banco ausente ou
     ilegível devolve vazio: o acervo continua funcionando sem o bot, só sem
     herdar os números.
     """
@@ -65,7 +65,7 @@ def numeros_do_bot(db: Path | None = None) -> dict[str, list[int]]:
             pass
     # slug -> LISTA de ids: dois pedidos iguais geram fluxos com o MESMO slug
     # (MVD#135 e MVD#137), e um dict de valor único apagava o primeiro — era
-    # por isso que a pasta base herdava o número do irmão.
+    # por isso que a pasta base herdava o número do irmêo.
     mapa: dict[str, list[int]] = {}
     for i, slug in linhas:
         if slug:
@@ -76,16 +76,16 @@ def numeros_do_bot(db: Path | None = None) -> dict[str, list[int]]:
 def numero_do_fluxo(slug: str, do_bot: dict[str, int]) -> int | None:
     """O id do fluxo que gerou esta pasta, casando pelo prefixo do slug.
 
-    O bot guarda o slug com 60 caracteres e a pasta usa 40, então o casamento é
+    O bot guarda o slug com 60 caracteres e a pasta usa 40, entêo o casamento é
     por prefixo — e DOIS pedidos iguais produzem fluxos com o mesmo prefixo
     (MVD#135 e MVD#137 nasceram do mesmo assunto). Devolver o primeiro que
-    casasse trocava os números de lugar: o "Vivo ao Amanhã" (fluxo 135, pasta
+    casasse trocava os números de lugar: o "Vivo ao Amanhê" (fluxo 135, pasta
     base) ia receber o 137, que é do "Fika Kesho" (pasta `-2`).
 
     O desempate é POSICIONAL, que é a mesma regra que criou as pastas: os
     fluxos empatados entram por ordem de id, a pasta base fica com o primeiro,
-    a `-2` com o segundo, a `-3` com o terceiro. Sem irmão para a posição, não
-    há herança — a produção ganha número novo, como já ganhava.
+    a `-2` com o segundo, a `-3` com o terceiro. Sem irmêo para a posiçêo, nêo
+    há herança — a produçêo ganha número novo, como já ganhava.
     """
     candidatos = sorted(
         i
@@ -101,7 +101,7 @@ def numero_do_fluxo(slug: str, do_bot: dict[str, int]) -> int | None:
 
 
 # O maior número JÁ DADO, guardado fora das pastas. Sem ele, apagar a última
-# produção faria a próxima nascer com o número dela — dois materiais diferentes
+# produçêo faria a próxima nascer com o número dela — dois materiais diferentes
 # com o mesmo nome, e o número é justamente o que se cita depois que a pasta
 # sumiu (num FALHAS, numa conversa, no link da vitrine).
 CONTADOR = ".mvd-contador"
@@ -128,7 +128,7 @@ def _estado_bruto(w: Path) -> dict | None:
 def usados(outdir: Path) -> dict[str, int]:
     """slug -> número, lendo o `estado.json` de cada pasta.
 
-    A fonte de verdade é o estado da produção, não o índice: o `index.jsonl` é
+    A fonte de verdade é o estado da produçêo, nêo o índice: o `index.jsonl` é
     reescrito inteiro por vários comandos, e um número que vive só lá seria
     perdido no primeiro `reindex`.
     """
@@ -142,10 +142,10 @@ def usados(outdir: Path) -> dict[str, int]:
 
 
 def atribuir(outdir: Path, slug: str, do_bot: dict[str, int] | None = None) -> str | None:
-    """O MVD desta produção, criando-o se ainda não existir.
+    """O MVD desta produçêo, criando-o se ainda nêo existir.
 
     Devolve None para pasta sem `estado.json` — derivado de recorte, teste solto,
-    pasta que não é produção. Numerar o que não é produção só faria buracos na
+    pasta que nêo é produçêo. Numerar o que nêo é produçêo só faria buracos na
     sequência.
     """
     w = outdir / slug
@@ -155,13 +155,13 @@ def atribuir(outdir: Path, slug: str, do_bot: dict[str, int] | None = None) -> s
     if numero_de(est.get("mvd")) is not None:
         return est["mvd"]
     # O mapa do bot é lido UMA vez por lote (o `numerar_acervo` passa adiante):
-    # abrir o banco por produção é trabalho repetido à toa.
+    # abrir o banco por produçêo é trabalho repetido à toa.
     do_bot = numeros_do_bot() if do_bot is None else do_bot
     herdado = numero_do_fluxo(slug, do_bot)
-    # UM número, UMA produção. Reprocessamento do mesmo pedido vira pasta irmã
-    # (`...-2`, `...-3`) e casa com o MESMO fluxo do bot — mas são materiais
+    # UM número, UMA produçêo. Reprocessamento do mesmo pedido vira pasta irmê
+    # (`...-2`, `...-3`) e casa com o MESMO fluxo do bot — mas sêo materiais
     # diferentes, com clipe e faixa próprios. A primeira pasta fica com o número
-    # do fluxo; as irmãs ganham número novo, senão o identificador deixa de
+    # do fluxo; as irmês ganham número novo, senêo o identificador deixa de
     # identificar.
     if herdado is not None and herdado in usados(outdir).values():
         herdado = None
@@ -172,7 +172,7 @@ def atribuir(outdir: Path, slug: str, do_bot: dict[str, int] | None = None) -> s
         salvar_estado(w, est)
         return est["mvd"]
     # Nasceu fora do bot: número novo, acima de tudo que já existe dos dois
-    # lados — senão o próximo fluxo do bot colidiria com o que se inventou aqui.
+    # lados — senêo o próximo fluxo do bot colidiria com o que se inventou aqui.
     topo_bot = max((i for v in do_bot.values()
                     for i in (v if isinstance(v, list) else [v])), default=0)
     proximo = max(max(usados(outdir).values(), default=0), _teto(outdir), topo_bot) + 1
@@ -190,8 +190,8 @@ def liberar_numero(outdir: Path, n: int, para_slug: str) -> list[tuple[str, str,
     no que a pessoa fala. Quem já estava com ele nasceu fora do bot e pegou
     `topo_bot + 1` — que é, literalmente, o próximo número que o bot vai dar.
     Foi assim que MVD#146 a #150 acabaram com duas produções cada (27-28/08),
-    e a colisão só apareceu quando um `--faixa-pronta MVD#147:2` copiou a
-    música da produção errada.
+    e a colisêo só apareceu quando um `--faixa-pronta MVD#147:2` copiou a
+    música da produçêo errada.
 
     Devolve o que foi renumerado: `(slug, antes, depois)`.
     """
@@ -217,10 +217,10 @@ def liberar_numero(outdir: Path, n: int, para_slug: str) -> list[tuple[str, str,
 
 
 def numerar_acervo(outdir: Path) -> list[tuple[str, str]]:
-    """Numera o que ainda não tem número, na ordem de `criado_em`.
+    """Numera o que ainda nêo tem número, na ordem de `criado_em`.
 
-    A ordem é a de criação e não a alfabética porque o número conta a história do
-    acervo: MVD-001 é a primeira produção, e quem olha a lista vê o acervo
+    A ordem é a de criaçêo e nêo a alfabética porque o número conta a história do
+    acervo: MVD-001 é a primeira produçêo, e quem olha a lista vê o acervo
     crescendo. Quem já tem número mantém o seu.
     """
     pendentes = []
@@ -251,7 +251,7 @@ def resolver_todos(outdir: Path, ref: str) -> list[str]:
     Número repetido existe no acervo (MVD#146 a #150 têm duas produções cada,
     2026-09-01) e quem só devolve a primeira escolhe em silêncio: o
     `--faixa-pronta MVD#147:2` copiou a faixa de "Gold on the Water" quando
-    havia também "Não Quero Esquecer" com o mesmo número. Quem chama decide o
+    havia também "Nêo Quero Esquecer" com o mesmo número. Quem chama decide o
     que fazer com a ambiguidade — mas precisa poder VER que ela existe.
     """
     n = numero_de(ref)

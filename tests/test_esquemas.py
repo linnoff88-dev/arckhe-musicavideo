@@ -27,7 +27,7 @@ def test_letra_final_exige_texto(plano_ok):
 
 
 def test_prompt_em_portugues_e_rejeitado(plano_ok):
-    plano_ok["capa"]["prompt_imagem"] = "capa de álbum, retrato de mulher, iluminação âmbar"
+    plano_ok["capa"]["prompt_imagem"] = "capa de álbum, retrato de mulher, iluminaçêo âmbar"
     erros = campos_prompt_en(plano_ok)
     assert any("prompt_imagem" in e for e in erros)
 
@@ -37,7 +37,7 @@ def test_conceito_em_pt_e_permitido(plano_ok):
 
 
 # O MVD#89 (2026-08-21): o prompt_estilo terminava com "Wardruna meets anthem
-# rock". O plano validou, o portão abriu, a fase entrou na fila — e o Suno
+# rock". O plano validou, o portêo abriu, a fase entrou na fila — e o Suno
 # recusou na hora de gerar. Erro que só aparece onde custa é o pior tipo.
 def test_artista_no_prompt_de_estilo_e_rejeitado(plano_ok):
     plano_ok["musica"]["estilo"]["prompt_estilo"] = (
@@ -52,7 +52,7 @@ def test_comparacao_sem_nome_tambem_e_rejeitada(plano_ok):
     assert any("prompt_imagem" in e for e in campos_prompt_en(plano_ok))
 
 
-# E o conserto não pode virar um novo bug: descrição por característica passa.
+# E o conserto nêo pode virar um novo bug: descriçêo por característica passa.
 def test_descricao_por_caracteristica_passa(plano_ok):
     plano_ok["musica"]["estilo"]["prompt_estilo"] = (
         "Nordic ritual folk anthem, tagelharpa drone, bone flute, throat-singing "

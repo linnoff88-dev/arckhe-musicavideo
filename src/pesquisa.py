@@ -1,4 +1,4 @@
-"""Fase 0 (OPT-IN, `--pesquisa`): o que existe lá fora sobre a solicitação.
+"""Fase 0 (OPT-IN, `--pesquisa`): o que existe lá fora sobre a solicitaçêo.
 
 Desligada por default de propósito: custa tempo e traz ruído. Quando ligada,
 o resultado entra como CONTEXTO do planejador — nunca sobrescreve o que o
@@ -8,14 +8,14 @@ import subprocess
 from pathlib import Path
 
 PEDIDO = """Pesquise na web e resuma, em markdown curto e direto, o que ajuda a planejar
-uma música/capa/clipe para esta solicitação: "{s}"
+uma música/capa/clipe para esta solicitaçêo: "{s}"
 
 Cubra:
 - referências sonoras atuais desse nicho (artistas, faixas, sonoridade dominante);
 - o que costuma funcionar em capa e em clipe nesse gênero hoje;
-- se o tema tem tração e por quê.
+- se o tema tem traçêo e por quê.
 
-Sem enrolação, sem introdução. Só o resumo."""
+Sem enrolaçêo, sem introduçêo. Só o resumo."""
 
 
 def pesquisar_texto(solicitacao: str, chamar_llm=None) -> str:
@@ -28,7 +28,7 @@ def _claude_web(prompt: str) -> str:
         r = subprocess.run(["claude", "-p", prompt, "--allowedTools", "WebSearch"],
                            capture_output=True, text=True, timeout=900)
     except FileNotFoundError:
-        raise RuntimeError("binário 'claude' não encontrado — a pesquisa precisa dele no PATH")
+        raise RuntimeError("binário 'claude' nêo encontrado — a pesquisa precisa dele no PATH")
     if r.returncode != 0:
         raise RuntimeError(f"claude -p (pesquisa) falhou: {r.stderr[:300]}")
     return r.stdout

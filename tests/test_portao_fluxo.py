@@ -1,4 +1,4 @@
-"""O fluxo completo do portão de artefato, do jeito que você vai usar."""
+"""O fluxo completo do portêo de artefato, do jeito que você vai usar."""
 import json
 import pytest
 from pathlib import Path
@@ -100,4 +100,4 @@ def test_faz_avisa_quando_tudo_esta_esperando_revisao(outdir, slug, capsys):
     faz(outdir, slug, ["musica"], sim=True, reg=_reg(ProvDuasFaixas()))
     rc = faz(outdir, slug, None, sim=True, reg=_reg(ProvDuasFaixas()))
     assert rc == 1
-    assert "esperando sua revisão" in capsys.readouterr().out
+    assert "esperando sua revisêo" in capsys.readouterr().out

@@ -1,4 +1,4 @@
-"""O que sobe, o que não sobe, e como a URL local vira URL do HF."""
+"""O que sobe, o que nêo sobe, e como a URL local vira URL do HF."""
 import json
 
 from src import nuvem, publicahf
@@ -18,8 +18,8 @@ def _producao(base, slug, arquivos):
 
 
 def test_raw_nunca_sobe(tmp_path):
-    """1209 dos 1365 mp4 do acervo são shots intermediários: eles são a maior
-    parte do peso e não aparecem em painel nenhum."""
+    """1209 dos 1365 mp4 do acervo sêo shots intermediários: eles sêo a maior
+    parte do peso e nêo aparecem em painel nenhum."""
     w = _producao(tmp_path, "p", ["capa.png", "faixa-1.mp3", "clipe-1.mp4",
                                   "raw/shot-01.mp4", "raw/capa-crua.png"])
     nomes = {f.name for f in publicahf.arquivos_de(w)}
@@ -27,7 +27,7 @@ def test_raw_nunca_sobe(tmp_path):
 
 
 def test_clipe_mp4_nao_sobe_quando_ha_versionado(tmp_path):
-    """Ele é cópia da versão aprovada — 28 dos 29 são byte a byte iguais a um
+    """Ele é cópia da versêo aprovada — 28 dos 29 sêo byte a byte iguais a um
     `clipe-N.mp4`. O manifesto guarda qual é a aprovada, que é o que a cópia
     dizia."""
     w = _producao(tmp_path, "p", ["clipe.mp4", "clipe-1.mp4", "clipe-2.mp4"])
@@ -41,21 +41,21 @@ def test_producao_antiga_sem_versionado_sobe_o_clipe_mp4(tmp_path):
 
 
 def test_url_local_vira_url_do_hf(tmp_path):
-    """O painel serve da PASTA DE SAÍDA, então a URL nasce com `musicavideo/` na
+    """O painel serve da PASTA DE SAÍDA, entêo a URL nasce com `musicavideo/` na
     frente. Reescrever esperando só o slug deixava a URL local passar e a
     vitrine mostrava capa quebrada."""
     dado = {"capa": "musicavideo/p/capa.png?v=1",
             "faixas": [{"url": "musicavideo/p/faixa-1.mp3?v=2", "nome": "faixa-1.mp3"}],
-            "titulo": "não é URL"}
+            "titulo": "nêo é URL"}
     saida = publicahf._reescreve(dado, "p", "Conta/repo")
     base = "https://huggingface.co/datasets/Conta/repo/resolve/main/p/"
     assert saida["capa"] == base + "capa.png"
     assert saida["faixas"][0]["url"] == base + "faixa-1.mp3"
-    assert saida["titulo"] == "não é URL"
+    assert saida["titulo"] == "nêo é URL"
 
 
 def test_aprovar_marca_e_desmarcar_deixa_pendencia(tmp_path):
-    """Desmarcar o que já foi publicado NÃO pode só esquecer: acervo público
+    """Desmarcar o que já foi publicado NêO pode só esquecer: acervo público
     continuaria mostrando o que saiu do ar."""
     w = _producao(tmp_path, "p", ["capa.png"])
     assert nuvem.aprovar(w) == "aprovado"
@@ -76,7 +76,7 @@ def test_so_o_aprovado_entra_na_lista(tmp_path):
 
 def test_manifesto_nao_leva_o_video_da_analise(tmp_path, monkeypatch):
     """`fonte.mp4` é vídeo de terceiros baixado do YouTube: re-hospedar é
-    redistribuição. A análise vale pelo texto."""
+    redistribuiçêo. A análise vale pelo texto."""
     monkeypatch.setattr(publicahf.painel, "coletar", lambda raiz: {
         "musicavideo": [{"slug": "p", "capa": "musicavideo/p/capa.png?v=1", "doc": "x"}],
         "analisevideo": [{"slug": "a", "video": "analisevideo/a/fonte.mp4",
@@ -130,7 +130,7 @@ def test_manifesto_novo_vira_commit_e_chega_no_origin(tmp_path):
 
 
 def test_manifesto_igual_nao_vira_commit_vazio(tmp_path):
-    """Rodar duas vezes não polui o histórico da vitrine."""
+    """Rodar duas vezes nêo polui o histórico da vitrine."""
     app, _ = _repo_app(tmp_path)
     alvo = publicahf.gravar_no_app(_man(), app=app, log=lambda *a: None)
     publicahf.subir_app(alvo, _man(), log=lambda *a: None)
@@ -139,17 +139,17 @@ def test_manifesto_igual_nao_vira_commit_vazio(tmp_path):
 
 
 def test_app_sem_git_nao_explode(tmp_path):
-    """O manifesto foi escrito; não ter repo é aviso, não falha."""
+    """O manifesto foi escrito; nêo ter repo é aviso, nêo falha."""
     app = tmp_path / "solto"
     (app / "data").mkdir(parents=True)
     (app / "package.json").write_text("{}")
     alvo = publicahf.gravar_no_app(_man(), app=app, log=lambda *a: None)
     ditos = []
     assert publicahf.subir_app(alvo, _man(), log=ditos.append) is False
-    assert any("não é repo git" in d for d in ditos)
+    assert any("nêo é repo git" in d for d in ditos)
 
 
-# --- o que precisa subir não é tudo o que está aprovado ----------------------
+# --- o que precisa subir nêo é tudo o que está aprovado ----------------------
 
 def _aprovada(base, slug, publicado_em=None):
     w = _producao(base, slug, ["capa.png", "clipe-1.mp4"])
@@ -171,7 +171,7 @@ def test_publicado_e_intocado_fica_de_fora(tmp_path):
 
 
 def test_arquivo_final_mais_novo_faz_voltar_a_fila(tmp_path):
-    """Refazer o clipe de uma produção já publicada tem de reenviar."""
+    """Refazer o clipe de uma produçêo já publicada tem de reenviar."""
     import datetime as dt
     import os
     quando = "2099-01-01T00:00:00-03:00"
@@ -184,7 +184,7 @@ def test_arquivo_final_mais_novo_faz_voltar_a_fila(tmp_path):
 
 def test_estado_json_nao_conta_como_mudanca(tmp_path):
     """`marcar_publicado` reescreve o `estado.json` DEPOIS de carimbar a hora.
-    Se ele entrasse na conta, toda produção pareceria mudada para sempre."""
+    Se ele entrasse na conta, toda produçêo pareceria mudada para sempre."""
     _aprovada(tmp_path, "p", publicado_em="2099-01-01T00:00:00-03:00")
     from src.estado import carregar_estado, salvar_estado
     w = tmp_path / "p"
@@ -199,7 +199,7 @@ def test_carimbo_ilegivel_sobe_em_vez_de_adivinhar(tmp_path):
 
 def test_numero_vem_do_estado_e_nao_do_indice(tmp_path):
     """O `index.jsonl` só é reescrito por quem mexe em estado ou por um
-    `reindex`. Uma renumeração feita direto no `estado.json` ficava invisível —
+    `reindex`. Uma renumeraçêo feita direto no `estado.json` ficava invisível —
     foi assim que a vitrine passou dias mostrando `MVD-013` enquanto o disco já
     dizia `MVD#113`."""
     import json as J
@@ -214,10 +214,10 @@ def test_numero_vem_do_estado_e_nao_do_indice(tmp_path):
     assert [x["mvd"] for x in achado] == ["MVD#113"]
 
 
-# --- o botão que sobe de verdade --------------------------------------------
+# --- o botêo que sobe de verdade --------------------------------------------
 
 def test_subida_sem_trava_diz_que_comecou(tmp_path, monkeypatch):
-    """O botão dizia 'subir para a nuvem' e só marcava: sem o cron (retirado na
+    """O botêo dizia 'subir para a nuvem' e só marcava: sem o cron (retirado na
     v1.3.0) o card ficava em `aprovado` para sempre."""
     from src import subida
     monkeypatch.setattr(subida, "TRAVA", tmp_path / "trava")
@@ -230,7 +230,7 @@ def test_subida_sem_trava_diz_que_comecou(tmp_path, monkeypatch):
 
 
 def test_uma_subida_por_vez(tmp_path, monkeypatch):
-    """Dois uploads de gigabytes concorrendo só multiplicam banda e confusão."""
+    """Dois uploads de gigabytes concorrendo só multiplicam banda e confusêo."""
     from src import subida
     monkeypatch.setattr(subida, "TRAVA", tmp_path / "trava")
     monkeypatch.setattr(subida, "_pid_vivo", lambda pid: True)
@@ -248,7 +248,7 @@ def test_trava_de_processo_morto_nao_prende_o_painel(tmp_path, monkeypatch):
 
 
 def test_zumbi_nao_conta_como_subindo(tmp_path, monkeypatch):
-    """O painel é o pai e não colhe o filho: terminado, ele vira zumbi e o
+    """O painel é o pai e nêo colhe o filho: terminado, ele vira zumbi e o
     `os.kill(pid, 0)` responde que está vivo. O selo `subindo…` ficaria pulsando
     para sempre numa subida que já acabou — foi o que aconteceu com o MVD#124."""
     import subprocess as sp
@@ -257,7 +257,7 @@ def test_zumbi_nao_conta_como_subindo(tmp_path, monkeypatch):
     from pathlib import Path as _P
     from src import subida
     monkeypatch.setattr(subida, "TRAVA", tmp_path / "trava")
-    filho = sp.Popen([_sys.executable, "-c", "pass"])    # de propósito: NÃO colhido
+    filho = sp.Popen([_sys.executable, "-c", "pass"])    # de propósito: NêO colhido
     (tmp_path / "trava").write_text(f"{filho.pid}:p\n")
     st = _P(f"/proc/{filho.pid}/status")
     for _ in range(60):                                  # espera virar zumbi
@@ -268,8 +268,8 @@ def test_zumbi_nao_conta_como_subindo(tmp_path, monkeypatch):
 
 
 def test_fila_de_aprovados_se_esvazia_sozinha(tmp_path, monkeypatch):
-    """`aprovado` não pode ser um beco: sem cron, ficaria esperando alguém rodar
-    o comando à mão — a reclamação que originou a subida pelo painel."""
+    """`aprovado` nêo pode ser um beco: sem cron, ficaria esperando alguém rodar
+    o comando à mêo — a reclamaçêo que originou a subida pelo painel."""
     from src import subida
     monkeypatch.setattr(subida, "TRAVA", tmp_path / "trava")
     monkeypatch.setattr(subida, "em_andamento", lambda: None)
@@ -294,7 +294,7 @@ def test_nada_comeca_enquanto_algo_sobe(tmp_path, monkeypatch):
 
 def test_painel_chama_a_fila_na_pasta_certa(tmp_path, monkeypatch):
     """Passar `base / "musicavideo"` (com `base` já sendo o acervo) aponta para
-    pasta que não existe — e o guard de OSError engolia o erro em silêncio."""
+    pasta que nêo existe — e o guard de OSError engolia o erro em silêncio."""
     from src import painel, subida
     vistos = []
     monkeypatch.setattr(subida, "proxima", lambda outdir, **k: vistos.append(outdir))
@@ -305,10 +305,10 @@ def test_painel_chama_a_fila_na_pasta_certa(tmp_path, monkeypatch):
     assert vistos == [base] and vistos[0].is_dir()
 
 
-# --------------------------------------------------- aprovação POR FAIXA (v2.1)
+# --------------------------------------------------- aprovaçêo POR FAIXA (v2.1)
 #
-# O Suno entrega duas músicas por pedido, e elas são músicas diferentes. Aprovar
-# a produção inteira obrigava a levar as duas para a vitrine — ou nenhuma.
+# O Suno entrega duas músicas por pedido, e elas sêo músicas diferentes. Aprovar
+# a produçêo inteira obrigava a levar as duas para a vitrine — ou nenhuma.
 
 
 def test_aprovar_uma_faixa_nao_leva_a_outra(tmp_path):
@@ -320,13 +320,13 @@ def test_aprovar_uma_faixa_nao_leva_a_outra(tmp_path):
     nomes = {f.name for f in publicahf.arquivos_a_subir(w)}
     assert "faixa-1.mp3" in nomes and "clipe-1.mp4" in nomes
     assert "faixa-2.mp3" not in nomes and "clipe-2.mp4" not in nomes
-    assert "capa.png" in nomes            # a capa da produção é de todas
+    assert "capa.png" in nomes            # a capa da produçêo é de todas
 
 
 def test_faixa_aprovada_depois_da_publicacao_ainda_sobe(tmp_path):
-    """O buraco do modelo antigo: `publicado_em` era da PRODUÇÃO, e o filtro de
-    reenvio olhava mtime. A faixa 2 nasceu antes daquele carimbo, então
-    aprová-la depois não mudava nada no disco — e ela nunca subia."""
+    """O buraco do modelo antigo: `publicado_em` era da PRODUÇêO, e o filtro de
+    reenvio olhava mtime. A faixa 2 nasceu antes daquele carimbo, entêo
+    aprová-la depois nêo mudava nada no disco — e ela nunca subia."""
     w = _producao(tmp_path, "p", ["capa.png", "faixa-1.mp3", "clipe-1.mp4",
                                   "faixa-2.mp3", "clipe-2.mp4"])
     nuvem.aprovar(w, faixa="1")
@@ -336,11 +336,11 @@ def test_faixa_aprovada_depois_da_publicacao_ainda_sobe(tmp_path):
     assert publicahf.a_subir(tmp_path) == ["p"]
     nomes = {f.name for f in publicahf.arquivos_a_subir(w)}
     assert "clipe-2.mp4" in nomes
-    assert "clipe-1.mp4" not in nomes     # essa já está lá e não mudou
+    assert "clipe-1.mp4" not in nomes     # essa já está lá e nêo mudou
 
 
 def test_estado_antigo_vale_como_todas_as_faixas_aprovadas(tmp_path):
-    """Acervo já marcado antes desta versão não pode desaparecer da vitrine."""
+    """Acervo já marcado antes desta versêo nêo pode desaparecer da vitrine."""
     w = _producao(tmp_path, "p", ["faixa-1.mp3", "faixa-2.mp3"])
     nuvem.aprovar(w)                       # gesto antigo, sem faixa
     assert nuvem.situacao_faixa(w, "1") == "aprovado"
@@ -381,8 +381,8 @@ def test_manifesto_so_mostra_a_faixa_publicada(tmp_path, monkeypatch):
 
 
 def test_slug_nomeado_reenvia_mas_nao_inventa_faixa(tmp_path):
-    """`publica-hf <slug>` ignora o "já subiu e não mudou" — é o que o botão do
-    painel usa. O que ele NÃO pode ignorar é a escolha: com a faixa 2 fora, o
+    """`publica-hf <slug>` ignora o "já subiu e nêo mudou" — é o que o botêo do
+    painel usa. O que ele NêO pode ignorar é a escolha: com a faixa 2 fora, o
     alvo nomeado mandava a pasta inteira e as duas músicas apareciam na
     vitrine."""
     w = _producao(tmp_path, "p", ["capa.png", "faixa-1.mp3", "clipe-1.mp4",

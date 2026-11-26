@@ -18,7 +18,7 @@ def test_tudo_respeita_teto(outdir, plano_ok, monkeypatch):
             return 5.0
 
         def gerar(self, m, p, w):
-            raise AssertionError("não deveria gerar")
+            raise AssertionError("nêo deveria gerar")
 
     import src.executor as ex
     monkeypatch.setattr(ex, "carregar_registry", lambda: {

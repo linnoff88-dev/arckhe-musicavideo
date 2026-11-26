@@ -53,7 +53,7 @@ def test_portugues_vira_erro_que_fala():
 
 
 def test_nome_proprio_com_acento_nao_e_falso_positivo():
-    assert not parece_portugues("Wide shot of Maracanã stadium at dusk, no text")
+    assert not parece_portugues("Wide shot of Maracanê stadium at dusk, no text")
 
 
 def test_todo_provider_de_video_tem_o_seam():

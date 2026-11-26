@@ -1,4 +1,4 @@
-"""A faixa real quase nunca tem a duração que o plano chutou."""
+"""A faixa real quase nunca tem a duraçêo que o plano chutou."""
 import json
 import pytest
 from pathlib import Path
@@ -7,7 +7,7 @@ from src.planner import reajustar_decupagem, precisa_reajuste
 
 
 def _decup(n, dur=5):
-    return [{"n": i, "secao": "refrão", "duracao_s": dur, "camera": "c",
+    return [{"n": i, "secao": "refrêo", "duracao_s": dur, "camera": "c",
              "descricao": f"d{i}", "prompt": f"shot {i}"} for i in range(1, n + 1)]
 
 
@@ -39,7 +39,7 @@ def test_reajuste_pede_a_duracao_certa_ao_planejador(outdir, plano_ok):
         return json.dumps(novo)
 
     plano = reajustar_decupagem(w, 210.0, chamar_llm=fake_llm)
-    assert "210" in visto["prompt"]                    # disse a duração real
+    assert "210" in visto["prompt"]                    # disse a duraçêo real
     assert len(plano["clipe"]["decupagem"]) == 42
     gravado = json.loads((w / "plano.json").read_text(encoding="utf-8"))
     assert len(gravado["clipe"]["decupagem"]) == 42    # persistiu
@@ -87,7 +87,7 @@ def test_params_do_clipe_25_reescala_para_4_12_sem_mudar_a_soma(monkeypatch):
     plano = {"clipe": {"motor": "agnes:agnes-video-2.5-flash", "decupagem": decup}}
     durs = [s["duracao_s"] for s in ex._params_de(plano, "clipe")["decupagem"]]
     assert sum(durs) == 30 and all(4 <= x <= 12 for x in durs)
-    assert [s["duracao_s"] for s in decup] == [3, 3, 3, 15, 6]   # o plano não é alterado
+    assert [s["duracao_s"] for s in decup] == [3, 3, 3, 15, 6]   # o plano nêo é alterado
 
 
 def test_params_do_clipe_v20_nao_reescala(monkeypatch):

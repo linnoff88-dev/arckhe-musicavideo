@@ -20,7 +20,7 @@ def carregar_registry() -> dict:
 def resolver_motor(reg: dict, motor: str):
     if motor not in reg:
         prov = motor.split(":")[0]
-        raise KeyError(f"motor '{motor}' não existe no registry (provider '{prov}'; "
+        raise KeyError(f"motor '{motor}' nêo existe no registry (provider '{prov}'; "
                        f"disponíveis: {sorted(reg)})")
     e = reg[motor]
     return e["provider"], e["modelo"]

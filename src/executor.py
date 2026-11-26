@@ -1,4 +1,4 @@
-"""Fase 2: executa as partes aprovadas. Falha de uma parte não derruba as outras."""
+"""Fase 2: executa as partes aprovadas. Falha de uma parte nêo derruba as outras."""
 import json
 import re
 import shutil
@@ -16,12 +16,12 @@ ARTEFATOS = {"musica": "faixa.mp3", "capa": "capa.png", "clipe": "clipe.mp4"}
 
 
 # "album cover" é um PEDIDO DE TIPOGRAFIA: capa de disco tem letra, e o modelo
-# desenha letra — garatuja, porque nenhum gerador escreve de verdade. E não
-# adianta pôr no negativo: o flux não tem prompt negativo, ele ignora o campo
+# desenha letra — garatuja, porque nenhum gerador escreve de verdade. E nêo
+# adianta pôr no negativo: o flux nêo tem prompt negativo, ele ignora o campo
 # (a Agnes respeita, por isso o defeito só apareceu ao trocar de motor, em
 # 2026-08-25: 6 de 13 capas vieram com texto falso).
 #
-# O título é NOSSO — `arte.compor_poster` desenha por cima. Então o que se pede
+# O título é NOSSO — `arte.compor_poster` desenha por cima. Entêo o que se pede
 # ao gerador é a imagem limpa, e isso se diz no positivo.
 _TIPOGRAFIA = re.compile(
     r"\b(album cover|album art|cover art|poster art|movie poster|book cover)\b\s*,?\s*",
@@ -31,8 +31,8 @@ _TIPOGRAFIA = re.compile(
 # título em negrito na base, garatuja, exatamente onde o nosso título real vai.
 _CLAUSULA_TEXTO = re.compile(r"\b(title|text|typograph\w*|lettering|caption|logo|watermark|signage)\b",
                              re.IGNORECASE)
-# A instrução de limpeza NÃO pode conter as palavras que queremos evitar: o
-# modelo desenha o que lê, inclusive dentro de uma negação. Então se descreve a
+# A instruçêo de limpeza NêO pode conter as palavras que queremos evitar: o
+# modelo desenha o que lê, inclusive dentro de uma negaçêo. Entêo se descreve a
 # superfície como limpa, sem nunca nomear letra.
 _LIMPO = "clean unmarked surfaces, bare walls and open sky, calm uncluttered lower third"
 
@@ -41,7 +41,7 @@ def prompt_sem_tipografia(prompt: str) -> str:
     """Tira do positivo tudo que PEÇA tipografia — o título é nosso, composto
     por cima em `arte.compor_poster`.
 
-    Não adianta pôr no negativo: o flux (default global de imagem) não tem
+    Nêo adianta pôr no negativo: o flux (default global de imagem) nêo tem
     prompt negativo, aceita o campo e ignora. Medido em 2026-08-25: 6 de 13
     capas vieram com texto falso, e as refeitas continuaram vindo enquanto a
     cláusula "space for bold title at the bottom" seguia no prompt.
@@ -78,7 +78,7 @@ def _params_de(plano: dict, parte: str) -> dict:
 
 
 def _reajustar_pela_faixa(w: Path, plano: dict, estado: dict) -> dict:
-    """Se a faixa pronta tem duração bem diferente do que o plano chutou, o
+    """Se a faixa pronta tem duraçêo bem diferente do que o plano chutou, o
     planejador refaz a decupagem ANTES de gerar vídeo — que é o passo caro."""
     from src.planner import precisa_reajuste, reajustar_decupagem
     if estado["partes"]["musica"]["estado"] != "pronto":
@@ -97,23 +97,23 @@ def _reajustar_pela_faixa(w: Path, plano: dict, estado: dict) -> dict:
     try:
         return reajustar_decupagem(w, dur, nucleo=nucleo)
     except (ValueError, RuntimeError) as e:
-        print(f"clipe: não deu pra reajustar a decupagem ({e}) — seguindo com a atual")
+        print(f"clipe: nêo deu pra reajustar a decupagem ({e}) — seguindo com a atual")
         return plano
 
 
 def _medir_nucleo(w: Path, faixa: Path) -> dict | None:
-    """O trecho de 12s mais forte da faixa, medido na onda (não opinado).
+    """O trecho de 12s mais forte da faixa, medido na onda (nêo opinado).
 
     Serve a duas coisas: dizer ao planejador onde investir o melhor plano, e
-    marcar de onde sai o Short (`musicavideo curto <slug>`). Falhar aqui não
-    pode custar o clipe — é informação a mais, não requisito.
+    marcar de onde sai o Short (`musicavideo curto <slug>`). Falhar aqui nêo
+    pode custar o clipe — é informaçêo a mais, nêo requisito.
     """
     import json
     from src.nucleo import nucleo_de, NucleoError
     try:
         n = nucleo_de(faixa)
     except (NucleoError, FileNotFoundError) as erro:
-        print(f"núcleo: não deu para medir ({erro})")
+        print(f"núcleo: nêo deu para medir ({erro})")
         return None
     n["faixa"] = faixa.name
     (w / "nucleo.json").write_text(json.dumps(n, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -141,7 +141,7 @@ def faixa_aprovada(w: Path, estado: dict | None = None) -> Path | None:
 
 
 def _montar_com_a_faixa(w: Path, r, plano: dict):
-    """Um clipe sem a música é só um vídeo. Cada faixa vira uma versão do MESMO
+    """Um clipe sem a música é só um vídeo. Cada faixa vira uma versêo do MESMO
     vídeo — o Suno entrega duas e você só descobre qual serve ouvindo as duas."""
     from src.montagem import montar_todas, faixas_existentes, MontagemError
     if not faixas_existentes(w):
@@ -166,23 +166,23 @@ def _montar_com_a_faixa(w: Path, r, plano: dict):
     return r
 
 
-# O motor da imagem PRÓPRIA da versão 2: local, no DGX, custo zero. Não é o
+# O motor da imagem PRÓPRIA da versêo 2: local, no DGX, custo zero. Nêo é o
 # motor do plano de propósito — o plano pode estar num provedor pago, e uma
-# segunda capa não vale uma segunda cobrança.
+# segunda capa nêo vale uma segunda cobrança.
 MOTOR_CAPA_EXTRA = "inemaimg:flux2-klein"
 
 
 def crua_da_versao(w: Path, plano: dict, n: int, refaz: bool = False) -> Path | None:
-    """Uma IMAGEM nova para a versão n, pelo inemaimg — não o mesmo fundo.
+    """Uma IMAGEM nova para a versêo n, pelo inemaimg — nêo o mesmo fundo.
 
     Antes as duas capas eram a MESMA imagem com um selo diferente no canto: no
     painel elas apareciam lado a lado idênticas, e o selo é o único jeito de
-    saber qual é qual. São dois vídeos distintos no canal; cada um merece a sua
-    imagem. O prompt é o mesmo (é a mesma música) — o que muda é a geração.
+    saber qual é qual. Sêo dois vídeos distintos no canal; cada um merece a sua
+    imagem. O prompt é o mesmo (é a mesma música) — o que muda é a geraçêo.
 
-    Devolve None quando o servidor local não responde: a capa da versão cai de
+    Devolve None quando o servidor local nêo responde: a capa da versêo cai de
     volta no fundo compartilhado, que é o que existia antes. Segunda capa é
-    ganho, não requisito.
+    ganho, nêo requisito.
     """
     from src.registry import carregar_registry, resolver_motor
     alvo = w / "raw" / f"capa-crua-v{n}.png"
@@ -190,7 +190,7 @@ def crua_da_versao(w: Path, plano: dict, n: int, refaz: bool = False) -> Path | 
         return alvo
     # MESMO caminho da capa principal: o prompt passa pelo `prompt_sem_tipografia`.
     # Sem isso o flux desenha garatuja de título no fundo — foi o que saiu no
-    # primeiro teste desta função (2026-08-27), exatamente o defeito de
+    # primeiro teste desta funçêo (2026-08-27), exatamente o defeito de
     # 2026-08-25 voltando por uma porta nova.
     prompt = prompt_sem_tipografia((plano.get("capa") or {}).get("prompt_imagem") or "")
     if not prompt:
@@ -208,7 +208,7 @@ def crua_da_versao(w: Path, plano: dict, n: int, refaz: bool = False) -> Path | 
     tmp.mkdir(parents=True, exist_ok=True)
     try:
         # O provider grava sempre em `<workdir>/capa.png`: por isso a pasta
-        # temporária — a capa principal do slug não pode ser sobrescrita.
+        # temporária — a capa principal do slug nêo pode ser sobrescrita.
         r = prov.gerar(modelo["id"], {"prompt": prompt,
                                       "prompt_negativo": (plano["capa"].get("prompt_negativo") or ""),
                                       "tamanho": "1024x1024"}, tmp)
@@ -216,7 +216,7 @@ def crua_da_versao(w: Path, plano: dict, n: int, refaz: bool = False) -> Path | 
         Path(r.arquivo).replace(alvo)
         return alvo
     except Exception as e:
-        print(f"capa v{n}: geração falhou ({e}) — usando o fundo da capa principal")
+        print(f"capa v{n}: geraçêo falhou ({e}) — usando o fundo da capa principal")
         return None
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -225,18 +225,18 @@ def crua_da_versao(w: Path, plano: dict, n: int, refaz: bool = False) -> Path | 
 def _capas_por_versao(w: Path, plano: dict, bruta: Path, tagline: str) -> None:
     """Uma capa por FAIXA existente — e, da segunda em diante, imagem própria.
 
-    O Suno entrega duas, e as duas viram clipe. A versão 1 fica com o fundo da
+    O Suno entrega duas, e as duas viram clipe. A versêo 1 fica com o fundo da
     capa principal (é a que já foi aprovada); as seguintes ganham uma imagem
-    gerada só para elas, com o mesmo prompt. O título NÃO muda: é a mesma
+    gerada só para elas, com o mesmo prompt. O título NêO muda: é a mesma
     música, e nome diferente faria o acervo e a busca mentirem — quem separa as
-    duas é o selo VERSÃO.
+    duas é o selo VERSêO.
 
-    Falhar aqui não derruba nada: a capa principal já está pronta.
+    Falhar aqui nêo derruba nada: a capa principal já está pronta.
     """
     from src.arte import compor, ArteError
     faixas = sorted(w.glob("faixa-*.mp3"))
     if len(faixas) < 2:
-        return                      # uma faixa só não precisa de selo
+        return                      # uma faixa só nêo precisa de selo
     for f in faixas:
         try:
             n = int(f.stem.split("-")[-1])
@@ -248,7 +248,7 @@ def _capas_por_versao(w: Path, plano: dict, bruta: Path, tagline: str) -> None:
                    plano["capa"].get("template", ""), w / f"capa-v{n}.png",
                    tagline=tagline, versao=n)
         except (ArteError, OSError, ValueError) as e:
-            print(f"capa: sem a capa da versão {n} ({e})")
+            print(f"capa: sem a capa da versêo {n} ({e})")
             return
     print(f"capa: {len(faixas)} versões marcadas (capa-v1.png…)")
 
@@ -257,8 +257,8 @@ def _compor_arte_da_capa(w: Path, r, plano: dict):
     """A imagem do gerador é o FUNDO; a capa é ela com o título escrito por cima.
 
     A crua fica guardada em `raw/capa-crua.png` — recompor a arte é de graça,
-    gerar imagem de novo não é. Se a composição falhar, a capa paga continua
-    valendo: entrega-se a crua com o aviso, em vez de perder a geração."""
+    gerar imagem de novo nêo é. Se a composiçêo falhar, a capa paga continua
+    valendo: entrega-se a crua com o aviso, em vez de perder a geraçêo."""
     from src.arte import compor, ArteError
     bruta = w / "raw" / "capa-crua.png"
     bruta.parent.mkdir(parents=True, exist_ok=True)
@@ -289,7 +289,7 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
     outdir = Path(outdir)
     w = outdir / slug
     if not (w / "plano.json").exists():
-        print(f"erro: slug '{slug}' não encontrado em {outdir}")
+        print(f"erro: slug '{slug}' nêo encontrado em {outdir}")
         return 1
     plano = json.loads((w / "plano.json").read_text(encoding="utf-8"))
     estado = carregar_estado(w)
@@ -299,22 +299,22 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
         plano[parte]["motor"] = motor
     reg = reg or carregar_registry()
     revisao = not sem_revisao
-    # `--aprovar`: promove `planejado → aprovado` nas partes que vão rodar.
+    # `--aprovar`: promove `planejado → aprovado` nas partes que vêo rodar.
     #
-    # Existe para o fluxo do BOT, onde o portão humano já aconteceu no chat:
-    # quem abriu aquele portão aprovou o PLANO inteiro, as três partes. Manter
-    # um segundo portão aqui dentro, invisível para quem está no Telegram, foi
+    # Existe para o fluxo do BOT, onde o portêo humano já aconteceu no chat:
+    # quem abriu aquele portêo aprovou o PLANO inteiro, as três partes. Manter
+    # um segundo portêo aqui dentro, invisível para quem está no Telegram, foi
     # o que travou o MVD#89 com a faixa paga e nada gerado.
     #
     # Idempotente de propósito: parte que já está `aprovado` (ou adiante) é
-    # deixada em paz, senão uma retentativa morreria em TransicaoInvalida.
+    # deixada em paz, senêo uma retentativa morreria em TransicaoInvalida.
     if aprovar:
         alvo_aprovar = partes if partes is not None else list(PARTES)
         for p in alvo_aprovar:
             if estado["partes"][p]["estado"] == "planejado":
-                # O evento é `ok`, não `aprova`: a máquina é
+                # O evento é `ok`, nêo `aprova`: a máquina é
                 # `planejado→(ok)→aprovado→(faz)→gerando→…→(aprova)→pronto`.
-                # `aprova` é o portão do ARTEFATO, lá na frente — usá-lo aqui
+                # `aprova` é o portêo do ARTEFATO, lá na frente — usá-lo aqui
                 # estourava TransicaoInvalida e derrubava a fase (MVD#91).
                 transicao(estado, p, "ok")
         salvar_estado(w, estado)
@@ -323,12 +323,12 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
         if not prontas:
             em_revisao = [p for p in PARTES if estado["partes"][p]["estado"] == "revisao"]
             if em_revisao:
-                print(f"esperando sua revisão: {', '.join(em_revisao)} — "
+                print(f"esperando sua revisêo: {', '.join(em_revisao)} — "
                       f"veja com `musicavideo revisa {slug}`")
                 return 1
             print("nada aprovado pra fazer — use `ok <slug> <parte>` antes")
             return 1
-        # MÚSICA PRIMEIRO: capa e clipe só depois da faixa aprovada (a duração
+        # MÚSICA PRIMEIRO: capa e clipe só depois da faixa aprovada (a duraçêo
         # dela é que ancora o clipe, e ninguém quer 2h de vídeo pra faixa rejeitada)
         est_mus = estado["partes"]["musica"]["estado"]
         if "musica" in prontas:
@@ -341,9 +341,9 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
             return 1
         else:
             partes = prontas
-    # PARTE JÁ PRONTA NÃO É ERRO — É NADA A FAZER. Com `--faixa-pronta`, a
+    # PARTE JÁ PRONTA NêO É ERRO — É NADA A FAZER. Com `--faixa-pronta`, a
     # música nasce `pronto`, e a fase `musica` do bot dispara `faz <slug>
-    # musica` do mesmo jeito: a recusa saía sem RECIBO, o portão não achava
+    # musica` do mesmo jeito: a recusa saía sem RECIBO, o portêo nêo achava
     # `musica: <arquivo>` e o fluxo morria com a faixa já no disco (MVD#157,
     # 2026-09-01). Sair 0 e imprimir o recibo é o que "já está feito" quer
     # dizer para quem lê a saída — e continua sem refazer nada.
@@ -353,7 +353,7 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
     partes = [p for p in partes if p not in ja_prontas]
     for p in partes:
         if estado["partes"][p]["estado"] not in ("aprovado", "erro"):
-            print(f"{p}: estado '{estado['partes'][p]['estado']}' não permite faz "
+            print(f"{p}: estado '{estado['partes'][p]['estado']}' nêo permite faz "
                   f"(precisa aprovado ou erro)")
             return 1
     if not partes:
@@ -392,7 +392,7 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
                   f"Retomar: musicavideo faz {slug} {p}")
             houve_teto = True
             continue
-        if p == "clipe":     # a faixa aprovada manda na duração do clipe
+        if p == "clipe":     # a faixa aprovada manda na duraçêo do clipe
             plano = _reajustar_pela_faixa(w, plano, estado)
         era_erro = estado["partes"][p]["estado"] == "erro"
         estado["partes"][p]["custo_estimado_usd"] = est[p]
@@ -404,7 +404,7 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
         try:
             pars = _params_de(plano, p)
             if era_erro:
-                pars["retry"] = True   # provider pode reaproveitar geração já paga
+                pars["retry"] = True   # provider pode reaproveitar geraçêo já paga
             r = prov.gerar(modelo["id"], pars, w)
             if p == "clipe":
                 r = _montar_com_a_faixa(w, r, plano)
@@ -416,7 +416,7 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
             if sem_revisao:
                 print(f"{p}: pronto → {r.arquivo.name} (US$ {r.custo_real:.4f})")
             else:
-                print(f"{p}: aguardando sua revisão → {r.arquivo.name} "
+                print(f"{p}: aguardando sua revisêo → {r.arquivo.name} "
                       f"(US$ {r.custo_real:.4f})")
                 if p == "clipe":
                     try:
@@ -429,7 +429,7 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
             transicao(estado, p, "erro", motor=plano[p]["motor"], msg=str(e))
             print(f"{p}: erro — {e}")
             houve_erro = True
-        except Exception as e:   # adapter mal-comportado não derruba a corrida (spec §10)
+        except Exception as e:   # adapter mal-comportado nêo derruba a corrida (spec §10)
             msg = f"{type(e).__name__}: {e}"
             transicao(estado, p, "erro", motor=plano[p]["motor"], msg=msg)
             print(f"{p}: erro — {msg}")
@@ -446,10 +446,10 @@ def faz(outdir, slug, partes=None, sim=False, telegram=False,
 
 
 def _recibo(slug: str, estado: dict, w: Path) -> int:
-    """RECIBO em `campo: valor`: é o que o bot lê da saída da fase (o portão
+    """RECIBO em `campo: valor`: é o que o bot lê da saída da fase (o portêo
     mostra, e a fase seguinte usa `{{anterior:slug}}`). Uma linha por parte que
-    ficou pronta, com o caminho REAL do artefato — nome de arquivo é decisão do
-    provider (`faixa-1.mp3`, não `faixa.mp3`), e adivinhar isso já entregou o
+    ficou pronta, com o caminho REAL do artefato — nome de arquivo é decisêo do
+    provider (`faixa-1.mp3`, nêo `faixa.mp3`), e adivinhar isso já entregou o
     arquivo errado antes.
 
     Devolve 0: quem imprime recibo tem o que mostrar, e isso é sucesso.
@@ -505,8 +505,8 @@ def cmd_pacote(args) -> int:
     A entrega já roda sozinha quando as três partes ficam `pronto` (no fim do
     `faz`). Este comando existe para a fase de ENTREGA do fluxo do bot ter o que
     invocar: até 2026-08-21 o prompt daquela fase mandava um agente chamar
-    `entregar(outdir, slug)` em Python, porque não havia subcomando. Fase que
-    precisa de um agente para chamar uma função é fase sem CLI.
+    `entregar(outdir, slug)` em Python, porque nêo havia subcomando. Fase que
+    precisa de um agente para chamar uma funçêo é fase sem CLI.
     """
     import sys
     from src.main import out_dir
@@ -536,7 +536,7 @@ def cmd_custo(args) -> int:
         return 1
     w = out_dir() / args[0]
     if not (w / "estado.json").exists():
-        print(f"erro: slug '{args[0]}' não encontrado em {out_dir()}", file=sys.stderr)
+        print(f"erro: slug '{args[0]}' nêo encontrado em {out_dir()}", file=sys.stderr)
         return 1
     print(relatorio(carregar_estado(w)))
     return 0
@@ -583,7 +583,7 @@ def cmd_monta(args) -> int:
     return 0
 
 
-# ---------------------------------------------------------------- portão de artefato
+# ---------------------------------------------------------------- portêo de artefato
 
 def _alvo_revisao(args, uso):
     """Valida <slug> <parte> e devolve (outdir, slug, parte, opts)."""
@@ -596,13 +596,13 @@ def _alvo_revisao(args, uso):
         return None
     w = out_dir() / livres[0]
     if not (w / "estado.json").exists():
-        print(f"erro: slug '{livres[0]}' não encontrado em {out_dir()}", file=sys.stderr)
+        print(f"erro: slug '{livres[0]}' nêo encontrado em {out_dir()}", file=sys.stderr)
         return None
     return out_dir(), livres[0], livres[1], opts
 
 
 def cmd_revisa(args) -> int:
-    """Mostra o que está parado no portão esperando você."""
+    """Mostra o que está parado no portêo esperando você."""
     import sys
     from src.main import out_dir
     from src.planner import _parse_opts
@@ -613,20 +613,20 @@ def cmd_revisa(args) -> int:
         return 1
     w = out_dir() / livres[0]
     if not (w / "estado.json").exists():
-        print(f"erro: slug '{livres[0]}' não encontrado", file=sys.stderr)
+        print(f"erro: slug '{livres[0]}' nêo encontrado", file=sys.stderr)
         return 1
     estado = carregar_estado(w)
     itens = o_que_revisar(w, estado)
     if len(livres) > 1:
         itens = [i for i in itens if i["parte"] == livres[1]]
     if not itens:
-        print("nada esperando revisão neste slug.")
+        print("nada esperando revisêo neste slug.")
         return 0
     for i in itens:
         print(f"\n## {i['parte']} — US$ {i['custo']:.4f}")
         print(f"   arquivo: {w / (i['artefato'] or '?')}")
         for o in i["opcoes"]:
-            print(f"   opção:   {w / o}")
+            print(f"   opçêo:   {w / o}")
         for x in i["extra"]:
             print(f"   {x}")
         print(f"   aprovar:  musicavideo aprova  {livres[0]} {i['parte']}"
@@ -649,7 +649,7 @@ def cmd_aprova(args) -> int:
     if parte == "musica" and opts.get("faixa"):
         escolhida = w / f"faixa-{int(opts['faixa'])}.mp3"
         if not escolhida.exists():
-            print(f"erro: {escolhida.name} não existe", file=sys.stderr)
+            print(f"erro: {escolhida.name} nêo existe", file=sys.stderr)
             return 1
         estado["partes"]["musica"]["artefato"] = escolhida.name
         estado["partes"]["musica"]["meta"]["escolhida"] = escolhida.name
@@ -671,12 +671,12 @@ def cmd_aprova(args) -> int:
         from src.entrega import entregar
         entregar(outdir, slug)
     elif parte == "musica":
-        print(f"agora vão capa e clipe: musicavideo faz {slug}")
+        print(f"agora vêo capa e clipe: musicavideo faz {slug}")
     return 0
 
 
 def cmd_reprova(args) -> int:
-    """Reprova o artefato: apaga o que não serviu e devolve a parte pra fila do `faz`."""
+    """Reprova o artefato: apaga o que nêo serviu e devolve a parte pra fila do `faz`."""
     import sys
     from src.estado import TransicaoInvalida
     from src.revisao import descartar_shots, parse_numeros
@@ -692,7 +692,7 @@ def cmd_reprova(args) -> int:
     if parte == "clipe" and len(livres) > 2:
         nums = parse_numeros(livres[2])
         apagados = descartar_shots(w, nums)
-        print(f"shots descartados: {apagados or 'nenhum (números não existem)'}")
+        print(f"shots descartados: {apagados or 'nenhum (números nêo existem)'}")
         (w / "clipe.mp4").unlink(missing_ok=True)
         (w / "raw" / "clipe-sem-musica.mp4").unlink(missing_ok=True)
     else:
@@ -705,7 +705,7 @@ def cmd_reprova(args) -> int:
             for v in w.glob("clipe-*.mp4"):
                 v.unlink()
             (w / "raw" / "clipe-sem-musica.mp4").unlink(missing_ok=True)
-        if parte == "musica":    # nova geração custa: avisa
+        if parte == "musica":    # nova geraçêo custa: avisa
             for f in w.glob("faixa-*.mp3"):
                 f.unlink()
             for v in list(w.glob("clipe-*.mp4")) + [w / "clipe.mp4"]:

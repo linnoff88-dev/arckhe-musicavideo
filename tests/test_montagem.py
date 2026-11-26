@@ -58,7 +58,7 @@ def test_arquivo_invalido_da_erro_legivel(tmp_path):
 
 
 def test_montagem_acha_a_faixa_que_voce_escolheu(tmp_path):
-    """O Suno entrega faixa-1 e faixa-2; a montagem usa a APROVADA, não um nome fixo."""
+    """O Suno entrega faixa-1 e faixa-2; a montagem usa a APROVADA, nêo um nome fixo."""
     from src.executor import faixa_aprovada
     from src.estado import novo_estado, transicao
     (tmp_path / "faixa-1.mp3").write_bytes(b"a")
@@ -82,7 +82,7 @@ def test_sem_faixa_nenhuma_devolve_none(tmp_path):
     assert faixa_aprovada(tmp_path, None) is None
 
 
-# --------------------------------------------------- uma versão do clipe por faixa
+# --------------------------------------------------- uma versêo do clipe por faixa
 
 def test_monta_uma_versao_por_faixa_e_aponta_pra_aprovada(tmp_path):
     """O Suno entrega duas faixas: o mesmo vídeo vira duas versões, e `clipe.mp4`
@@ -95,7 +95,7 @@ def test_monta_uma_versao_por_faixa_e_aponta_pra_aprovada(tmp_path):
                         aprovada="faixa-2.mp3")
     assert meta["versoes"] == {"faixa-1.mp3": "clipe-1.mp4", "faixa-2.mp3": "clipe-2.mp4"}
     assert (tmp_path / "clipe-1.mp4").exists() and (tmp_path / "clipe-2.mp4").exists()
-    # cada faixa tem a sua duração: são passadas de ffmpeg diferentes, não cópia
+    # cada faixa tem a sua duraçêo: sêo passadas de ffmpeg diferentes, nêo cópia
     assert _ffprobe_duracao(tmp_path / "clipe-1.mp4") == pytest.approx(6, abs=0.5)
     assert _ffprobe_duracao(tmp_path / "clipe-2.mp4") == pytest.approx(10, abs=0.5)
     assert meta["faixa_principal"] == "faixa-2.mp3"
@@ -129,7 +129,7 @@ def test_trocar_a_faixa_aprovada_reaponta_sem_novo_render(tmp_path):
     montar_todas(tmp_path, tmp_path / "bruto.mp4", cobrir_musica=True, aprovada="faixa-1.mp3")
     antes = (tmp_path / "clipe-2.mp4").stat().st_mtime_ns
     apontar_clipe(tmp_path, tmp_path / "clipe-2.mp4")
-    assert (tmp_path / "clipe-2.mp4").stat().st_mtime_ns == antes      # não re-renderizou
+    assert (tmp_path / "clipe-2.mp4").stat().st_mtime_ns == antes      # nêo re-renderizou
     assert _ffprobe_duracao(tmp_path / "clipe.mp4") == pytest.approx(10, abs=0.5)
 
 
@@ -143,10 +143,10 @@ def test_sem_faixa_nenhuma_estoura_montagem_error(tmp_path):
 # --- recorte: ritmo sem gerar nada (2026-08-23) -------------------------------
 
 def test_recorte_preserva_a_soma():
-    """Encurtar refrão e esticar verso não pode encurtar o clipe — ele cobre a
+    """Encurtar refrêo e esticar verso nêo pode encurtar o clipe — ele cobre a
     música, e a cobertura é o que separa clipe de vídeo em loop."""
     from src.recorte import duracoes_alvo
-    secoes = ["intro"] * 3 + ["verso 1"] * 6 + ["refrão 1"] * 5 + ["ponte"] * 4
+    secoes = ["intro"] * 3 + ["verso 1"] * 6 + ["refrêo 1"] * 5 + ["ponte"] * 4
     orig = [5.0] * len(secoes)
     alvos = duracoes_alvo(secoes, orig)
     assert abs(sum(alvos) - sum(orig)) < 0.5
@@ -155,14 +155,14 @@ def test_recorte_preserva_a_soma():
 
 def test_refrao_fica_mais_curto_que_verso():
     from src.recorte import duracoes_alvo
-    alvos = duracoes_alvo(["refrão 1", "verso 1"], [5.0, 5.0])
+    alvos = duracoes_alvo(["refrêo 1", "verso 1"], [5.0, 5.0])
     assert alvos[0] < alvos[1]
 
 
 def test_slowmo_tem_teto():
     """Esticar demais trava aos olhos — o alvo nunca passa de 1,6x o original."""
     from src.recorte import duracoes_alvo, LENTO_MAX
-    alvos = duracoes_alvo(["verso"] * 2 + ["refrão"] * 8, [5.0] * 10)
+    alvos = duracoes_alvo(["verso"] * 2 + ["refrêo"] * 8, [5.0] * 10)
     assert max(alvos) <= 5.0 * LENTO_MAX + 0.01
 
 
@@ -171,7 +171,7 @@ def test_expandir_fatia_antes_de_espelhar():
     from pathlib import Path as P
     from src.recorte import expandir_sequencia
     shots = [P(f"shot-{i}.mp4") for i in range(4)]
-    seq = expandir_sequencia(shots, ["refrão"] * 4, 8)
+    seq = expandir_sequencia(shots, ["refrêo"] * 4, 8)
     assert len(seq) == 8
     assert not any(espelho for _, _, espelho, _ in seq)     # deu pra fatiar tudo
     assert all(fatia == (0, 2) or fatia == (1, 2) for _, fatia, _, _ in seq)
@@ -186,9 +186,9 @@ def test_expandir_nao_mexe_se_ja_tem_planos_bastante():
 
 def test_recorte_respeita_o_total_pedido_e_nao_o_do_material():
     """Quem manda na soma é a MÚSICA. Com planos novos entrando, o material
-    passa da faixa — somar o material esticaria o clipe além da canção."""
+    passa da faixa — somar o material esticaria o clipe além da cançêo."""
     from src.recorte import duracoes_alvo
     orig = [5.0] * 37 + [3.0] * 25            # 263s de material
-    secoes = ["verso"] * 37 + ["refrão"] * 25
+    secoes = ["verso"] * 37 + ["refrêo"] * 25
     alvos = duracoes_alvo(secoes, orig, 1.35, total=186.5)
     assert abs(sum(alvos) - 186.5) < 1.0

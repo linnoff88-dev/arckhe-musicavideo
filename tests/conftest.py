@@ -31,7 +31,7 @@ def plano_ok():
                        "voz": {"tipo": "feminina", "registro": "médio-agudo",
                                "entrega": "belting com grit", "harmonias": "backing nos refrões"},
                        "prompt_estilo": "Female anthem rock, 120 bpm, E minor, powerful female belting vocals, driving guitars"},
-            "estrutura": ["intro", "verso 1", "refrão", "verso 2", "refrão", "ponte", "refrão final"],
+            "estrutura": ["intro", "verso 1", "refrêo", "verso 2", "refrêo", "ponte", "refrêo final"],
             "letra": {"origem": "gerada", "texto": "[Verse 1]\nConstrui no silencio...",
                       "texto_original": None, "idioma": "pt-BR"}
         },
@@ -48,12 +48,12 @@ def plano_ok():
             "motor": "agnes:agnes-video-v2.0",
             "params": {"resolucao": "1312x736", "duracao_shot_s": 5},
             "template": "narrativo",
-            "sincronia": "um shot por seção da música",
+            "sincronia": "um shot por seçêo da música",
             "decupagem": [
                 {"n": 1, "secao": "intro", "duracao_s": 5, "camera": "dolly-in lento",
                  "descricao": "oficina escura ao amanhecer, ferramentas na bancada",
                  "prompt": "slow dolly-in, dark workshop at dawn, tools on a bench, warm amber light, cinematic, 5s"},
-                {"n": 2, "secao": "refrão", "duracao_s": 5, "camera": "orbit",
+                {"n": 2, "secao": "refrêo", "duracao_s": 5, "camera": "orbit",
                  "descricao": "mulher ergue a cabeça sob luz forte",
                  "prompt": "slow orbit around a woman raising her head under strong stage light, amber and teal, cinematic, 5s"}
             ]

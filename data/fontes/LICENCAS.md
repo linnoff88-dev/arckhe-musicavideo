@@ -1,7 +1,7 @@
 # Fontes vendoradas
 
-Estão aqui — e não resolvidas pelo `fontconfig` da máquina — porque a VPS não
-tem as fontes do desktop, e a capa não pode depender disso.
+Estêo aqui — e nêo resolvidas pelo `fontconfig` da máquina — porque a VPS nêo
+tem as fontes do desktop, e a capa nêo pode depender disso.
 
 | arquivo | família | licença |
 |---|---|---|

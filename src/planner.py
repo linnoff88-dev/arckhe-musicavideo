@@ -16,7 +16,7 @@ from src.registry import carregar_registry, disponibilidade, resolver_motor, val
 RAIZ = Path(__file__).resolve().parents[1]
 PARTES = ("musica", "capa", "clipe")
 DUR_SHOT_PADRAO = 5          # segundos por shot (limite prático do Agnes)
-PISO_SHOT_S = 1.5            # abaixo disso o gerador não entrega plano legível
+PISO_SHOT_S = 1.5            # abaixo disso o gerador nêo entrega plano legível
 TETO_SHOT_S = 18.0           # 441 frames @24fps é o teto duro da Agnes
 
 # RITMO: quantos cortes por minuto o clipe tem. O default é `auto` — quem
@@ -26,12 +26,12 @@ TETO_SHOT_S = 18.0           # 441 frames @24fps é o teto duro da Agnes
 # que o custo é a parede: mais cortes = mais shots = mais horas de fila.
 #
 # `variado` é o único que compra dinâmica SEM pagar hora: a média fica em 5s
-# (mesmo número de shots que hoje), mas a distribuição é desigual.
+# (mesmo número de shots que hoje), mas a distribuiçêo é desigual.
 RITMOS = {
     "auto":     (None, "o planejador decide pelo bpm/gênero e pelas referências medidas"),
     "calmo":    (8.0,  "~8s por plano, poucos cortes — balada, ambiente"),
     "padrao":   (5.0,  "5s por plano, o de sempre"),
-    "variado":  (5.0,  "média de 5s, distribuição desigual: refrão pica, verso respira"),
+    "variado":  (5.0,  "média de 5s, distribuiçêo desigual: refrêo pica, verso respira"),
     "dinamico": (3.0,  "~3s por plano, 20-30 cortes/min — o regime dos virais do acervo"),
 }
 RITMO_PADRAO = "auto"
@@ -44,12 +44,12 @@ MOTORES_DEFAULT = {"musica": "kie:suno-v4.5",
 def derivar_slug(solicitacao: str, outdir: Path) -> str:
     s = unicodedata.normalize("NFKD", solicitacao).encode("ascii", "ignore").decode()
     s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40].rstrip("-")
-    # RESERVA a pasta com mkdir, que é atômico no POSIX — não basta CHECAR se
+    # RESERVA a pasta com mkdir, que é atômico no POSIX — nêo basta CHECAR se
     # existe. O plano leva minutos entre escolher o nome e salvar, e dois
     # fluxos com o mesmo começo de assunto (o corte é em 40 chars) rodando em
     # paralelo escolhiam o MESMO slug e iam escrever na mesma pasta: o segundo
     # plano sobrescrevia o do primeiro, e a música já paga do primeiro ficava
-    # como `pronto`, barrando a fase do segundo com "estado 'pronto' não
+    # como `pronto`, barrando a fase do segundo com "estado 'pronto' nêo
     # permite faz" (MVD#144 x MVD#145).
     base, n = s, 2
     while True:
@@ -65,7 +65,7 @@ def chamar_fable(prompt: str) -> str:
     try:
         # Modelo e binário vêm do arquivo central (src/modelos.py). ID COMPLETO
         # e binário explícito: o serviço roda com um PATH sem ~/.local/bin e
-        # cairia no /usr/bin/claude 2.1.63, que não conhece apelidos (MVD#132/
+        # cairia no /usr/bin/claude 2.1.63, que nêo conhece apelidos (MVD#132/
         # #134/#135) e é recusado pela API no Opus 5.5 (exige >= 2.1.280).
         # Nível SUPER do central (Fable 5.1 · high em 2026-09-25): o plano
         # sempre rodou no Fable com effort high.
@@ -77,16 +77,16 @@ def chamar_fable(prompt: str) -> str:
         r = subprocess.run([CLAUDE_BIN, "-p", "--model", CLAUDE_SUPER, "--effort", CLAUDE_SUPER_EFFORT],
                            input=prompt, capture_output=True, text=True, timeout=900)
     except FileNotFoundError:
-        raise RuntimeError("binário 'claude' não encontrado — o planner precisa do Claude Code no PATH")
+        raise RuntimeError("binário 'claude' nêo encontrado — o planner precisa do Claude Code no PATH")
     except OSError as e:
-        # Rede de segurança: qualquer falha de execução vira mensagem, não
+        # Rede de segurança: qualquer falha de execuçêo vira mensagem, nêo
         # traceback — o `cmd_plano` só reconhece ValueError/RuntimeError.
-        raise RuntimeError(f"não deu para executar o claude ({len(prompt)} chars de prompt): {e}")
+        raise RuntimeError(f"nêo deu para executar o claude ({len(prompt)} chars de prompt): {e}")
     except subprocess.TimeoutExpired:
         # Sem isto, o estouro do timeout subia como traceback e o job morria com
         # "saiu com código 1" sem dizer por quê (MVD#132: 900,04 s exatos). O
-        # `cmd_plano` só pega ValueError/RuntimeError — então tem que virar um.
-        raise RuntimeError("claude -p não respondeu em 900 s — o planner desistiu")
+        # `cmd_plano` só pega ValueError/RuntimeError — entêo tem que virar um.
+        raise RuntimeError("claude -p nêo respondeu em 900 s — o planner desistiu")
     if r.returncode != 0:
         # O `claude` às vezes sai != 0 com stderr VAZIO (MVD#132) — a mensagem
         # virava "claude -p falhou:" sem causa nenhuma. Cai pro stdout e sempre
@@ -99,7 +99,7 @@ def chamar_fable(prompt: str) -> str:
 def _extrair_json(texto: str) -> dict:
     m = re.search(r"\{.*\}", texto, re.S)
     if not m:
-        raise ValueError("resposta do planejador não contém JSON")
+        raise ValueError("resposta do planejador nêo contém JSON")
     return json.loads(m.group(0))
 
 
@@ -119,87 +119,87 @@ def montar_contexto(solicitacao: str, opts: dict, outdir: Path) -> str:
         "decupagem[{n,secao,duracao_s,camera,descricao,prompt,prompt_alt}]}; "
         "publicacao{descricao}. NENHUM campo a mais.",
         "capa.tagline é a frase de CARTAZ que vai acima do título na capa: UMA linha, "
-        "no máximo 8 palavras, em português, sem ponto final e sem aspas. Não é resumo "
-        "nem slogan de marca — é a promessa do filme (\"o frio não perdoa · o mar não "
+        "no máximo 8 palavras, em português, sem ponto final e sem aspas. Nêo é resumo "
+        "nem slogan de marca — é a promessa do filme (\"o frio nêo perdoa · o mar nêo "
         "espera\"). Pode sair da própria letra. Só aparece nos templates de cena; nos "
         "de tipografia e abstrato ela é ignorada.",
-        "publicacao.descricao é a DESCRIÇÃO do vídeo no YouTube, em português: 2 a 4 "
+        "publicacao.descricao é a DESCRIÇêO do vídeo no YouTube, em português: 2 a 4 "
         "parágrafos curtos dizendo o que a peça É — do que a música fala, que som ela "
-        "tem, o que se vê no clipe. Escreva para quem chegou pelo vídeo, não para quem "
+        "tem, o que se vê no clipe. Escreva para quem chegou pelo vídeo, nêo para quem "
         "leu o plano. Sem hashtag, sem CTA, sem link, sem emoji, sem citar artista ou "
         "obra, e sem repetir o título na primeira linha.",
-        "PLANO B: cada shot leva também `prompt_alt` — a MESMA cena e a mesma duração "
+        "PLANO B: cada shot leva também `prompt_alt` — a MESMA cena e a mesma duraçêo "
         "contada pelo lado seguro, para quando o filtro de conteúdo barrar o prompt "
         "principal. No alt: sem rostos em close, sem violência, sem marcas, sem texto "
         "legível; prefira objeto, ambiente, silhueta, luz e sombra. O alt tem que "
         "cumprir o MESMO papel narrativo no mesmo instante da música.",
         "PROIBIDO citar artista, banda, compositor ou obra em QUALQUER prompt de provedor "
         "(prompt_estilo, prompt_imagem, prompt_negativo, decupagem[].prompt/prompt_alt) — nem por "
-        "nome, nem por comparação (\"X meets Y\", \"in the style of\", \"sounds like\", \"à la\"). "
-        "O provedor RECUSA a geração, e a recusa só aparece na hora de gastar. Descreva o som e a "
-        "imagem por características: instrumentação, timbre, técnica vocal, andamento, textura, luz.",
+        "nome, nem por comparaçêo (\"X meets Y\", \"in the style of\", \"sounds like\", \"à la\"). "
+        "O provedor RECUSA a geraçêo, e a recusa só aparece na hora de gastar. Descreva o som e a "
+        "imagem por características: instrumentaçêo, timbre, técnica vocal, andamento, textura, luz.",
         "REGRA: os campos musica.estilo.prompt_estilo, capa.prompt_imagem, capa.prompt_negativo e "
         "clipe.decupagem[].prompt DEVEM ser em INGLÊS (a API Agnes bloqueia português). "
         "conceito/descricao/letra/mood podem ser em português.",
         "Motores default: " + json.dumps(MOTORES_DEFAULT),
-        f"DURAÇÃO: o clipe DEVE cobrir a música INTEIRA. A faixa terá ~{_dur_alvo(opts)}s, "
-        f"então a soma de duracao_s ≈ essa duração (~{_n_shots_alvo(opts)} shots). "
-        f"Um clipe mais curto que a música é REJEITADO na validação. Distribua os shots "
-        f"pelas seções da estrutura, com variação real entre eles (nada de repetir o "
+        f"DURAÇêO: o clipe DEVE cobrir a música INTEIRA. A faixa terá ~{_dur_alvo(opts)}s, "
+        f"entêo a soma de duracao_s ≈ essa duraçêo (~{_n_shots_alvo(opts)} shots). "
+        f"Um clipe mais curto que a música é REJEITADO na validaçêo. Distribua os shots "
+        f"pelas seções da estrutura, com variaçêo real entre eles (nada de repetir o "
         f"mesmo plano).",
         _instrucao_ritmo(opts),
-        # BOCA: o gerador de vídeo não ouve a música. Sem áudio de referência
-        # não existe fonema, então "mouth open in a sustained note" vira uma
-        # boca parada aberta, ou um abre-e-fecha genérico que não corresponde a
-        # som nenhum — e boca é justamente a região que os geradores fazem
+        # BOCA: o gerador de vídeo nêo ouve a música. Sem áudio de referência
+        # nêo existe fonema, entêo "mouth open in a sustained note" vira uma
+        # boca parada aberta, ou um abre-e-fecha genérico que nêo corresponde a
+        # som nenhum — e boca é justamente a regiêo que os geradores fazem
         # pior (dentes e mandíbula deformam entre quadros). Medido no MVD
         # "Stay" (2026-08-25), onde 16 dos 42 planos pediam canto explícito.
         # CLOSE DE PARTE DO CORPO: nomear a pessoa ("a small girl's bare foot")
         # faz o modelo tentar desenhar a pessoa INTEIRA dentro do quadro
-        # apertado — e ele erra o que não cabe. No MVD "Levanta a Poeira"
+        # apertado — e ele erra o que nêo cabe. No MVD "Levanta a Poeira"
         # (2026-08-26) o último plano saiu com cabeça e pernas de criança sem
         # tronco nenhum. O conserto foi descrever só o pé, cortado no
         # tornozelo, sem citar de quem é.
-        "CLOSE DE PARTE DO CORPO (pé, mão, olho, boca do violão): descreva SÓ A PARTE e "
+        "CLOSE DE PARTE DO CORPO (pé, mêo, olho, boca do violêo): descreva SÓ A PARTE e "
         "diga que ela está cortada pela borda do quadro ('framed so tightly that only the "
         "foot and ankle are visible'). NUNCA nomeie a pessoa dona da parte ('a small girl's "
         "foot', 'the singer's hand'): o gerador tenta desenhar a pessoa inteira dentro do "
-        "close e erra o que não cabe — sai corpo sem tronco, membro a mais, escala errada. "
-        "Parte do corpo é objeto no quadro, não gente pequena.",
+        "close e erra o que nêo cabe — sai corpo sem tronco, membro a mais, escala errada. "
+        "Parte do corpo é objeto no quadro, nêo gente pequena.",
         # ESCOPO: a regra abaixo vale só para `clipe.decupagem[].prompt`. Sem
         # dizer isso, o planejador levava o vocabulário dela para a CAPA — e
         # saíram capas em série com queixo erguido e olhos fechados, todas com
         # a mesma pose (visto em 2026-08-26, em 8 planos seguidos).
         "CANTO (vale SÓ para clipe.decupagem[].prompt, NUNCA para capa.prompt_imagem) "
-        "— NUNCA descreva a boca. Os prompts do clipe não podem conter "
+        "— NUNCA descreva a boca. Os prompts do clipe nêo podem conter "
         "'mouth open', 'singing', 'belting', 'lips', 'sustained note' nem equivalente: "
-        "o gerador não ouve a faixa, então boca aberta vira careta parada e boca em "
-        "movimento vira mímica que não bate com nada. Entregue a MESMA emoção pela "
+        "o gerador nêo ouve a faixa, entêo boca aberta vira careta parada e boca em "
+        "movimento vira mímica que nêo bate com nada. Entregue a MESMA emoçêo pela "
         "postura e pela luz: cabeça inclinada para trás, olhos fechados com força, "
-        "garganta e pescoço tensionados, veia saltada, mão fechada no pé do microfone, "
-        "ombros subindo na inspiração, queixo erguido, lágrima. Nos closes, enquadre "
+        "garganta e pescoço tensionados, veia saltada, mêo fechada no pé do microfone, "
+        "ombros subindo na inspiraçêo, queixo erguido, lágrima. Nos closes, enquadre "
         "dos olhos para cima, de perfil, contra a luz ou com o microfone à frente da "
-        "boca. O canto se lê no corpo, não na boca — e o público está OUVINDO a voz, "
-        "então não precisa vê-la sendo produzida.",
-        # A música não é julgada por qualidade técnica e sim por RESPOSTA do
-        # público: emoção → reconhecimento → memória → repetição. Isto entra no
-        # prompt porque é decisão de ESCRITA (onde cai o refrão, o que a pessoa
-        # repete) — não é nota, não é previsão de hit, e não há como medir aqui.
-        "POTENCIAL: escreva pensando em quem vai ouvir, não em quem vai avaliar. "
+        "boca. O canto se lê no corpo, nêo na boca — e o público está OUVINDO a voz, "
+        "entêo nêo precisa vê-la sendo produzida.",
+        # A música nêo é julgada por qualidade técnica e sim por RESPOSTA do
+        # público: emoçêo → reconhecimento → memória → repetiçêo. Isto entra no
+        # prompt porque é decisêo de ESCRITA (onde cai o refrêo, o que a pessoa
+        # repete) — nêo é nota, nêo é previsêo de hit, e nêo há como medir aqui.
+        "POTENCIAL: escreva pensando em quem vai ouvir, nêo em quem vai avaliar. "
         "(a) HOOK: tem que existir UMA coisa que a pessoa lembra depois de ouvir uma vez "
         "— uma frase, uma melodia, uma palavra repetida. (b) OS 15 PRIMEIROS SEGUNDOS "
-        "precisam dar motivo para continuar: nada de intro longa de preparação. "
-        "(c) O REFRÃO tem que funcionar SOZINHO, fora da música. (d) IDENTIDADE: em 10s "
-        "deve dar para dizer que é esta música e não outra igual. (e) Familiar o bastante "
+        "precisam dar motivo para continuar: nada de intro longa de preparaçêo. "
+        "(c) O REFRêO tem que funcionar SOZINHO, fora da música. (d) IDENTIDADE: em 10s "
+        "deve dar para dizer que é esta música e nêo outra igual. (e) Familiar o bastante "
         "para entrar, diferente o bastante para notar — genérico e hermético falham igual.",
-        "CAPA — o olhar VARIA, e é escolha de composição, não fórmula. A capa é um "
-        "retrato ou uma cena, não um plano de canto: não repita 'chin raised', "
+        "CAPA — o olhar VARIA, e é escolha de composiçêo, nêo fórmula. A capa é um "
+        "retrato ou uma cena, nêo um plano de canto: nêo repita 'chin raised', "
         "'chin lifted', 'head tilted back' nem 'eyes closed' (isso é recurso do CLIPE, "
-        "para não mostrar boca cantando). Escolha o que a música pede e diga qual é: "
+        "para nêo mostrar boca cantando). Escolha o que a música pede e diga qual é: "
         "olhar direto na lente, olhar fora de quadro, perfil, de costas, olhos baixos, "
         "de longe sem rosto legível, ou capa SEM pessoa nenhuma (objeto, paisagem, "
         "detalhe). Duas capas seguidas com a mesma pose é erro.",
-        f"SOLICITAÇÃO: {solicitacao}",
+        f"SOLICITAÇêO: {solicitacao}",
         "ESTILOS: " + _arquivo_estilos().read_text(encoding="utf-8"),
         "TEMPLATES CAPA: " + (RAIZ / "data/templates-capa.json").read_text(encoding="utf-8"),
         "TEMPLATES CLIPE: " + (RAIZ / "data/templates-clipe.json").read_text(encoding="utf-8"),
@@ -212,26 +212,26 @@ def montar_contexto(solicitacao: str, opts: dict, outdir: Path) -> str:
             "REFERÊNCIAS VISUAIS MEDIDAS (vídeos reais analisados quadro a quadro pelo "
             "analisevideo — paleta em hex, movimento de câmera, ritmo de corte e MONTAGEM "
             "que funcionaram de verdade). Use como base da decupagem e da paleta da capa; "
-            "não copie o conteúdo, copie a LINGUAGEM visual. A linha `▸ montagem` diz como "
+            "nêo copie o conteúdo, copie a LINGUAGEM visual. A linha `▸ montagem` diz como "
             "os planos se LIGAM naqueles vídeos (transições usadas, corte no beat, "
-            "slowmo/speedramp): siga o que está medido ali, não o que é bonito no papel — "
-            "e o que não aparece na medição não deve virar recurso do clipe:\n" + refs)
+            "slowmo/speedramp): siga o que está medido ali, nêo o que é bonito no papel — "
+            "e o que nêo aparece na mediçêo nêo deve virar recurso do clipe:\n" + refs)
     if opts.get("estilo"):
         partes.append(f"ESTILO PEDIDO: {opts['estilo']}")
     if opts.get("origem") and not pedido_tem_assunto(solicitacao):
-        # SEM ASSUNTO NOVO, quem descreve a música é a origem — senão o
-        # planejador escreve sobre uma faixa que não conhece, sabendo só a
-        # duração. Com assunto, o texto do pedido manda e isto não entra.
+        # SEM ASSUNTO NOVO, quem descreve a música é a origem — senêo o
+        # planejador escreve sobre uma faixa que nêo conhece, sabendo só a
+        # duraçêo. Com assunto, o texto do pedido manda e isto nêo entra.
         ctx = contexto_da_origem(opts["origem"], outdir)
         if ctx:
             partes.append(ctx)
     if opts.get("faixa_pronta"):
         partes.append(
             f"MÚSICA JÁ EXISTE: o usuário trouxe a faixa pronta "
-            f"({_dur_alvo(opts)}s). NÃO invente estrutura nem letra que contrariem "
-            "o áudio: descreva a música como ela é (gênero, mood, instrumentação) "
+            f"({_dur_alvo(opts)}s). NêO invente estrutura nem letra que contrariem "
+            "o áudio: descreva a música como ela é (gênero, mood, instrumentaçêo) "
             "e concentre o trabalho na CAPA e na DECUPAGEM DO CLIPE, que precisam "
-            "cobrir a duração real. `musica.params.duracao_s` tem que ser essa."
+            "cobrir a duraçêo real. `musica.params.duracao_s` tem que ser essa."
         )
     if opts.get("idioma"):
         # Nos DOIS lugares, e por isso é explícito: a letra que vai ser cantada
@@ -263,13 +263,13 @@ def duracao_de(arq) -> int:
     try:
         return int(round(float(r.stdout.strip())))
     except (TypeError, ValueError):
-        raise ValueError(f"ffprobe não leu a duração de {arq}")
+        raise ValueError(f"ffprobe nêo leu a duraçêo de {arq}")
 
 
 def _dur_alvo(opts: dict) -> int:
-    # FAIXA PRONTA manda na duração: o clipe é decupado sobre a música REAL, não
-    # sobre um palpite de 180s. Sem isto, a validação de cobertura compararia o
-    # clipe com uma duração inventada e aprovaria um clipe curto demais.
+    # FAIXA PRONTA manda na duraçêo: o clipe é decupado sobre a música REAL, nêo
+    # sobre um palpite de 180s. Sem isto, a validaçêo de cobertura compararia o
+    # clipe com uma duraçêo inventada e aprovaria um clipe curto demais.
     if opts.get("faixa_pronta"):
         return duracao_de(opts["faixa_pronta"])
     return int(opts.get("duracao_s") or 180)
@@ -281,7 +281,7 @@ def _ritmo(opts: dict) -> str:
 
 
 def media_shot_s(opts: dict) -> float:
-    """A média de duração por shot do ritmo pedido. `auto` cai no padrão só
+    """A média de duraçêo por shot do ritmo pedido. `auto` cai no padrêo só
     para DIMENSIONAR o pedido — quem escolhe o ritmo de verdade é o planejador."""
     return RITMOS[_ritmo(opts)][0] or DUR_SHOT_PADRAO
 
@@ -293,25 +293,25 @@ def _n_shots_alvo(opts: dict) -> int:
 def _instrucao_ritmo(opts: dict) -> str:
     """O parágrafo de RITMO do prompt. É aqui que o clipe deixa de ser slideshow."""
     nome = _ritmo(opts)
-    comum = ("REGRA FIXA, valha qual for o ritmo: a duração NÃO é parelha entre os shots. "
-             f"Refrão pica (planos curtos), verso respira, intro segura o plano. "
+    comum = ("REGRA FIXA, valha qual for o ritmo: a duraçêo NêO é parelha entre os shots. "
+             f"Refrêo pica (planos curtos), verso respira, intro segura o plano. "
              f"Nenhum shot abaixo de {PISO_SHOT_S}s nem acima de {TETO_SHOT_S}s. "
              "Escreva em clipe.sincronia qual ritmo você escolheu, em cortes/min, e POR QUÊ "
              "(cite a referência medida que embasou).")
     if nome == "auto":
         return ("RITMO: você decide, pelo bpm, pelo gênero e pelas REFERÊNCIAS MEDIDAS abaixo "
-                "(elas trazem cortes/min de vídeos reais que funcionaram). Não invente um "
+                "(elas trazem cortes/min de vídeos reais que funcionaram). Nêo invente um "
                 "número redondo: ancore no que está medido. " + comum)
     if nome == "variado":
         return (f"RITMO pedido: VARIADO — a MÉDIA fica em {DUR_SHOT_PADRAO}s por shot "
-                f"(mantendo ~{_n_shots_alvo(opts)} shots), mas a distribuição é bem desigual: "
-                f"2-3s no refrão pagos com 8-10s no verso. " + comum)
+                f"(mantendo ~{_n_shots_alvo(opts)} shots), mas a distribuiçêo é bem desigual: "
+                f"2-3s no refrêo pagos com 8-10s no verso. " + comum)
     return (f"RITMO pedido: {nome.upper()} — média de {media_shot_s(opts):g}s por shot "
             f"(~{_n_shots_alvo(opts)} shots). " + comum)
 
 
 def cobertura_do_clipe(plano: dict) -> list[str]:
-    """Clipe mais curto que a música vira vídeo em loop — que não é um clipe."""
+    """Clipe mais curto que a música vira vídeo em loop — que nêo é um clipe."""
     dur_musica = int(plano.get("musica", {}).get("params", {}).get("duracao_s") or 180)
     dur_clipe = sum(s.get("duracao_s", 0) for s in plano.get("clipe", {}).get("decupagem", []) or [])
     if dur_clipe < dur_musica * COBERTURA_MINIMA:
@@ -346,7 +346,7 @@ _IDIOMA_NO_ESTILO = re.compile(
 
 def _sem_acento(txt: str) -> str:
     """ASCII puro: o `prompt_estilo` é recusado com acento (`campos_prompt_en`),
-    e o idioma entra dentro dele. `português` viraria erro de validação."""
+    e o idioma entra dentro dele. `português` viraria erro de validaçêo."""
     return "".join(c for c in unicodedata.normalize("NFKD", txt)
                    if not unicodedata.combining(c))
 
@@ -356,8 +356,8 @@ def _impor_idioma_no_estilo(plano: dict, idioma: str) -> None:
 
     O idioma vale em dois lugares: a letra escrita e a frase que o Suno lê. O
     campo `musica.letra.idioma` já era chumbado aqui; a frase do estilo era só
-    INSTRUÇÃO no prompt — se o modelo não obedecesse, saía faixa cantada num
-    idioma e pedida em outro, sem nada conferir. Metade garantida não garante
+    INSTRUÇêO no prompt — se o modelo nêo obedecesse, saía faixa cantada num
+    idioma e pedida em outro, sem nada conferir. Metade garantida nêo garante
     nada: quem canta é o provedor, e ele só lê esta frase.
 
     A frase anterior (do modelo ou de um plano velho) é REMOVIDA antes: duas
@@ -377,12 +377,12 @@ def _impor_deterministicos(plano: dict, slug: str, solicitacao: str, opts: dict)
     for parte, motor in (opts.get("motor") or {}).items():
         plano[parte]["motor"] = motor
     # IDIOMA PEDIDO manda, e manda por último: o `setdefault` de pt-BR abaixo
-    # existe para o caso de o modelo não declarar nada, não para vencer um
-    # pedido explícito. Antes de 2026-08-21 não havia como pedir: pt-BR era
+    # existe para o caso de o modelo nêo declarar nada, nêo para vencer um
+    # pedido explícito. Antes de 2026-08-21 nêo havia como pedir: pt-BR era
     # chumbado nos dois lugares (aqui e no prompt de estilo, em inglês).
     idioma = (opts.get("idioma") or "").strip()
     if opts.get("faixa_pronta"):
-        # A duração REAL manda sobre o que o modelo escreveu: ela é medida, não
+        # A duraçêo REAL manda sobre o que o modelo escreveu: ela é medida, nêo
         # opinada, e é ela que ancora o clipe.
         plano.setdefault("musica", {}).setdefault("params", {})["duracao_s"] = _dur_alvo(opts)
     if idioma:
@@ -395,7 +395,7 @@ def _impor_deterministicos(plano: dict, slug: str, solicitacao: str, opts: dict)
             plano["musica"]["letra"] = {"origem": "final_usuario", "texto": original,
                                         "texto_original": None,
                                         "idioma": idioma or le.get("idioma", "pt-BR")}
-        else:                              # rascunho: origem e diff não dependem do LLM
+        else:                              # rascunho: origem e diff nêo dependem do LLM
             le["origem"] = "rascunho_usuario"
             le["texto_original"] = original
             le.setdefault("texto", original)
@@ -413,7 +413,7 @@ def resolver_faixa_pronta(ref: str, outdir: Path) -> str:
 
         MVD#125:2   MVD#125 2   mvd125:2   <slug>:2   MVD#125   <caminho.mp3>
 
-    Sem número de faixa, vale a faixa APROVADA da produção de origem (o que a
+    Sem número de faixa, vale a faixa APROVADA da produçêo de origem (o que a
     pessoa quer dizer com "a música do MVD#125"), com `faixa-1.mp3` de reserva.
     """
     from src import mvd as mvd_mod
@@ -421,11 +421,11 @@ def resolver_faixa_pronta(ref: str, outdir: Path) -> str:
     if Path(texto).exists():
         return texto
     if "/" in texto or texto.lower().endswith((".mp3", ".wav", ".m4a", ".flac")):
-        raise ValueError(f"faixa pronta não encontrada: {texto}")
+        raise ValueError(f"faixa pronta nêo encontrada: {texto}")
     corpo, _, n = texto.replace(" faixa ", ":").replace(" ", ":").partition(":")
     achados = mvd_mod.resolver_todos(Path(outdir), corpo)
     if len(achados) > 1:
-        # AMBIGUIDADE NÃO SE ESCOLHE EM SILÊNCIO: copiar a faixa errada é
+        # AMBIGUIDADE NêO SE ESCOLHE EM SILÊNCIO: copiar a faixa errada é
         # invisível — o plano sai coerente, com a música errada dentro.
         raise ValueError(
             f"{corpo} está em {len(achados)} produções: "
@@ -434,7 +434,7 @@ def resolver_faixa_pronta(ref: str, outdir: Path) -> str:
             + f"--faixa-pronta {achados[0]}:{n or '1'})")
     slug = achados[0] if achados else None
     if not slug:
-        raise ValueError(f"faixa pronta: não achei produção nem arquivo em {ref!r}")
+        raise ValueError(f"faixa pronta: nêo achei produçêo nem arquivo em {ref!r}")
     w = Path(outdir) / slug
     candidatos = [w / f"faixa-{n}.mp3"] if n.strip().isdigit() else []
     if not candidatos:
@@ -449,7 +449,7 @@ def resolver_faixa_pronta(ref: str, outdir: Path) -> str:
     for c in candidatos:
         if c.exists():
             return str(c)
-    raise ValueError(f"faixa pronta: {slug} não tem {candidatos[0].name}")
+    raise ValueError(f"faixa pronta: {slug} nêo tem {candidatos[0].name}")
 
 
 def pedido_tem_assunto(solicitacao: str) -> bool:
@@ -457,7 +457,7 @@ def pedido_tem_assunto(solicitacao: str) -> bool:
 
     `--faixa-pronta MVD#125:2` e nada mais é pedido VAZIO: o `--bruto` entrega
     o texto do chat inteiro, e quando a pessoa só cola a flag, o que sobra como
-    "solicitação" é a própria flag. Quem manda um assunto junto ("clipe mais
+    "solicitaçêo" é a própria flag. Quem manda um assunto junto ("clipe mais
     escuro, foco na cantora") continua mandando no plano.
     """
     texto = re.sub(r"--[\w-]+(\s+\S+)?", " ", str(solicitacao or ""))
@@ -467,10 +467,10 @@ def pedido_tem_assunto(solicitacao: str) -> bool:
 def origem_de(caminho_faixa, outdir) -> dict | None:
     """De onde veio a faixa, quando ela veio do próprio acervo.
 
-    Devolve `{mvd, slug, faixa, titulo}` — ou None se o arquivo não mora numa
-    produção. Guarda SLUG e número: o número é o nome humano (é o que se cita
+    Devolve `{mvd, slug, faixa, titulo}` — ou None se o arquivo nêo mora numa
+    produçêo. Guarda SLUG e número: o número é o nome humano (é o que se cita
     no chat) mas muda — cinco produções foram renumeradas em 2026-09-01 —,
-    então quem precisa achar a origem depois usa o slug, que é a chave durável.
+    entêo quem precisa achar a origem depois usa o slug, que é a chave durável.
     O número é lido AGORA do estado da origem, nunca deduzido do nome da pasta.
     """
     arq = Path(caminho_faixa)
@@ -506,13 +506,13 @@ def descreve_origem(origem: dict | None) -> str:
 
 
 def contexto_da_origem(origem: dict | None, outdir) -> str:
-    """O que a origem sabe sobre a música — para quando o pedido não diz nada.
+    """O que a origem sabe sobre a música — para quando o pedido nêo diz nada.
 
     Uma cópia sem texto (`--faixa-pronta MVD#125:2` e mais nada) deixava o
-    planejador sem assunto: ele conhecia a duração do áudio e nada mais. Aqui a
-    origem empresta solicitação, estilo, letra e título — que descrevem a MESMA
+    planejador sem assunto: ele conhecia a duraçêo do áudio e nada mais. Aqui a
+    origem empresta solicitaçêo, estilo, letra e título — que descrevem a MESMA
     música — e o pedido explícito é uma decupagem NOVA. A decupagem da origem
-    NÃO entra: mostrar o que não se deve copiar é como se copia.
+    NêO entra: mostrar o que nêo se deve copiar é como se copia.
     """
     if not origem:
         return ""
@@ -523,22 +523,22 @@ def contexto_da_origem(origem: dict | None, outdir) -> str:
         return ""
     letra = ((p.get("musica") or {}).get("letra") or {}).get("texto") or ""
     est = json.dumps((p.get("musica") or {}).get("estilo") or {}, ensure_ascii=False)
-    return ("A MÚSICA VEM DE OUTRA PRODUÇÃO e o pedido não trouxe assunto novo — "
+    return ("A MÚSICA VEM DE OUTRA PRODUÇêO e o pedido nêo trouxe assunto novo — "
             f"use o que a origem sabe sobre ELA MESMA ({descreve_origem(origem)}):\n"
             f"- pedido original: {p.get('solicitacao')}\n"
             f"- título: {p.get('titulo')}\n"
             f"- estilo medido: {est}\n"
             f"- letra:\n{letra}\n"
             "ESCREVA UMA DECUPAGEM NOVA para esta música: outro recorte visual, outros "
-            "planos. Não é para repetir o clipe da origem — é o mesmo áudio ganhando "
+            "planos. Nêo é para repetir o clipe da origem — é o mesmo áudio ganhando "
             "leitura própria. Capa idem.")
 
 
 def gerar_plano(solicitacao, slug, opts, outdir, chamar_llm=None) -> dict:
     """Resolve o slug (reservando a pasta) e devolve a reserva se o plano falhar."""
     # A FAIXA é conferida ANTES de qualquer coisa: caminho errado tem que
-    # aparecer agora, e não depois de uma chamada de modelo — que custa tempo e
-    # devolveria um erro do ffprobe, que não diz o que fazer.
+    # aparecer agora, e nêo depois de uma chamada de modelo — que custa tempo e
+    # devolveria um erro do ffprobe, que nêo diz o que fazer.
     if opts.get("faixa_pronta"):
         # aceita `MVD#125:2` além de caminho — resolvido ANTES do modelo
         opts["faixa_pronta"] = resolver_faixa_pronta(opts["faixa_pronta"], outdir)
@@ -555,7 +555,7 @@ def gerar_plano(solicitacao, slug, opts, outdir, chamar_llm=None) -> dict:
     try:
         return _gerar_plano(solicitacao, slug, opts, outdir, chamar_llm, slug_dado)
     except BaseException:
-        # Plano que falhou não pode deixar a reserva pra trás: sem isto, cada
+        # Plano que falhou nêo pode deixar a reserva pra trás: sem isto, cada
         # `/refazer` acharia a pasta vazia ocupada e iria para `-2`, `-3`... O
         # `rmdir` só apaga pasta VAZIA — o que tem artefato pago fica de pé.
         if reservada is not None:
@@ -570,12 +570,12 @@ def _gerar_plano(solicitacao, slug, opts, outdir, chamar_llm, slug_dado) -> dict
     chamar_llm = chamar_llm or chamar_fable
     outdir = Path(outdir)
     # Um slug DERIVADO já vem com a pasta reservada (vazia) por `derivar_slug`,
-    # então o portão do `--forca` abaixo só vale para o slug que a pessoa passou.
+    # entêo o portêo do `--forca` abaixo só vale para o slug que a pessoa passou.
     w = outdir / slug
     if slug_dado and w.exists():
         if not opts.get("forca"):
             raise ValueError(f"slug '{slug}' já existe — use --forca para replanejar")
-        if (w / "estado.json").exists():   # --forca não destrói o que já foi gerado e pago
+        if (w / "estado.json").exists():   # --forca nêo destrói o que já foi gerado e pago
             atual = carregar_estado(w)
             prontas = [p for p in PARTES if atual["partes"][p]["estado"] == "pronto"]
             if prontas:
@@ -600,16 +600,16 @@ def _gerar_plano(solicitacao, slug, opts, outdir, chamar_llm, slug_dado) -> dict
     w.mkdir(parents=True, exist_ok=True)
     gravar_plano(w, plano, reg)
     estado = novo_estado(slug)
-    # O NÚMERO NASCE COM A PRODUÇÃO. O bot manda `--mvd {{ref}}` (`MVD146`), e é
+    # O NÚMERO NASCE COM A PRODUÇêO. O bot manda `--mvd {{ref}}` (`MVD146`), e é
     # ele quem numera — o fluxo já tem o número, e é esse que a pessoa cita.
     # Antes o número só aparecia num `reindex` posterior, e até lá o painel e a
-    # vitrine mostravam a produção sem identificação nenhuma; pior, quem numerava
+    # vitrine mostravam a produçêo sem identificaçêo nenhuma; pior, quem numerava
     # depois tinha de ADIVINHAR de qual fluxo a pasta veio, casando prefixo de
     # slug — e errava quando dois pedidos começavam igual.
     from src.mvd import numero_de, formatar, _gravar_teto, _teto
     n_mvd = numero_de(opts.get("mvd"))
     if n_mvd is not None:
-        # UM NÚMERO, UMA PRODUÇÃO. Gravar `--mvd` sem olhar quem já tem o
+        # UM NÚMERO, UMA PRODUÇêO. Gravar `--mvd` sem olhar quem já tem o
         # número foi o que criou MVD#146..#150 com duas produções cada: uma
         # nascida fora do bot pega `topo_bot + 1`, e horas depois o bot cria
         # esse fluxo e força o mesmo número aqui.
@@ -625,13 +625,13 @@ def _gerar_plano(solicitacao, slug, opts, outdir, chamar_llm, slug_dado) -> dict
         print(f"origem: {descreve_origem(opts['origem'])}")
     if opts.get("faixa_pronta"):
         # A FAIXA JÁ EXISTE: copiada para dentro do slug e marcada `pronto`, com
-        # custo zero. Copiar (e não referenciar) é o que faz o pacote e a
+        # custo zero. Copiar (e nêo referenciar) é o que faz o pacote e a
         # montagem continuarem funcionando sem saber de onde ela veio — e o
-        # arquivo do usuário não é movido nem alterado.
+        # arquivo do usuário nêo é movido nem alterado.
         import shutil
         origem = Path(opts["faixa_pronta"])
         if not origem.exists():
-            raise ValueError(f"faixa pronta não encontrada: {origem}")
+            raise ValueError(f"faixa pronta nêo encontrada: {origem}")
         destino = w / f"faixa-1{origem.suffix.lower() or '.mp3'}"
         shutil.copy2(origem, destino)
         m = estado["partes"]["musica"]
@@ -666,7 +666,7 @@ def render_secao(plano: dict, parte: str) -> str:
         linhas = [f"## Música — `{m['motor']}`", "",
                   f"- **Gênero:** {e['genero']}  ·  **BPM:** {e['bpm']}  ·  **Tom:** {e['tom']}",
                   f"- **Mood:** {', '.join(e['mood'])}",
-                  f"- **Instrumentação:** {', '.join(e['instrumentacao'])}",
+                  f"- **Instrumentaçêo:** {', '.join(e['instrumentacao'])}",
                   f"- **Voz:** {json.dumps(e['voz'], ensure_ascii=False)}",
                   f"- **Params:** `{json.dumps(m['params'], ensure_ascii=False)}`", "",
                   "**Prompt de estilo (EN, vai pro Suno):**", "", f"> {e['prompt_estilo']}", "",
@@ -690,8 +690,8 @@ def render_secao(plano: dict, parte: str) -> str:
               f"- **Template:** {v['template']}  ·  **Sincronia:** {v['sincronia']}",
               f"- **Params:** `{json.dumps(v['params'], ensure_ascii=False)}`",
               f"- **Shots:** {len(v['decupagem'])}"
-              f"  ·  **Duração total:** {sum(s['duracao_s'] for s in v['decupagem'])}s", "",
-              "| # | seção | dur | câmera | descrição |", "|---|---|---|---|---|"]
+              f"  ·  **Duraçêo total:** {sum(s['duracao_s'] for s in v['decupagem'])}s", "",
+              "| # | seçêo | dur | câmera | descriçêo |", "|---|---|---|---|---|"]
     for s in v["decupagem"]:
         linhas.append(f"| {s['n']} | {s['secao']} | {s['duracao_s']}s | {s['camera']} | {s['descricao']} |")
     linhas += ["", "**Prompts (EN):**", ""]
@@ -704,13 +704,13 @@ def _estrutura_txt(estrutura: list) -> str:
     """`musica.estrutura` aceita string ou dict — e o PLANO.md tem que sair dos dois.
 
     O esquema só exige que seja LISTA (`_listas`), e o schema mandado ao
-    planejador não diz a forma dos itens. Em 2026-08-21 o Fable devolveu
+    planejador nêo diz a forma dos itens. Em 2026-08-21 o Fable devolveu
     `[{"secao": "intro", "inicio_s": 0, "duracao_s": 15}, ...]` — plano válido,
     plano.json gravado, e o `' · '.join` estourou `TypeError` na hora de
     escrever o PLANO.md. O fluxo MVD#87 queimou as duas tentativas nisso.
 
     Falhar aqui é o pior lugar possível: o trabalho caro (a chamada ao modelo,
-    a validação, o plano em disco) já aconteceu, e o que quebra é a formatação.
+    a validaçêo, o plano em disco) já aconteceu, e o que quebra é a formataçêo.
     """
     partes = []
     for item in estrutura:
@@ -726,21 +726,21 @@ def _estrutura_txt(estrutura: list) -> str:
 def render_plano_md(plano: dict, disp: dict) -> str:
     cab = [f"# {plano['titulo']}", "",
            f"**slug:** `{plano['slug']}`  ·  **criado:** {plano['criado_em']}",
-           f"**solicitação:** {plano['solicitacao']}",
+           f"**solicitaçêo:** {plano['solicitacao']}",
            *( [f"**origem:** {descreve_origem(plano['origem'])}"] if plano.get("origem") else [] ),
            f"**estilo de referência:** {plano['estilo_ref']}  ·  "
-           f"**pesquisa:** {'sim' if plano['pesquisa'] else 'não'}", ""]
+           f"**pesquisa:** {'sim' if plano['pesquisa'] else 'nêo'}", ""]
     corpo = [render_secao(plano, p) for p in PARTES]
-    # A descrição do YouTube entra no PLANO.md porque é AQUI que mexer é de
+    # A descriçêo do YouTube entra no PLANO.md porque é AQUI que mexer é de
     # graça — depois do render ela seria só um texto que ninguém releu.
     from src.entrega import tags_de
     pub = (plano.get("publicacao") or {}).get("descricao", "").strip()
     corpo.append("\n".join(
-        ["## Publicação (YouTube)", "",
+        ["## Publicaçêo (YouTube)", "",
          f"- **Título:** {plano['titulo']}",
          f"- **Tags:** {', '.join(tags_de(plano)) or '—'}", "",
-         "**Descrição:**", "", pub or
-         "_(sem descrição no plano — a entrega não monta o pacote de canal; "
+         "**Descriçêo:**", "", pub or
+         "_(sem descriçêo no plano — a entrega nêo monta o pacote de canal; "
          "use `ajusta` ou replaneje)_"]))
     prov = ["## Disponibilidade dos provedores", ""]
     for nome, (ok, motivo) in sorted(disp.items()):
@@ -756,11 +756,11 @@ def precisa_reajuste(plano: dict, duracao_real: float) -> bool:
 
 def reajustar_decupagem(workdir: Path, duracao_real: float, chamar_llm=None,
                         nucleo: dict | None = None) -> dict:
-    """Refaz a decupagem para a duração REAL da faixa aprovada.
+    """Refaz a decupagem para a duraçêo REAL da faixa aprovada.
 
-    O plano é escrito antes de a música existir, então chuta a duração. Se a
-    faixa vier bem diferente, as marcações param de bater: o refrão final da
-    decupagem cai fora do refrão final da música."""
+    O plano é escrito antes de a música existir, entêo chuta a duraçêo. Se a
+    faixa vier bem diferente, as marcações param de bater: o refrêo final da
+    decupagem cai fora do refrêo final da música."""
     chamar_llm = chamar_llm or chamar_fable
     workdir = Path(workdir)
     plano = json.loads((workdir / "plano.json").read_text(encoding="utf-8"))
@@ -769,17 +769,17 @@ def reajustar_decupagem(workdir: Path, duracao_real: float, chamar_llm=None,
     # O RITMO JÁ FOI DECIDIDO — o reajuste só ESCALA. Até 2026-08-23 esta linha
     # recalculava `duracao_real / 5` e pedia shots parelhos, o que apagava,
     # depois da faixa pronta, qualquer ritmo que o plano tivesse: o clipe era
-    # planejado com refrão picado e renderizado como slideshow.
+    # planejado com refrêo picado e renderizado como slideshow.
     media = round(atual / len(decup), 1) if decup else DUR_SHOT_PADRAO
     alvo_shots = max(1, round(duracao_real / media)) if media else 1
     curtos = min((x.get("duracao_s", 0) for x in decup), default=DUR_SHOT_PADRAO)
     longos = max((x.get("duracao_s", 0) for x in decup), default=DUR_SHOT_PADRAO)
     prompt = ("Plano atual:\n" + json.dumps(plano, ensure_ascii=False)
               + f"\n\nA MÚSICA FICOU PRONTA e tem {duracao_real:.0f}s — a decupagem atual "
-                f"cobre {atual}s. Reescreva APENAS a seção 'clipe' para cobrir "
-                f"{duracao_real:.0f}s MANTENDO O RITMO que já está lá: os planos hoje vão "
-                f"de {curtos:g}s a {longos:g}s, média {media:g}s — conserve essa variação "
-                f"(refrão picado, verso respirando), NÃO iguale as durações. Isso dá "
+                f"cobre {atual}s. Reescreva APENAS a seçêo 'clipe' para cobrir "
+                f"{duracao_real:.0f}s MANTENDO O RITMO que já está lá: os planos hoje vêo "
+                f"de {curtos:g}s a {longos:g}s, média {media:g}s — conserve essa variaçêo "
+                f"(refrêo picado, verso respirando), NêO iguale as durações. Isso dá "
                 f"~{alvo_shots} shots, "
                 + (f"O NÚCLEO da faixa (o trecho de 12s mais forte, MEDIDO na onda) "
                    f"está em {nucleo['inicio_s']}-{nucleo['fim_s']}s: é ali que vai o "
@@ -790,9 +790,9 @@ def reajustar_decupagem(workdir: Path, duracao_real: float, chamar_llm=None,
                 f"existentes que continuarem fazendo sentido, com os mesmos prompts. "
                 f"Prompts de provedor em INGLÊS, com prompt_alt em cada shot. "
                 f"NUNCA descreva a boca cantando ('mouth open', 'singing', 'belting'): "
-                f"o gerador não ouve a faixa e devolve careta. O canto se lê no corpo — "
+                f"o gerador nêo ouve a faixa e devolve careta. O canto se lê no corpo — "
                 f"cabeça para trás, olhos fechados, garganta tensionada, microfone à frente. "
-                f"Responda só o JSON da seção clipe.")
+                f"Responda só o JSON da seçêo clipe.")
     nova = _extrair_json(chamar_llm(prompt))
     candidato = dict(plano)
     candidato["clipe"] = nova
@@ -806,19 +806,19 @@ def reajustar_decupagem(workdir: Path, duracao_real: float, chamar_llm=None,
     plano["clipe"] = nova
     gravar_plano(workdir, plano)
     print(f"decupagem reajustada: {atual}s → {coberto}s "
-          f"({len(nova['decupagem'])} shots) pela duração real da faixa")
+          f"({len(nova['decupagem'])} shots) pela duraçêo real da faixa")
     return plano
 
 
 def reescritor_de_prompt(chamar_llm=None):
-    """Devolve a função que o adapter usa quando o filtro barra um shot."""
+    """Devolve a funçêo que o adapter usa quando o filtro barra um shot."""
     chamar_llm = chamar_llm or chamar_fable
 
     def reescrever(shot: dict, motivo: str) -> str:
         prompt = (f"Este prompt de vídeo foi BARRADO pelo filtro de conteúdo do "
                   f"provedor:\n{shot['prompt']}\n\nMotivo: {motivo[:200]}\n\n"
                   f"Reescreva para a MESMA cena, mesmo instante da música "
-                  f"(seção '{shot.get('secao')}', câmera '{shot.get('camera')}'), "
+                  f"(seçêo '{shot.get('secao')}', câmera '{shot.get('camera')}'), "
                   f"pelo lado seguro: sem rostos em close, sem violência, sem marcas, "
                   f"sem texto legível — prefira objeto, ambiente, silhueta, luz e sombra. "
                   f"Responda SÓ o prompt novo, em inglês, numa linha.")
@@ -831,7 +831,7 @@ def reescritor_de_prompt(chamar_llm=None):
     return reescrever
 
 
-# ---------------------------------------------------------------- portão
+# ---------------------------------------------------------------- portêo
 
 def aprovar_parte(outdir: Path, slug: str, parte: str) -> None:
     w = Path(outdir) / slug
@@ -853,13 +853,13 @@ def ajustar_parte(outdir: Path, slug: str, parte: str, instrucao: str,
     letra_lei = (parte == "musica"
                  and antiga.get("letra", {}).get("origem") == "final_usuario")
     prompt = ("Plano atual:\n" + json.dumps(plano, ensure_ascii=False)
-              + f"\n\nReescreva APENAS a seção '{parte}' seguindo: {instrucao}. "
-                "Prompts de provedor em INGLÊS. Responda só o JSON da seção."
+              + f"\n\nReescreva APENAS a seçêo '{parte}' seguindo: {instrucao}. "
+                "Prompts de provedor em INGLÊS. Responda só o JSON da seçêo."
               + ("\nREGRA: musica.letra é IMUTÁVEL (final_usuario) — copie verbatim."
                  if letra_lei else ""))
     nova = _extrair_json(chamar_llm(prompt))
     if letra_lei and nova.get("letra", {}).get("texto") != antiga["letra"]["texto"]:
-        raise ValueError("musica.letra é final_usuario — o ajusta não pode alterá-la")
+        raise ValueError("musica.letra é final_usuario — o ajusta nêo pode alterá-la")
     candidato = dict(plano)
     candidato[parte] = nova
     erros = _validar_tudo(candidato, carregar_registry())
@@ -893,13 +893,13 @@ def ajustar_parte(outdir: Path, slug: str, parte: str, instrucao: str,
 # ---------------------------------------------------------------- comandos CLI
 
 # Provedor que consome recurso do DONO — crédito de conta ou dinheiro. Trocar
-# para um deles é decisão dele, não conveniência de quem está rodando o comando:
+# para um deles é decisêo dele, nêo conveniência de quem está rodando o comando:
 # em 2026-08-21, com a Agnes fora do ar no meio de um clipe, um `--motor
 # clipe=kling:...` "óbvio" queimou 105 créditos antes de alguém perceber.
 #
-# Portão, e não aviso: instrução em prosa não segura ninguém — nem agente, nem
-# eu às três da manhã. Os DEFAULTS do plano seguem intocados (a música nasce em
-# `kie:suno-v4.5`, e isso é sabido e barato); o que exige autorização é TROCAR
+# Portêo, e nêo aviso: instruçêo em prosa nêo segura ninguém — nem agente, nem
+# eu às três da manhê. Os DEFAULTS do plano seguem intocados (a música nasce em
+# `kie:suno-v4.5`, e isso é sabido e barato); o que exige autorizaçêo é TROCAR
 # para um deles com `--motor`.
 PROVEDORES_QUE_GASTAM = ("kie", "kling", "fal")
 
@@ -914,7 +914,7 @@ def exigir_autorizacao_de_motor(opts: dict) -> None:
         return
     lista = ", ".join(f"{parte}={motor}" for parte, motor in pedidos)
     raise ValueError(
-        f"motor pago sem autorização: {lista}. "
+        f"motor pago sem autorizaçêo: {lista}. "
         "kie, kling e fal consomem crédito ou dinheiro do dono da conta — "
         "confirme com ele e repita o comando com --autorizo-pago."
     )
@@ -925,11 +925,11 @@ def _parse_opts(args: list[str]) -> tuple[list[str], dict]:
     i = 0
     while i < len(args):
         a = args[i]
-        # `--flag=valor` e `--flag valor` são a MESMA coisa. As duas formas são
-        # digitadas, e antes só a segunda funcionava: `--idioma=en-US` não casava
-        # com nada, sobrava nos argumentos livres e virava parte da SOLICITAÇÃO —
+        # `--flag=valor` e `--flag valor` sêo a MESMA coisa. As duas formas sêo
+        # digitadas, e antes só a segunda funcionava: `--idioma=en-US` nêo casava
+        # com nada, sobrava nos argumentos livres e virava parte da SOLICITAÇêO —
         # ou seja, pedido de idioma virava letra de música, em silêncio. Pior
-        # ainda vindo do chat do bot, onde os campos DELE usam `=` e a mão vai
+        # ainda vindo do chat do bot, onde os campos DELE usam `=` e a mêo vai
         # sozinha (2026-08-21).
         if a.startswith("--") and "=" in a:
             nome, _, valor = a.partition("=")
@@ -986,15 +986,15 @@ def cmd_plano(args) -> int:
     from src.main import out_dir
     livres, opts = _parse_opts(args)
     if not livres:
-        print('uso: plano "<solicitação>" [slug] [flags]', file=sys.stderr)
+        print('uso: plano "<solicitaçêo>" [slug] [flags]', file=sys.stderr)
         return 1
     solicitacao = livres[0]
     slug = livres[1] if len(livres) > 1 else None
     # `--bruto`: o texto que a pessoa digitou no chat, INTEIRO, num argumento só.
-    # Quem interpreta flags é o domínio — o bot não conhece `--estilo` nem
+    # Quem interpreta flags é o domínio — o bot nêo conhece `--estilo` nem
     # `--idioma`, e aspar tudo num argumento é o que impede texto de virar
     # comando. Sem isto, um `/musicavideo ... --idioma en-US` chegaria com o
-    # `--idioma` DENTRO da solicitação, virando letra de música.
+    # `--idioma` DENTRO da solicitaçêo, virando letra de música.
     if opts.get("bruto"):
         import shlex
         try:
@@ -1020,9 +1020,9 @@ def cmd_plano(args) -> int:
         print(f"erro: {e}", file=sys.stderr)
         return 1
     except Exception as e:
-        # PORTA DOS FUNDOS: qualquer exceção inesperada sai como uma linha de
+        # PORTA DOS FUNDOS: qualquer exceçêo inesperada sai como uma linha de
         # erro com o TIPO, nunca como traceback. O bot corta a cauda da saída,
-        # então um traceback chega ao chat só com o cabeçalho e a causa se perde
+        # entêo um traceback chega ao chat só com o cabeçalho e a causa se perde
         # (MVD#139: o OSError real estava na última linha, invisível).
         print(f"erro: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
@@ -1033,7 +1033,7 @@ def cmd_plano(args) -> int:
     # RECIBO em `campo: valor`, nas últimas linhas: é o contrato que o bot lê
     # (`portao.mostrar: ["{{artefato:plano}}"]` e `{{anterior:slug}}` na fase
     # seguinte). Antes disto o formato era coincidência — um agente escrevia
-    # três linhas de memória, e o slug real, com o `-2` da desambiguação, se
+    # três linhas de memória, e o slug real, com o `-2` da desambiguaçêo, se
     # perdia entre uma fase e outra.
     print(f"\nslug: {plano['slug']}")
     print(f"titulo: {plano.get('titulo', '')}")
@@ -1052,7 +1052,7 @@ def _valida_alvo(livres, uso, minimo=2):
         return None
     w = out_dir() / livres[0]
     if not (w / "plano.json").exists():
-        print(f"erro: slug '{livres[0]}' não encontrado em {out_dir()}", file=sys.stderr)
+        print(f"erro: slug '{livres[0]}' nêo encontrado em {out_dir()}", file=sys.stderr)
         return None
     return out_dir()
 
@@ -1077,7 +1077,7 @@ def cmd_ajusta(args) -> int:
     import sys
     from src.estado import TransicaoInvalida
     livres, opts = _parse_opts(args)
-    od = _valida_alvo(livres, 'ajusta <slug> <parte> "<instrução>" [--refaz]', minimo=3)
+    od = _valida_alvo(livres, 'ajusta <slug> <parte> "<instruçêo>" [--refaz]', minimo=3)
     if od is None:
         return 1
     try:
@@ -1098,7 +1098,7 @@ def cmd_ver(args) -> int:
         return 1
     w = out_dir() / livres[0]
     if not (w / "plano.json").exists():
-        print(f"erro: slug '{livres[0]}' não encontrado em {out_dir()}", file=sys.stderr)
+        print(f"erro: slug '{livres[0]}' nêo encontrado em {out_dir()}", file=sys.stderr)
         return 1
     if len(livres) > 1:
         if livres[1] not in PARTES:
@@ -1120,10 +1120,10 @@ def retimar_decupagem_para(decupagem: list, alvo_s: float,
     em [4, 12] — um shot de 3 s planejado para o v2.0 viraria 4 s no pedido, e
     49 arredondamentos desses empurram o clipe para longe da música.
 
-    Preserva o PESO relativo de cada shot e fecha a soma no alvo (a duração
-    real da faixa), distribuindo o resto nos shots com mais folga. Se o alvo não
+    Preserva o PESO relativo de cada shot e fecha a soma no alvo (a duraçêo
+    real da faixa), distribuindo o resto nos shots com mais folga. Se o alvo nêo
     couber entre `n*minimo` e `n*maximo`, entrega o extremo possível — encurtar
-    o clipe é problema da montagem, não deste cálculo.
+    o clipe é problema da montagem, nêo deste cálculo.
     """
     if not decupagem:
         return decupagem

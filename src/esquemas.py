@@ -1,9 +1,9 @@
-"""Validação FECHADA dos contratos (spec §8): campo desconhecido é erro."""
+"""Validaçêo FECHADA dos contratos (spec §8): campo desconhecido é erro."""
 import re
 
 _ESTADOS = {"planejado", "aprovado", "gerando", "revisao", "pronto", "erro"}
 _PARTES = ("musica", "capa", "clipe")
-_ACENTOS = re.compile(r"[áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ]")
+_ACENTOS = re.compile(r"[áàâêéêíóôõúüçÁÀÂêÉÊÍÓÔÕÚÜÇ]")
 
 
 def _chaves(d: dict, obrig: set, opc: set, ctx: str, erros: list):
@@ -48,7 +48,7 @@ def validar_plano(plano: dict) -> list[str]:
     if le.get("origem") not in (None, "gerada", "rascunho_usuario", "final_usuario"):
         erros.append(f"musica.letra: origem inválida '{le.get('origem')}'")
     if le.get("origem") == "final_usuario" and not le.get("texto"):
-        erros.append("musica.letra: origem final_usuario exige texto não vazio")
+        erros.append("musica.letra: origem final_usuario exige texto nêo vazio")
     c = plano.get("capa", {})
     _chaves(c, {"motor", "params", "template", "conceito", "prompt_imagem",
                 "prompt_negativo", "paleta"}, {"tagline"}, "capa", erros)
@@ -56,12 +56,12 @@ def validar_plano(plano: dict) -> list[str]:
         _motor_ok(c["motor"], "capa", erros)
     _listas(c, ("paleta",), "capa", erros)
     # OPCIONAL de propósito: plano feito antes deste bloco continua válido — o
-    # que ele perde é o pacote de canal, não a geração. Ver entrega.montar_publicacao.
+    # que ele perde é o pacote de canal, nêo a geraçêo. Ver entrega.montar_publicacao.
     if "publicacao" in plano:
         pub = plano["publicacao"] or {}
         _chaves(pub, {"descricao"}, set(), "publicacao", erros)
         if "descricao" in pub and not (isinstance(pub["descricao"], str) and pub["descricao"].strip()):
-            erros.append("publicacao.descricao: texto não vazio")
+            erros.append("publicacao.descricao: texto nêo vazio")
     v = plano.get("clipe", {})
     _chaves(v, {"motor", "params", "template", "sincronia", "decupagem"}, set(), "clipe", erros)
     if "motor" in v:
@@ -75,13 +75,13 @@ def validar_plano(plano: dict) -> list[str]:
 
 # Comparar com artista é o jeito mais natural de descrever som — e é recusado
 # pelo provedor. No MVD#89 (2026-08-21) o `prompt_estilo` terminava com
-# "Wardruna meets anthem rock": o plano validou, o portão abriu, a fase custou
+# "Wardruna meets anthem rock": o plano validou, o portêo abriu, a fase custou
 # uma vaga na fila de IO e o Suno recusou na hora de gerar. O erro só aparecia
 # onde ele custa.
 #
-# Duas famílias, e nenhuma tenta ser um catálogo de música: a construção
+# Duas famílias, e nenhuma tenta ser um catálogo de música: a construçêo
 # comparativa (que é o que o filtro do provedor procura) e uma lista curta de
-# nomes vistos em recusa real, que cresce por evidência, não por palpite.
+# nomes vistos em recusa real, que cresce por evidência, nêo por palpite.
 _COMPARACAO = re.compile(
     r"\b(?:meets|in the style of|style of|sounds? like|similar to|inspired by|"
     r"reminiscent of|à la|a la|tribute to|cover of|vibes? of)\b",
@@ -109,7 +109,7 @@ def referencias_a_artista(txt: str) -> list[str]:
 
 
 def campos_prompt_en(plano: dict) -> list[str]:
-    """Prompts que vão pro provedor DEVEM ser EN (Agnes 400 em PT legítimo)."""
+    """Prompts que vêo pro provedor DEVEM ser EN (Agnes 400 em PT legítimo)."""
     erros = []
     alvos = [("musica.estilo.prompt_estilo", plano["musica"]["estilo"].get("prompt_estilo", "")),
              ("capa.prompt_imagem", plano["capa"].get("prompt_imagem", "")),
@@ -123,8 +123,8 @@ def campos_prompt_en(plano: dict) -> list[str]:
             erros.append(f"{nome}: prompt de provedor deve ser em INGLÊS (achei acento)")
         for achado in referencias_a_artista(txt or ""):
             erros.append(
-                f"{nome}: prompt cita artista/comparação ('{achado}') — provedor recusa. "
-                "Descreva o som ou a imagem por características, nunca por comparação"
+                f"{nome}: prompt cita artista/comparaçêo ('{achado}') — provedor recusa. "
+                "Descreva o som ou a imagem por características, nunca por comparaçêo"
             )
     return erros
 

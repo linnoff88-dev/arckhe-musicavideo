@@ -66,7 +66,7 @@ def test_kling_nao_re_submete_sozinho(tmp_path, monkeypatch):
     with pytest.raises(ProviderError, match="recusou"):
         kling_mod.criar(DECL_K).gerar("kling-v2_5",
                                       {"resolucao": "720p", "decupagem": DECUP}, tmp_path)
-    assert len(tentativas) == 1                # UMA submissão, não duas
+    assert len(tentativas) == 1                # UMA submissêo, nêo duas
 
 
 def test_kling_usa_o_prompt_alt_quando_recusado(tmp_path, monkeypatch):
@@ -96,7 +96,7 @@ def test_kling_usa_o_prompt_alt_quando_recusado(tmp_path, monkeypatch):
     assert r.meta["shots_com_alt"] == [1]
 
 
-# ---- fal: contrato apenas, NÃO exercitado contra API real
+# ---- fal: contrato apenas, NêO exercitado contra API real
 
 def test_fal_contrato_queue(tmp_path, monkeypatch):
     def fake_http(url, metodo="GET", corpo=None, headers=None, **kw):

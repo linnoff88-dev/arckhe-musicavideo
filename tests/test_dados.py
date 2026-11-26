@@ -51,14 +51,14 @@ def test_estilos_reais_semeados():
 # --- painel: derivados e lixeira (2026-08-23) --------------------------------
 
 def test_painel_lista_pasta_derivada_que_nao_esta_no_indice(tmp_path):
-    """Recorte não entra no index.jsonl — sem isto ele não aparece em lugar
+    """Recorte nêo entra no index.jsonl — sem isto ele nêo aparece em lugar
     nenhum, e o disco enche em silêncio."""
     from src.painel import coletar
     base = tmp_path / "musicavideo"
     (base / "cancao").mkdir(parents=True)
     (base / "cancao" / "clipe.mp4").write_bytes(b"x" * 10)
     (base / "index.jsonl").write_text(
-        '{"slug": "cancao", "titulo": "Canção", "criado_em": "2026-08-23"}\n', encoding="utf-8")
+        '{"slug": "cancao", "titulo": "Cançêo", "criado_em": "2026-08-23"}\n', encoding="utf-8")
     (base / "cancao-variado").mkdir()
     (base / "cancao-variado" / "clipe.mp4").write_bytes(b"y" * 20)
     slugs = {x["slug"]: x for x in coletar(tmp_path)["musicavideo"]}
@@ -88,7 +88,7 @@ def test_apagar_move_para_a_lixeira_e_nao_destroi(tmp_path):
 
 
 def test_apagar_recusa_caminho_fora_do_acervo(tmp_path):
-    """O painel abre na LAN: caminho é entrada de fora, não vale confiar."""
+    """O painel abre na LAN: caminho é entrada de fora, nêo vale confiar."""
     import pytest
     from src.painel import para_lixeira
     base = tmp_path / "musicavideo"
@@ -110,8 +110,8 @@ def test_lixeira_nao_sobrescreve_apagado_anterior(tmp_path):
 
 
 def test_url_de_artefato_leva_a_data_para_furar_cache(tmp_path):
-    """`capa.png` é sempre `capa.png`: sem carimbo, o navegador serve a versão
-    velha e a capa refeita não aparece."""
+    """`capa.png` é sempre `capa.png`: sem carimbo, o navegador serve a versêo
+    velha e a capa refeita nêo aparece."""
     from src.painel import coletar
     base = tmp_path / "musicavideo"
     (base / "cancao").mkdir(parents=True)
@@ -167,7 +167,7 @@ def _prod_com_duas_faixas(base, slug="p"):
 
 
 def test_cada_faixa_carrega_a_propria_situacao_de_nuvem(tmp_path, monkeypatch):
-    """O card é de UMA faixa: o selo (e o botão) da nuvem tem de ser dela."""
+    """O card é de UMA faixa: o selo (e o botêo) da nuvem tem de ser dela."""
     from src import nuvem, subida
     from src.painel import coletar
     # `coletar` DRENA A FILA: ver o painel é o gesto que faz a subida começar.
@@ -182,7 +182,7 @@ def test_cada_faixa_carrega_a_propria_situacao_de_nuvem(tmp_path, monkeypatch):
 
 
 def test_rota_da_nuvem_aprova_so_a_faixa_pedida(tmp_path, monkeypatch):
-    """A rota é o que o botão do card chama — com `faixa`, ela não pode
+    """A rota é o que o botêo do card chama — com `faixa`, ela nêo pode
     arrastar a outra música junto."""
     import json as _json
     from src import nuvem, painel, subida
@@ -229,8 +229,8 @@ def test_card_recebe_a_miniatura_da_capa(tmp_path, monkeypatch):
 
 
 def test_derivado_herda_o_mvd_de_quem_o_gerou(tmp_path, monkeypatch):
-    """Recorte/variante não é produção nova — não ganha número próprio, mas
-    também não pode aparecer sem número: é pelo MVD que se fala dela."""
+    """Recorte/variante nêo é produçêo nova — nêo ganha número próprio, mas
+    também nêo pode aparecer sem número: é pelo MVD que se fala dela."""
     from src import subida
     from src.painel import coletar
     monkeypatch.setattr(subida, "proxima", lambda base, **k: None)
@@ -251,7 +251,7 @@ def test_derivado_herda_o_mvd_de_quem_o_gerou(tmp_path, monkeypatch):
 
 
 def test_so_a_faixa_que_esta_indo_mostra_subindo(tmp_path, monkeypatch):
-    """A trava guarda o SLUG, e o selo `subindo…` era carimbado na produção
+    """A trava guarda o SLUG, e o selo `subindo…` era carimbado na produçêo
     inteira: clicar em uma faixa fazia as duas pulsarem, como se as duas
     estivessem indo."""
     from src import nuvem, subida

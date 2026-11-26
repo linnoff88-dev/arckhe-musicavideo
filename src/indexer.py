@@ -17,7 +17,7 @@ def linha_de(plano: dict, estado: dict) -> dict:
             "motores": {p: plano[p]["motor"] for p in ("musica", "capa", "clipe")},
             "estados": {p: estado["partes"][p]["estado"] for p in ("musica", "capa", "clipe")},
             # ORIGEM no índice porque o card do painel se monta a partir dele:
-            # produção que empresta a música de outra tem de dizer isso na grade.
+            # produçêo que empresta a música de outra tem de dizer isso na grade.
             "origem": plano.get("origem"),
             "custo_gasto_usd": estado["custo_total_usd"]["gasto"],
             "tags": plano["musica"]["estilo"]["mood"]}
@@ -61,7 +61,7 @@ def busca(outdir: Path, termo: str) -> list[dict]:
 def reindex(outdir: Path) -> int:
     from src.estado import carregar_estado
     from src.mvd import numerar_acervo
-    numerar_acervo(outdir)      # produção sem número ganha o dela antes de indexar
+    numerar_acervo(outdir)      # produçêo sem número ganha o dela antes de indexar
     linhas = []
     for w in sorted(p for p in outdir.iterdir() if p.is_dir()):
         pj, ej = w / "plano.json", w / "estado.json"

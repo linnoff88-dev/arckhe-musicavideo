@@ -1,4 +1,4 @@
-"""Fase 3: PACOTE.md, pacote de publicação e envio opcional no Telegram."""
+"""Fase 3: PACOTE.md, pacote de publicaçêo e envio opcional no Telegram."""
 import json
 import os
 import shutil
@@ -26,7 +26,7 @@ def gerar_pacote(outdir: Path, slug: str) -> Path:
     plano = json.loads((w / "plano.json").read_text(encoding="utf-8"))
     estado = carregar_estado(w)
     linhas = [f"# {plano['titulo']}", "",
-              f"**slug:** `{slug}`  ·  **solicitação:** {plano['solicitacao']}", "",
+              f"**slug:** `{slug}`  ·  **solicitaçêo:** {plano['solicitacao']}", "",
               *( [f"**música de:** {_origem(plano)}", ""] if plano.get("origem") else [] ),
               "| parte | estado | arquivo | motor | custo (US$) |", "|---|---|---|---|---|"]
     faltando = []
@@ -49,11 +49,11 @@ def gerar_pacote(outdir: Path, slug: str) -> Path:
     return alvo
 
 
-# ------------------------------------------------------- pacote de publicação
+# ------------------------------------------------------- pacote de publicaçêo
 #
-# O destino (yt-pub) NÃO deve refazer nada: sai daqui vídeo, título, descrição e
+# O destino (yt-pub) NêO deve refazer nada: sai daqui vídeo, título, descriçêo e
 # capa prontos. Onde o pacote entra no canal é assunto do bot — este módulo só
-# monta a pasta e diz onde ela está; o domínio não conhece caminho de disco de
+# monta a pasta e diz onde ela está; o domínio nêo conhece caminho de disco de
 # canal nenhum.
 
 TAGS_MAX = 15
@@ -65,8 +65,8 @@ def _tag(t: str) -> str:
 
 
 def tags_de(plano: dict) -> list[str]:
-    """Determinístico: gênero + mood + instrumentação. Sem modelo — tag é
-    rótulo, não texto, e um modelo aqui só traria variação sem ganho."""
+    """Determinístico: gênero + mood + instrumentaçêo. Sem modelo — tag é
+    rótulo, nêo texto, e um modelo aqui só traria variaçêo sem ganho."""
     e = (plano.get("musica") or {}).get("estilo") or {}
     cru = []
     g = e.get("genero")
@@ -88,7 +88,7 @@ def montar_publicacao(outdir: Path, slug: str) -> Path | None:
     """Monta `<slug>/publicacao/` com o mp4, a capa 16:9 e o manifest.
 
     Devolve None (com o motivo impresso) quando falta peça — pacote pela metade
-    faria o destino inventar o que falta, que é exatamente o que não queremos."""
+    faria o destino inventar o que falta, que é exatamente o que nêo queremos."""
     outdir = Path(outdir)
     w = outdir / slug
     plano = json.loads((w / "plano.json").read_text(encoding="utf-8"))
@@ -98,18 +98,18 @@ def montar_publicacao(outdir: Path, slug: str) -> Path | None:
         estado = None
     descricao = ((plano.get("publicacao") or {}).get("descricao") or "").strip()
     if not descricao:
-        # NÃO aponta para `ajusta`: ele só conhece musica|capa|clipe (partes com
+        # NêO aponta para `ajusta`: ele só conhece musica|capa|clipe (partes com
         # máquina de estados), e mandar para lá seria mandar para um "parte
         # inválida". O bloco é editável no plano.json, ou vem de um replanejamento.
-        print("publicação: o plano não tem `publicacao.descricao` — sem pacote de "
-              "canal (o destino teria que inventar a descrição). "
+        print("publicaçêo: o plano nêo tem `publicacao.descricao` — sem pacote de "
+              "canal (o destino teria que inventar a descriçêo). "
               f"Escreva o bloco em {w / 'plano.json'} "
               '(publicacao: {"descricao": "..."}) e rode `musicavideo pacote '
               f"{slug}`, ou replaneje.")
         return None
     clipe = w / "clipe.mp4"
     if not clipe.exists():
-        print("publicação: clipe.mp4 ainda não existe — sem pacote de canal")
+        print("publicaçêo: clipe.mp4 ainda nêo existe — sem pacote de canal")
         return None
     crua = w / "raw" / "capa-crua.png"
     destino = w / "publicacao"
@@ -117,9 +117,9 @@ def montar_publicacao(outdir: Path, slug: str) -> Path | None:
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
 
-    # AS DUAS FAIXAS VIRAM DOIS VÍDEOS. O Suno entrega duas músicas, não duas
-    # versões da mesma: cada uma tem sua trilha, sua capa (o selo de versão
-    # existe por isso) e merece sua publicação. O vídeo é o mesmo material, a
+    # AS DUAS FAIXAS VIRAM DOIS VÍDEOS. O Suno entrega duas músicas, nêo duas
+    # versões da mesma: cada uma tem sua trilha, sua capa (o selo de versêo
+    # existe por isso) e merece sua publicaçêo. O vídeo é o mesmo material, a
     # música é que muda — e é a música que a pessoa vem ouvir.
     from src.montagem import faixas_existentes
     from src.executor import faixa_aprovada
@@ -155,12 +155,12 @@ def montar_publicacao(outdir: Path, slug: str) -> Path | None:
                                versao=None if len(pecas) == 1 else n)
                 clip["thumbnail"] = thumb
             except (ArteError, OSError, ValueError) as e:
-                print(f"publicação: sem capa 16:9 da faixa {n} ({e}) — vai sem thumbnail")
+                print(f"publicaçêo: sem capa 16:9 da faixa {n} ({e}) — vai sem thumbnail")
         else:
-            print("publicação: não há raw/capa-crua.png — o pacote vai sem thumbnail")
+            print("publicaçêo: nêo há raw/capa-crua.png — o pacote vai sem thumbnail")
         clips.append(clip)
     # Sem `privacy` e sem `publish_at` de propósito: agendamento e visibilidade
-    # são decisão do canal, não da peça.
+    # sêo decisêo do canal, nêo da peça.
     manifesto = {"titulo": plano["titulo"], "clips": clips}
     (tmp / "manifest.json").write_text(
         json.dumps(manifesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -188,9 +188,9 @@ def _post_multipart(url: str, campos: dict, arquivo_campo: str, arquivo: Path) -
 def resumo_de_estilo(plano: dict) -> str:
     """Gênero, andamento e mood numa linha — o que identifica a MÚSICA.
 
-    Vai junto do mp3 e da capa porque nesse momento a decisão é sobre o som:
+    Vai junto do mp3 e da capa porque nesse momento a decisêo é sobre o som:
     ouvir a faixa olhando a capa e saber de que música se trata. No vídeo
-    final não vai: lá a peça já está pronta e o que importa é o título.
+    final nêo vai: lá a peça já está pronta e o que importa é o título.
     """
     e = (plano.get("musica") or {}).get("estilo") or {}
     partes = [str(e.get("genero") or "").strip()]
@@ -227,14 +227,14 @@ def enviar_telegram(workdir: Path, estado: dict, plano: dict, http=None) -> None
     token = ler_env_chave(["TELEGRAM_BOT_TOKEN"])
     chat = ler_env_chave(["TELEGRAM_CHAT_ID", "ALLOWED_CHAT_ID"])
     if not (token and chat):
-        print("telegram: token/chat_id não encontrados nos .env autorizados — pulando envio")
+        print("telegram: token/chat_id nêo encontrados nos .env autorizados — pulando envio")
         return
     base = f"https://api.telegram.org/bot{token}"
     from src.executor import faixa_aprovada
     from src.montagem import faixas_existentes
     w = Path(workdir)
     aprovada = faixa_aprovada(w, estado)
-    # AS DUAS FAIXAS, SEMPRE. O Suno entrega duas e elas são músicas
+    # AS DUAS FAIXAS, SEMPRE. O Suno entrega duas e elas sêo músicas
     # diferentes — mandar só a aprovada tira do dono justamente o que ele
     # decide de ouvido. A marca de qual está aprovada vai na legenda.
     estilo = resumo_de_estilo(plano)

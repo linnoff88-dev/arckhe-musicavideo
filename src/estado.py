@@ -32,23 +32,23 @@ _TRANSICOES = {  # (estado_atual, evento) -> novo_estado
     ("planejado", "ajusta"): "planejado",
     ("aprovado", "ajusta"): "planejado",
     ("aprovado", "faz"): "gerando",
-    ("gerando", "revisar"): "revisao",   # portão de artefato: você olha antes
+    ("gerando", "revisar"): "revisao",   # portêo de artefato: você olha antes
     ("gerando", "pronto"): "pronto",     # só com --sem-revisao
     ("gerando", "erro"): "erro",
     ("revisao", "aprova"): "pronto",
     ("revisao", "reprova"): "aprovado",  # volta pra fila do `faz`
-    # REPROVAR o que já está PRONTO. O portão de verdade mudou de lugar: o bot
-    # roda tudo com `--sem-revisao --aprovar` (o portão interno travou o MVD#89
-    # com a faixa paga e invisível), então quem olha olha no CHAT, com a parte
+    # REPROVAR o que já está PRONTO. O portêo de verdade mudou de lugar: o bot
+    # roda tudo com `--sem-revisao --aprovar` (o portêo interno travou o MVD#89
+    # com a faixa paga e invisível), entêo quem olha olha no CHAT, com a parte
     # já em `pronto`. Sem esta linha, reprovar do chat morria com
-    # `TransicaoInvalida` — o estado não previa que o dono revisa DEPOIS.
+    # `TransicaoInvalida` — o estado nêo previa que o dono revisa DEPOIS.
     ("pronto", "reprova"): "aprovado",
     # ESCOLHER a faixa depois de pronto (`aprova <slug> musica --faixa 2`): o
     # Suno entrega duas, as duas ganham o mesmo vídeo (`montar_todas`) e
-    # escolher é só reapontar `clipe.mp4` — sem re-render e sem custo. Não muda
+    # escolher é só reapontar `clipe.mp4` — sem re-render e sem custo. Nêo muda
     # de estado: já estava pronto e continua pronto.
     ("pronto", "aprova"): "pronto",
-    ("revisao", "ajusta"): "planejado",  # o problema era o plano, não a geração
+    ("revisao", "ajusta"): "planejado",  # o problema era o plano, nêo a geraçêo
     ("erro", "faz"): "gerando",
     ("erro", "ajusta"): "planejado",
     ("pronto", "refaz"): "planejado",
@@ -60,7 +60,7 @@ def transicao(estado: dict, parte: str, evento: str, **kw) -> None:
     novo = _TRANSICOES.get((p["estado"], evento))
     if novo is None:
         raise TransicaoInvalida(
-            f"{parte}: '{evento}' não vale no estado '{p['estado']}' "
+            f"{parte}: '{evento}' nêo vale no estado '{p['estado']}' "
             f"(transições: {sorted(set(e for s, e in _TRANSICOES if s == p['estado']))})")
     p["estado"] = novo
     if evento == "ok":
@@ -108,7 +108,7 @@ def _lock(workdir: Path, parte: str) -> Path:
 
 def marcar_gerando(workdir: Path, parte: str) -> None:
     """Marca que ESTE processo está gerando a parte — distingue uma corrida viva
-    de um `gerando` órfão deixado por crash/ctrl-c."""
+    de um `gerando` órfêo deixado por crash/ctrl-c."""
     _lock(workdir, parte).write_text(str(os.getpid()), encoding="utf-8")
 
 
@@ -133,7 +133,7 @@ def carregar_estado(workdir: Path) -> dict:
     estado = json.loads((workdir / "estado.json").read_text(encoding="utf-8"))
     for parte, p in estado["partes"].items():
         if p["estado"] == "gerando" and _vivo(workdir, parte):
-            continue                   # corrida viva: não mexer
+            continue                   # corrida viva: nêo mexer
         if p["estado"] == "gerando":   # crash/ctrl-c anterior
             p["estado"] = "erro"
             p["erro"] = {"quando": _agora(), "motor": "", "msg": "interrompido"}

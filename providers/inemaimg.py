@@ -19,7 +19,7 @@ class Inemaimg(Provider):
             http_json(f"{BASE_URL}/health", tentativas=1, timeout=3)
             return True, ""
         except Exception:
-            return False, (f"{self.nome}: indisponível — servidor local não responde "
+            return False, (f"{self.nome}: indisponível — servidor local nêo responde "
                            f"em localhost:8000")
 
     def estimar_custo(self, modelo, params):

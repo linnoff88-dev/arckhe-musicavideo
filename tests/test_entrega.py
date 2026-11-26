@@ -54,7 +54,7 @@ def test_telegram_desligado_nao_envia(outdir, plano_ok, monkeypatch):
 
 
 def test_telegram_manda_AS_DUAS_faixas(outdir, plano_ok, monkeypatch):
-    """O Suno entrega duas e elas são músicas diferentes — mandar só a
+    """O Suno entrega duas e elas sêo músicas diferentes — mandar só a
     aprovada tira do dono o que ele decide de ouvido."""
     w = _preparar(outdir, plano_ok)
     (w / "faixa.mp3").unlink(missing_ok=True)
@@ -78,7 +78,7 @@ def test_telegram_manda_AS_DUAS_faixas(outdir, plano_ok, monkeypatch):
 
 
 def test_legendas_mp3_e_capa_levam_estilo_e_o_video_so_o_titulo(outdir, plano_ok, monkeypatch):
-    """Com o som na mão a decisão é sobre a música (título + estilo); com o
+    """Com o som na mêo a decisêo é sobre a música (título + estilo); com o
     vídeo pronto a peça já se explica, e o que importa é o título."""
     w = _preparar(outdir, plano_ok)
     (w / "faixa.mp3").unlink(missing_ok=True)

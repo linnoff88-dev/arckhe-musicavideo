@@ -40,14 +40,14 @@ def slug(outdir, plano_ok):
 
 
 def test_faz_musica_para_no_portao_de_revisao(outdir, slug):
-    """Com portão ligado (padrão), a faixa espera você ouvir antes de virar pronto."""
+    """Com portêo ligado (padrêo), a faixa espera você ouvir antes de virar pronto."""
     aprovar_parte(outdir, slug, "musica")
     rc = faz(outdir, slug, ["musica"], sim=True, reg=_reg_fake(ProvFake()))
     assert rc == 0
     e = carregar_estado(outdir / slug)
     assert e["partes"]["musica"]["estado"] == "revisao"
     assert e["partes"]["musica"]["artefato"] == "faixa.mp3"
-    assert e["custo_total_usd"]["gasto"] == 0.08     # o custo conta na geração
+    assert e["custo_total_usd"]["gasto"] == 0.08     # o custo conta na geraçêo
     idx = json.loads((outdir / "index.jsonl").read_text().splitlines()[0])
     assert idx["estados"]["musica"] == "revisao"
 
@@ -98,7 +98,7 @@ def test_recibo_declara_a_segunda_faixa(outdir, slug, capsys):
     """A faixa-2 existia e nunca era ouvida — o recibo só declarava a escolhida.
 
     O bot entrega o que o recibo declara (MVD#96, 2026-08-22): sem a linha
-    `musica_alt:`, a segunda variação fica no disco, paga, e ninguém sabe.
+    `musica_alt:`, a segunda variaçêo fica no disco, paga, e ninguém sabe.
     """
     aprovar_parte(outdir, slug, "musica")
     faz(outdir, slug, ["musica"], sim=True, sem_revisao=True, reg=_reg_fake(ProvDuasFaixas()))
@@ -115,11 +115,11 @@ def test_uma_faixa_so_nao_inventa_alternativa(outdir, slug, capsys):
 
 
 def test_reprova_o_que_ja_esta_pronto(outdir, slug):
-    """O portão de verdade é o chat, e lá a parte já está `pronto`.
+    """O portêo de verdade é o chat, e lá a parte já está `pronto`.
 
-    O bot roda com `--sem-revisao --aprovar`, então quando o dono vê o material
-    ele não está mais em `revisao`. Sem a transição (pronto, reprova) o comando
-    morria com TransicaoInvalida — o estado não previa revisão DEPOIS.
+    O bot roda com `--sem-revisao --aprovar`, entêo quando o dono vê o material
+    ele nêo está mais em `revisao`. Sem a transiçêo (pronto, reprova) o comando
+    morria com TransicaoInvalida — o estado nêo previa revisêo DEPOIS.
     """
     from src.executor import cmd_reprova
     aprovar_parte(outdir, slug, "musica")
@@ -133,7 +133,7 @@ def test_escolher_a_outra_faixa_depois_de_pronto(outdir, slug):
     """`aprova <slug> musica --faixa 2` com a parte já pronta.
 
     As duas faixas ganham o MESMO vídeo em `montar_todas` — escolher é reapontar
-    `clipe.mp4`, sem re-render e sem custo. Só que o estado não previa aprovar
+    `clipe.mp4`, sem re-render e sem custo. Só que o estado nêo previa aprovar
     algo que já estava pronto, e o comando morria em TransicaoInvalida.
     """
     from src.executor import cmd_aprova
@@ -149,7 +149,7 @@ def test_escolher_a_outra_faixa_depois_de_pronto(outdir, slug):
 
 def test_prompt_de_capa_perde_o_pedido_de_album_cover():
     """'album cover' pede LETRA ao modelo, e o título é nosso — composto por
-    cima. No flux não há negativo para desfazer isso."""
+    cima. No flux nêo há negativo para desfazer isso."""
     from src.executor import prompt_sem_tipografia
     saida = prompt_sem_tipografia("album cover, wide landscape at dusk, film grain")
     assert "album cover" not in saida.lower()
@@ -179,7 +179,7 @@ def test_clausula_que_pede_espaco_para_titulo_some():
 
 
 def test_a_instrucao_de_limpeza_nao_nomeia_letra():
-    """O modelo desenha o que lê, inclusive dentro de uma negação."""
+    """O modelo desenha o que lê, inclusive dentro de uma negaçêo."""
     from src.executor import prompt_sem_tipografia
     saida = prompt_sem_tipografia("a barn at dusk").lower()
     for palavra in ("text", "letter", "typograph", "writing", "word"):

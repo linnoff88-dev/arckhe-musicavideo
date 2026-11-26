@@ -1,4 +1,4 @@
-"""Timeout de LEITURA (provedor engasgado) é transitório, não falha.
+"""Timeout de LEITURA (provedor engasgado) é transitório, nêo falha.
 
 Custou MVD#103, #119, #122 (ago/2026) e #174, #175 (2026-09-13): o `urlopen`
 sobe `TimeoutError` cru quando conecta e fica >timeout sem devolver byte, e

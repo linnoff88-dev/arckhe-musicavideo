@@ -1,13 +1,13 @@
-"""A subida acontecendo — o botão do painel deixa de ser só uma marcação.
+"""A subida acontecendo — o botêo do painel deixa de ser só uma marcaçêo.
 
-O botão dizia "subir para a nuvem" e só marcava: quem subia de fato era o
-`publica-hf`, rodado à mão. Com o cron retirado (v1.3.0), nada rodava sozinho, e
-o card ficava em `aprovado` para sempre. Um botão que promete uma ação e faz
-outra é pior que um botão que não existe — este módulo faz a ação acontecer.
+O botêo dizia "subir para a nuvem" e só marcava: quem subia de fato era o
+`publica-hf`, rodado à mêo. Com o cron retirado (v1.3.0), nada rodava sozinho, e
+o card ficava em `aprovado` para sempre. Um botêo que promete uma açêo e faz
+outra é pior que um botêo que nêo existe — este módulo faz a açêo acontecer.
 
-O que ele NÃO é: uma fila. É um processo por vez, com trava em arquivo, porque
-dois uploads de gigabytes concorrendo só multiplicam banda e confusão — a mesma
-razão que o `cron-nuvem.sh` tinha para usar `flock`.
+O que ele NêO é: uma fila. É um processo por vez, com trava em arquivo, porque
+dois uploads de gigabytes concorrendo só multiplicam banda e confusêo — a mesma
+razêo que o `cron-nuvem.sh` tinha para usar `flock`.
 """
 import os
 import subprocess
@@ -20,9 +20,9 @@ LOG_PADRAO = "nuvem.log"
 
 
 def _pid_vivo(pid: int) -> bool:
-    """Vivo de verdade — ZUMBI não conta.
+    """Vivo de verdade — ZUMBI nêo conta.
 
-    O painel é o pai deste processo e nunca o colhe, então quando ele termina
+    O painel é o pai deste processo e nunca o colhe, entêo quando ele termina
     vira zumbi: a entrada continua em `/proc` e `os.kill(pid, 0)` responde que
     está vivo. O selo `subindo…` ficaria pulsando para sempre numa subida que já
     acabou (medido em 2026-08-27, com o MVD#124 já publicado no HF). Colher aqui
@@ -54,7 +54,7 @@ def em_andamento() -> str | None:
     """O slug que está subindo agora, ou None.
 
     A trava guarda `pid:slug`. Processo morto sem apagar a trava (kill -9, queda
-    da máquina) não trava o painel para sempre: se o pid não vive, a trava não
+    da máquina) nêo trava o painel para sempre: se o pid nêo vive, a trava nêo
     vale nada.
     """
     try:
@@ -68,14 +68,14 @@ def proxima(outdir: Path, log=None) -> str | None:
     """Começa a subir o próximo APROVADO, se nada estiver subindo.
 
     Sem isto, `aprovado` seria um beco: com o cron retirado e a trava ocupada no
-    momento do clique, a produção ficaria marcada para sempre esperando alguém
-    rodar o comando à mão — que é exatamente a reclamação que originou tudo
-    isto. Aprovar é consentimento explícito para subir; drenar a fila não
-    inventa decisão nenhuma.
+    momento do clique, a produçêo ficaria marcada para sempre esperando alguém
+    rodar o comando à mêo — que é exatamente a reclamaçêo que originou tudo
+    isto. Aprovar é consentimento explícito para subir; drenar a fila nêo
+    inventa decisêo nenhuma.
     """
     if em_andamento():
         return None
-    # QUEM DECIDE É O `publica-hf`, não o carimbo da produção. Com aprovação
+    # QUEM DECIDE É O `publica-hf`, nêo o carimbo da produçêo. Com aprovaçêo
     # por faixa, `publicado_em` no topo passa a valer assim que UMA faixa sobe:
     # perguntar por ele deixaria a segunda faixa, aprovada depois, esperando
     # para sempre. `arquivos_a_subir` responde a pergunta certa — falta algo?
@@ -94,8 +94,8 @@ def iniciar(slug: str, outdir: Path | None = None, log: Path | None = None) -> s
     """Dispara `publica-hf <slug>` em segundo plano. Devolve o que aconteceu.
 
     Nomear o slug é de propósito: `publica-hf` sem alvo varre o acervo inteiro,
-    e o gesto aqui é sobre UMA produção. O comando nomeado ignora o filtro de
-    "já subiu e não mudou", que é o certo — quem clicou quer esta subindo.
+    e o gesto aqui é sobre UMA produçêo. O comando nomeado ignora o filtro de
+    "já subiu e nêo mudou", que é o certo — quem clicou quer esta subindo.
     """
     ativo = em_andamento()
     if ativo:

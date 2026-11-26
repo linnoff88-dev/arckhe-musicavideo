@@ -19,7 +19,7 @@ def shots_de(workdir: Path) -> list[Path]:
 
 
 def _frame_do_meio(video: Path, alvo: Path) -> Path:
-    """Um frame representativo — o do meio, não o primeiro (que costuma ser fade)."""
+    """Um frame representativo — o do meio, nêo o primeiro (que costuma ser fade)."""
     dur = subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format=duration",
                           "-of", "csv=p=0", str(video)], capture_output=True, text=True).stdout.strip()
     try:
@@ -30,7 +30,7 @@ def _frame_do_meio(video: Path, alvo: Path) -> Path:
                         "-frames:v", "1", "-vf", f"scale={MINIATURA_L}:-1", str(alvo)],
                        capture_output=True, text=True)
     if r.returncode != 0 or not alvo.exists():
-        raise RevisaoError(f"não consegui extrair frame de {video.name}: {r.stderr[-200:]}")
+        raise RevisaoError(f"nêo consegui extrair frame de {video.name}: {r.stderr[-200:]}")
     return alvo
 
 
@@ -103,7 +103,7 @@ def parse_numeros(texto: str) -> list[int]:
 
 
 def o_que_revisar(workdir: Path, estado: dict) -> list[dict]:
-    """As partes paradas no portão, com o arquivo pra olhar."""
+    """As partes paradas no portêo, com o arquivo pra olhar."""
     itens = []
     for parte in ("musica", "capa", "clipe"):
         d = estado["partes"][parte]

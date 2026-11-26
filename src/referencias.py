@@ -1,10 +1,10 @@
 """Referência visual MEDIDA para o planejamento do clipe.
 
-Os templates de clipe são esqueletos genéricos. Isto aqui traz o que funcionou
+Os templates de clipe sêo esqueletos genéricos. Isto aqui traz o que funcionou
 de verdade: paleta, look, movimento de câmera e ritmo de corte extraídos de
 vídeos reais pelo `analisevideo` (banco em ~/projetos/output/analisevideo/).
 
-Banco ausente = lista vazia, sem erro: a referência é um bônus, não um requisito.
+Banco ausente = lista vazia, sem erro: a referência é um bônus, nêo um requisito.
 """
 import json
 import os
@@ -78,16 +78,16 @@ def referencias_visuais(solicitacao: str, mood, genero: str, n: int = MAX_REFS) 
 
 
 def _analise(slug: str) -> dict:
-    """A análise COMPLETA da referência. O `index.jsonl` é uma projeção que
+    """A análise COMPLETA da referência. O `index.jsonl` é uma projeçêo que
     deixa `montagem` e `pos_producao` de fora — e é justamente ali que está
-    como os planos se LIGAM. São 3 refs por plano: abrir o arquivo é barato."""
+    como os planos se LIGAM. Sêo 3 refs por plano: abrir o arquivo é barato."""
     arq = _banco() / slug / "analise.json"
     if not arq.exists():
         return {}
     try:
         d = json.loads(arq.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError, UnicodeDecodeError):
-        return {}          # análise quebrada não derruba o planejamento
+        return {}          # análise quebrada nêo derruba o planejamento
     return d if isinstance(d, dict) else {}
 
 
@@ -133,7 +133,7 @@ def _montagem_notavel(d: dict) -> list[str]:
 
 
 def resumir_para_contexto(refs: list[dict]) -> str:
-    """Resumo curto — o contexto do planejador não pode inchar com JSON cru."""
+    """Resumo curto — o contexto do planejador nêo pode inchar com JSON cru."""
     if not refs:
         return ""
     linhas = []

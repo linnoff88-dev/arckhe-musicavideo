@@ -1,11 +1,11 @@
 """A ARTE da capa: o título composto POR CIMA da imagem gerada.
 
 O gerador entrega um fundo — quem escreve o título é aqui, e de forma
-determinística: nada de modelo decidindo posição de texto. O template da capa
-(`data/templates-capa.json`) DECLARA a tipografia (fonte, posição, quanto da
-largura ocupar, tratamento de contraste); esta função obedece.
+determinística: nada de modelo decidindo posiçêo de texto. O template da capa
+(`data/templates-capa.json`) DECLARA a tipografia (fonte, posiçêo, quanto da
+largura ocupar, tratamento de contraste); esta funçêo obedece.
 
-Determinístico de propósito: recompor a arte não custa crédito nenhum, então dá
+Determinístico de propósito: recompor a arte nêo custa crédito nenhum, entêo dá
 pra mexer no título quantas vezes quiser sem gerar imagem de novo.
 """
 import json
@@ -17,7 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 FONTES = RAIZ / "data" / "fontes"
 FONTE_FALLBACK = "DejaVuSans-Bold.ttf"
 
-# Usado quando o template não declara tipografia (template novo, plano antigo).
+# Usado quando o template nêo declara tipografia (template novo, plano antigo).
 TIPOGRAFIA_PADRAO = {
     "fonte": FONTE_FALLBACK, "posicao": "base", "largura_alvo": 0.7,
     "alinhamento": "centro", "caixa_alta": True, "max_linhas": 2,
@@ -27,7 +27,7 @@ TIPOGRAFIA_PADRAO = {
     "estilo": "simples",
 }
 
-MARGEM = 0.07          # respiro nas bordas, em fração do lado
+MARGEM = 0.07          # respiro nas bordas, em fraçêo do lado
 BRANCO = (255, 255, 255)
 PRETO = (18, 18, 18)
 
@@ -63,7 +63,7 @@ def _fonte(nome: str, tamanho: int) -> ImageFont.FreeTypeFont:
 
 def quebrar(titulo: str, max_linhas: int) -> list[str]:
     """Quebra o título em até `max_linhas`, equilibrando o comprimento — sem
-    linha órfã de uma palavra curta quando dá pra dividir melhor."""
+    linha órfê de uma palavra curta quando dá pra dividir melhor."""
     palavras = titulo.split()
     if not palavras:
         return [""]
@@ -96,8 +96,8 @@ def _reparte(palavras: list[str], k: int) -> tuple[list[str], float]:
     while len(linhas) > k:                       # junta as duas menores no fim
         linhas[-2] = linhas[-2] + " " + linhas[-1]
         linhas.pop()
-    # O corpo da fonte cai com a linha MAIS LARGA — então o que se minimiza é o
-    # máximo, não a variância. Desequilíbrio e linha a mais entram só como
+    # O corpo da fonte cai com a linha MAIS LARGA — entêo o que se minimiza é o
+    # máximo, nêo a variância. Desequilíbrio e linha a mais entram só como
     # desempate: duas linhas certas valem mais que uma linha comprida e minúscula.
     comps = [len(x) for x in linhas]
     custo = max(comps) + 0.3 * (max(comps) - min(comps)) + 0.5 * k
@@ -142,7 +142,7 @@ def cor_do_texto(fundo_medio, paleta: list[str]):
 
 def _passo(fonte, corpo: int, tipo: dict) -> int:
     """Entrelinha nunca menor que a altura REAL da fonte: com `entrelinha` justa,
-    o til de VERÃO batia na linha de cima (Montserrat Black tem acento alto)."""
+    o til de VERêO batia na linha de cima (Montserrat Black tem acento alto)."""
     a, d = fonte.getmetrics()
     return max(int(corpo * float(tipo.get("entrelinha", 1.0))), int((a + d) * 0.98))
 
@@ -194,10 +194,10 @@ def _gradiente(img, posicao, altura_frac=0.55, forca=0.75):
 def compor_capa(bruta: Path, titulo: str, paleta: list[str] | None,
                 template_id: str, destino: Path) -> Path:
     """Escreve `titulo` sobre `bruta` e salva em `destino`. Idempotente: sempre
-    parte da imagem crua, então recompor não empilha texto sobre texto."""
+    parte da imagem crua, entêo recompor nêo empilha texto sobre texto."""
     bruta, destino = Path(bruta), Path(destino)
     if not bruta.exists():
-        raise ArteError(f"imagem crua não encontrada: {bruta}")
+        raise ArteError(f"imagem crua nêo encontrada: {bruta}")
     titulo = (titulo or "").strip()
     tipo = tipografia_de(template_id)
     img = Image.open(bruta).convert("RGBA")
@@ -240,7 +240,7 @@ def compor_capa(bruta: Path, titulo: str, paleta: list[str] | None,
     else:
         y0 = H - margem - alt_bloco
 
-    # cor lida do PEDAÇO onde o texto vai cair, não da imagem inteira
+    # cor lida do PEDAÇO onde o texto vai cair, nêo da imagem inteira
     regiao = img.convert("RGB").crop((0, max(y0 - passo // 4, 0), W,
                                       min(y0 + alt_bloco + passo // 4, H)))
     medio = tuple(int(v) for v in regiao.resize((1, 1)).getpixel((0, 0)))
@@ -281,14 +281,14 @@ def compor_capa(bruta: Path, titulo: str, paleta: list[str] | None,
 # --------------------------------------------------------- capa 16:9 (YouTube)
 
 # `thumbnails.set` do YouTube: 1280x720 e teto de 2 MB — por isso JPG, e por
-# isso a quadrada não serve (subir 1:1 dá letterbox no player).
+# isso a quadrada nêo serve (subir 1:1 dá letterbox no player).
 YT_LARGURA, YT_ALTURA = 1280, 720
 YT_TETO_BYTES = 2 * 1024 * 1024
 
 
 def _fundo_16x9(crua: Image.Image) -> Image.Image:
     """A crua é 1:1. Em vez de cortar (perde metade da arte) ou deixar barra
-    preta, o quadrado vai inteiro no centro e as laterais são ele mesmo,
+    preta, o quadrado vai inteiro no centro e as laterais sêo ele mesmo,
     ampliado e borrado — o truque de capa de álbum em player widescreen."""
     from PIL import ImageFilter
     lado = min(crua.size)
@@ -305,18 +305,18 @@ def _fundo_16x9(crua: Image.Image) -> Image.Image:
 def compor_capa_yt(bruta: Path, titulo: str, paleta: list[str] | None,
                    template_id: str, destino: Path, tagline: str = "",
                    versao: int | None = None) -> Path:
-    """A MESMA crua, na proporção que o YouTube quer. Não gera imagem nova:
+    """A MESMA crua, na proporçêo que o YouTube quer. Nêo gera imagem nova:
     recompor a thumbnail é de graça, gerar é que custa."""
     bruta, destino = Path(bruta), Path(destino)
     if not bruta.exists():
-        raise ArteError(f"imagem crua não encontrada: {bruta}")
+        raise ArteError(f"imagem crua nêo encontrada: {bruta}")
     base = _fundo_16x9(Image.open(bruta).convert("RGB"))
     tmp = destino.with_suffix(".base.png")
     base.save(tmp)
     try:
         compor(tmp, titulo, paleta, template_id, destino, tagline=tagline, versao=versao)
-        # A composição salva no formato da extensão; para JPG o teto de 2 MB
-        # manda, então cai a qualidade até caber em vez de o upload dar 400.
+        # A composiçêo salva no formato da extensêo; para JPG o teto de 2 MB
+        # manda, entêo cai a qualidade até caber em vez de o upload dar 400.
         q = 92
         while destino.stat().st_size > YT_TETO_BYTES and q > 55:
             q -= 10
@@ -330,14 +330,14 @@ def compor_capa_yt(bruta: Path, titulo: str, paleta: list[str] | None,
 #
 # O que separa "título sobre imagem" de CARTAZ, e por que cada peça está aqui:
 #
-#   degradê na base  dá CHÃO ao texto. Sem ele o bloco flutua sobre a cena.
+#   degradê na base  dá CHêO ao texto. Sem ele o bloco flutua sobre a cena.
 #   tagline          uma linha, pequena, tracking largo, na cor de acento.
 #   título           terço inferior, quase toda a largura, sombra dura.
 #   filete           risco curto separando título e créditos.
 #   billing block    linha condensada minúscula — é o que o olho lê como cinema.
 #
-# Tudo determinístico: recompor não custa nada, e a decisão de posição é do
-# TEMPLATE, não de um modelo.
+# Tudo determinístico: recompor nêo custa nada, e a decisêo de posiçêo é do
+# TEMPLATE, nêo de um modelo.
 
 ACENTO_PADRAO = (214, 158, 114)
 CREDITOS_PADRAO = "MUSICAVIDEO  ·  INEMA.CLUB  ·  TRILHA ORIGINAL"
@@ -374,10 +374,10 @@ def _corpo_que_cabe(draw, texto: str, arq: str, alvo_px: float,
 
 
 def marcar_versao(img: Image.Image, versao: int, acento=ACENTO_PADRAO) -> Image.Image:
-    """O selo de VERSÃO, grande, no alto à direita.
+    """O selo de VERSêO, grande, no alto à direita.
 
     O Suno entrega DUAS faixas por música e cada uma vira um clipe. Sem marca,
-    as duas capas ficam idênticas e escolher vira adivinhação — no thumbnail do
+    as duas capas ficam idênticas e escolher vira adivinhaçêo — no thumbnail do
     celular tem que dar para ver qual é qual de longe.
     """
     W, H = img.size
@@ -390,8 +390,8 @@ def marcar_versao(img: Image.Image, versao: int, acento=ACENTO_PADRAO) -> Image.
     cy = int(H * 0.055)
     frot = _fonte(TIPOGRAFIA_POSTER["tagline"], max(int(corpo * 0.13), 11))
     tr = frot.size * 0.3
-    lr = _largura(draw, "VERSÃO", frot, tr)
-    _escrever(draw, cx + (lw - lr) // 2, cy, "VERSÃO", frot, tr, acento)
+    lr = _largura(draw, "VERSêO", frot, tr)
+    _escrever(draw, cx + (lw - lr) // 2, cy, "VERSêO", frot, tr, acento)
     y = cy + int(corpo * 0.22)
     d = max(corpo // 40, 3)
     draw.text((cx + d, y + d), txt, font=f, fill=PRETO)
@@ -412,7 +412,7 @@ def compor_poster(bruta: Path, titulo: str, destino: Path, *,
     """Capa em estilo cartaz de cinema. Sempre parte da imagem CRUA."""
     bruta, destino = Path(bruta), Path(destino)
     if not bruta.exists():
-        raise ArteError(f"imagem crua não encontrada: {bruta}")
+        raise ArteError(f"imagem crua nêo encontrada: {bruta}")
     img = _base_escura(Image.open(bruta).convert("RGB"))
     W, H = img.size
     draw = ImageDraw.Draw(img)
@@ -480,7 +480,7 @@ def compor(bruta: Path, titulo: str, paleta, template_id: str, destino: Path, *,
 # ------------------------------------------------------------------ miniatura
 #
 # O card da grade desenha um quadrado de ~260px e estava puxando a capa
-# INTEIRA: 1024px de PNG, ~1,2 MB cada. Com duas faixas por produção, abrir a
+# INTEIRA: 1024px de PNG, ~1,2 MB cada. Com duas faixas por produçêo, abrir a
 # vitrine pedia dezenas de megabytes para desenhar miniaturas — e quem paga é
 # quem abre no celular. A capa cheia continua existindo: ela é o que o clique
 # "abrir em tamanho real" mostra, e é o que vai para o YouTube.
@@ -493,7 +493,7 @@ def miniatura(origem: Path, destino: Path | None = None,
               largura: int = MINI_LARGURA, qualidade: int = MINI_QUALIDADE) -> Path:
     """`capa.png` -> `capa-thumb.jpg`, redimensionada e em JPEG.
 
-    JPEG e não PNG de propósito: capa é fotografia, e o PNG guarda cada pixel
+    JPEG e nêo PNG de propósito: capa é fotografia, e o PNG guarda cada pixel
     de um material que já vai ser reduzido a um terço do tamanho na tela.
     """
     origem = Path(origem)
@@ -508,10 +508,10 @@ def miniatura(origem: Path, destino: Path | None = None,
 
 
 def garantir_miniaturas(w: Path) -> list[Path]:
-    """As miniaturas de todas as capas da produção, criando o que faltar.
+    """As miniaturas de todas as capas da produçêo, criando o que faltar.
 
     Refazer só quando a capa é mais nova que a miniatura: recompor uma capa
-    (`musicavideo arte`) tem de atualizar o card, mas rodar de novo não pode
+    (`musicavideo arte`) tem de atualizar o card, mas rodar de novo nêo pode
     custar CPU à toa.
     """
     w = Path(w)
@@ -524,5 +524,5 @@ def garantir_miniaturas(w: Path) -> list[Path]:
                 continue
             feitas.append(miniatura(capa, alvo))
         except (OSError, ValueError):
-            continue                  # capa ilegível não derruba a publicação
+            continue                  # capa ilegível nêo derruba a publicaçêo
     return feitas

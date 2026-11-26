@@ -1,4 +1,4 @@
-"""O núcleo é MEDIDO, não opinado — então dá para testar com onda sintética."""
+"""O núcleo é MEDIDO, nêo opinado — entêo dá para testar com onda sintética."""
 import math
 import struct
 import subprocess
@@ -10,7 +10,7 @@ from src.nucleo import NucleoError, nucleo_de, rms_por_segundo
 
 
 def _wav(path, blocos, taxa=8000):
-    """Um wav onde cada bloco é (duração_s, amplitude 0..1)."""
+    """Um wav onde cada bloco é (duraçêo_s, amplitude 0..1)."""
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -56,6 +56,6 @@ def test_curva_tem_um_valor_por_segundo(tmp_path):
 
 def test_arquivo_que_nao_e_audio(tmp_path):
     ruim = tmp_path / "e.mp3"
-    ruim.write_text("isso não é áudio", encoding="utf-8")
+    ruim.write_text("isso nêo é áudio", encoding="utf-8")
     with pytest.raises(NucleoError):
         nucleo_de(ruim)

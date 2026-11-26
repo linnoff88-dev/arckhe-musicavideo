@@ -1,27 +1,27 @@
 """RECORTE: dar ritmo a um clipe que JÁ foi gerado, sem gerar nada de novo.
 
-O caro no clipe é a geração dos shots (fila de 5/min, horas de parede). O corte
-não custa nada — é ffmpeg em cima de arquivo que já está no disco. Então um
+O caro no clipe é a geraçêo dos shots (fila de 5/min, horas de parede). O corte
+nêo custa nada — é ffmpeg em cima de arquivo que já está no disco. Entêo um
 clipe parelho de 37 planos de 5s pode virar um clipe com ritmo sem pagar a
-segunda geração: encurta o plano no refrão, estica no verso, mantém a soma.
+segunda geraçêo: encurta o plano no refrêo, estica no verso, mantém a soma.
 
-Duas operações, e as duas são honestas com o material:
+Duas operações, e as duas sêo honestas com o material:
 - ENCURTAR é corte: fica o miolo do plano, onde o movimento já engrenou.
 - ESTICAR é slowmo (setpts), que é justamente o recurso que o acervo mostra
   sendo usado nesses clipes (`uso_de_slowmo_speedramp` em todos os medidos).
-  Tem limite: além de ~1,6x o olho vê travando, então o teto é esse.
+  Tem limite: além de ~1,6x o olho vê travando, entêo o teto é esse.
 
-A soma é preservada por construção — o clipe continua cobrindo a música.
+A soma é preservada por construçêo — o clipe continua cobrindo a música.
 """
 import re
 import subprocess
 import unicodedata
 from pathlib import Path
 
-PISO_S = 1.5          # abaixo disso o plano não se lê
+PISO_S = 1.5          # abaixo disso o plano nêo se lê
 TETO_S = 18.0         # teto duro da Agnes, mantido aqui por coerência
 LENTO_MAX = 1.6       # slowmo além disso trava aos olhos
-RODADAS = 6           # redistribuição depois de travar os shots no limite
+RODADAS = 6           # redistribuiçêo depois de travar os shots no limite
 
 # Peso = quanto tempo aquele plano PEDE. <1 encurta, >1 estica.
 PESOS = {"refrao": 0.55, "verso": 1.25, "ponte": 1.35, "intro": 1.15,
@@ -31,8 +31,8 @@ PESO_PADRAO = 1.0
 # aperta tudo — só faz sentido quando SOBRAM planos para cobrir a música.
 INTENSIDADE = {"variado": 1.0, "dinamico": 1.35, "calmo": 0.6}
 # Média de plano que cada ritmo persegue. `variado` mantém os planos que
-# existem (mesma média, distribuição outra); `dinamico` precisa de MAIS planos
-# do que foram gerados — e eles são fabricados do próprio material.
+# existem (mesma média, distribuiçêo outra); `dinamico` precisa de MAIS planos
+# do que foram gerados — e eles sêo fabricados do próprio material.
 MEDIA_ALVO_S = {"variado": None, "dinamico": 3.0, "calmo": None}
 
 
@@ -52,7 +52,7 @@ def _norm(s: str) -> str:
 
 
 def peso_da_secao(secao: str, intensidade: float = 1.0) -> float:
-    """Quanto o plano daquela seção afasta da média. Seção desconhecida = 1."""
+    """Quanto o plano daquela seçêo afasta da média. Seçêo desconhecida = 1."""
     n = _norm(secao)
     peso = PESO_PADRAO
     for chave, valor in PESOS.items():
@@ -66,12 +66,12 @@ def duracoes_alvo(secoes: list[str], originais: list[float],
                   intensidade: float = 1.0, total: float | None = None) -> list[float]:
     """As durações novas: proporcionais ao peso, somando o total pedido.
 
-    `total` existe porque quem manda na soma é a MÚSICA, não o material. Com
+    `total` existe porque quem manda na soma é a MÚSICA, nêo o material. Com
     planos novos entrando (37 gerados a 5s + 25 a 3s = 263s de material para
-    186s de faixa), somar o material esticaria o clipe para além da canção.
+    186s de faixa), somar o material esticaria o clipe para além da cançêo.
 
     Quem bate no piso, no teto ou no limite de slowmo trava, e o que sobra é
-    redistribuído entre os livres — senão a soma escorrega e o clipe encurta.
+    redistribuído entre os livres — senêo a soma escorrega e o clipe encurta.
     """
     if not originais:
         return []
@@ -100,7 +100,7 @@ def expandir_sequencia(shots: list[Path], secoes: list[str], n_alvo: int) -> lis
     """Ritmo picado pede MAIS planos do que foram gerados — e eles saem daqui.
 
     Um plano de 5s vira dois de 2,5s: a primeira metade e a segunda, o que é
-    material novo de verdade, não repetição. Quando ainda falta, entra o
+    material novo de verdade, nêo repetiçêo. Quando ainda falta, entra o
     espelhado (mesma ideia do `agnes.variacao_de`), sempre longe do original.
 
     Devolve [(arquivo, fatia, espelhar, secao)], onde `fatia` é (0,2) = primeira
@@ -142,7 +142,7 @@ def _refazer_shot(origem: Path, alvo: Path, dur_orig: float, dur_nova: float,
     janela = dur_orig / n
     base = k * janela                            # de onde esta fatia começa
     if dur_nova <= janela:
-        # o miolo, não o começo: plano de IA costuma levar um tempo até o
+        # o miolo, nêo o começo: plano de IA costuma levar um tempo até o
         # movimento engrenar, e o fim é onde ele desanda.
         inicio = base + (janela - dur_nova) * 0.35
         vf = "null"
@@ -167,7 +167,7 @@ def duracao(arq: Path) -> float:
     try:
         return float(r.stdout.strip())
     except ValueError:
-        raise RecorteError(f"ffprobe não leu {arq.name}")
+        raise RecorteError(f"ffprobe nêo leu {arq.name}")
 
 
 def recortar(shots: list[Path], secoes: list[str], destino: Path,
@@ -195,7 +195,7 @@ def recortar(shots: list[Path], secoes: list[str], destino: Path,
     if r.returncode != 0 or not destino.exists():
         raise RecorteError(f"ffmpeg concat falhou: {r.stderr[-300:]}")
     import shutil
-    shutil.rmtree(tmp, ignore_errors=True)     # os pedaços já estão no concat
+    shutil.rmtree(tmp, ignore_errors=True)     # os pedaços já estêo no concat
     curtos = sum(1 for o, a in zip(originais, alvos) if a < o - 0.2)
     lentos = sum(1 for o, a in zip(originais, alvos) if a > o + 0.2)
     return {"shots": len(seq), "gerados_do_material": len(seq) - len(shots),

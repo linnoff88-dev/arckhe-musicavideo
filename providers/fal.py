@@ -1,5 +1,5 @@
 """Clipe via fal.ai (fila). Alternativa paga ao Agnes.
-# NÃO testado contra API real nesta rodada (2026-08-20) — só contrato/mock."""
+# NêO testado contra API real nesta rodada (2026-08-20) — só contrato/mock."""
 import time
 from pathlib import Path
 

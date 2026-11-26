@@ -11,10 +11,10 @@ KIE_BASE = "https://api.kie.ai/api/v1"
 TIMEOUT_POLL_S = 15 * 60
 # Quanto se espera pela SEGUNDA faixa depois que a primeira ficou pronta. O Suno
 # entrega as duas com poucos minutos de diferença; passado esse tempo, entrega-se
-# o que existe em vez de segurar a produção inteira por causa da irmã atrasada.
+# o que existe em vez de segurar a produçêo inteira por causa da irmê atrasada.
 ESPERA_SEGUNDA_S = 300
 # A API devolve 422 "Please enter callBackUrl" sem este campo, embora o doc o
-# marque como opcional. Não temos endpoint público: mandamos um placeholder e
+# marque como opcional. Nêo temos endpoint público: mandamos um placeholder e
 # lemos o resultado por polling (mesmo caminho que o musicaclone usa).
 CALLBACK_PLACEHOLDER = "https://example.com/kie-callback"
 
@@ -41,7 +41,7 @@ class Kie(Provider):
         return c["base_usd"]
 
     def _task_reaproveitavel(self, workdir: Path):
-        """Retry depois de falha PÓS-geração (download, rede) não deve pagar de
+        """Retry depois de falha PÓS-geraçêo (download, rede) nêo deve pagar de
         novo: se a task anterior ainda entrega áudio, reusa o taskId."""
         raws = sorted((workdir / "raw").glob("kie-generate*.json"),
                       key=lambda f: f.stat().st_mtime, reverse=True)
@@ -66,7 +66,7 @@ class Kie(Provider):
         if params.get("retry"):
             task = self._task_reaproveitavel(workdir)
             if task:
-                print(f"kie: reaproveitando a geração já paga (taskId={task})")
+                print(f"kie: reaproveitando a geraçêo já paga (taskId={task})")
                 return self._colher(task, m, workdir, ja_pago=True)
         corpo = {"prompt": params["letra"],
                  "style": params["estilo"][:m["params"]["estilo_prompt_max_chars"]],
@@ -105,9 +105,9 @@ class Kie(Provider):
             # "Before the Lights Come Up" (MVD-016): `faixas_geradas: 1`,
             # `status_final: FIRST_SUCCESS`, e a segunda nunca foi baixada.
             #
-            # Então: com FIRST_SUCCESS, continua esperando o SUCCESS. Se o
+            # Entêo: com FIRST_SUCCESS, continua esperando o SUCCESS. Se o
             # tempo acabar, aí sim leva o que já tem — uma faixa é melhor do que
-            # perder a produção inteira por causa da irmã atrasada.
+            # perder a produçêo inteira por causa da irmê atrasada.
             if faixas and st == "SUCCESS":
                 gravar_raw(workdir, "kie-record-info", r)
                 break
@@ -115,9 +115,9 @@ class Kie(Provider):
                 gravar_raw(workdir, "kie-record-info", r)
                 break
             if "FAIL" in st or "ERROR" in st:
-                raise ProviderError(f"kie: geração falhou: {d.get('errorMessage', st)}")
+                raise ProviderError(f"kie: geraçêo falhou: {d.get('errorMessage', st)}")
             time.sleep(15)
-        # a geração traz 2 faixas pelo mesmo preço — baixa as duas, você escolhe
+        # a geraçêo traz 2 faixas pelo mesmo preço — baixa as duas, você escolhe
         baixadas, duracoes = [], []
         for i, f in enumerate(faixas[:2], 1):
             baixadas.append(baixar(f["audioUrl"], workdir / f"faixa-{i}.mp3"))  # URL EXPIRA

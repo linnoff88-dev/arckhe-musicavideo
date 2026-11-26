@@ -17,14 +17,14 @@ def _ffprobe_duracao(arq: Path) -> float:
     try:
         return float(r.stdout.strip())
     except ValueError:
-        raise MontagemError(f"ffprobe não leu a duração de {arq.name}: {r.stderr[-200:]}")
+        raise MontagemError(f"ffprobe nêo leu a duraçêo de {arq.name}: {r.stderr[-200:]}")
 
 
 def montar(video: Path, faixa: Path, alvo: Path, fade_s: float = 2.0,
            cobrir_musica: bool = False) -> dict:
     """Troca o áudio do vídeo pela faixa.
 
-    - vídeo mais curto que a música: por padrão corta a música no tamanho do
+    - vídeo mais curto que a música: por padrêo corta a música no tamanho do
       vídeo com fade-out; com `cobrir_musica`, repete o vídeo em loop até a
       música acabar (o vídeo vira pano de fundo do trecho inteiro).
     - vídeo mais longo: a música toca até acabar e o resto do vídeo fica mudo.
@@ -64,8 +64,8 @@ def faixas_existentes(w: Path) -> list[Path]:
 
 
 def apontar_clipe(w: Path, versao: Path) -> Path:
-    """`clipe.mp4` é o ponteiro pra versão aprovada — hardlink, não cópia:
-    trocar de faixa depois do clipe pronto não pode custar disco nem render."""
+    """`clipe.mp4` é o ponteiro pra versêo aprovada — hardlink, nêo cópia:
+    trocar de faixa depois do clipe pronto nêo pode custar disco nem render."""
     import os
     import shutil
     alvo = w / "clipe.mp4"
@@ -83,8 +83,8 @@ def montar_todas(w: Path, bruto: Path, cobrir_musica: bool = False,
                  aprovada: str | None = None) -> dict:
     """Casa o MESMO vídeo com cada faixa: `clipe-1.mp4`, `clipe-2.mp4`…
 
-    Cada faixa tem sua duração, então cada uma é uma passada de ffmpeg própria
-    (fade e loop mudam). `clipe.mp4` fica sendo a versão da faixa aprovada.
+    Cada faixa tem sua duraçêo, entêo cada uma é uma passada de ffmpeg própria
+    (fade e loop mudam). `clipe.mp4` fica sendo a versêo da faixa aprovada.
     """
     faixas = faixas_existentes(w)
     if not faixas:

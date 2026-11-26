@@ -1,4 +1,4 @@
-"""Portão de artefato: nada vira `pronto` sem você olhar."""
+"""Portêo de artefato: nada vira `pronto` sem você olhar."""
 import pytest
 
 from src.estado import novo_estado, transicao, TransicaoInvalida
@@ -49,11 +49,11 @@ def test_ajusta_a_partir_da_revisao_volta_pro_plano():
 
 
 def test_custo_conta_na_revisao_nao_na_aprovacao():
-    """O dinheiro sai quando gera, não quando você aprova."""
+    """O dinheiro sai quando gera, nêo quando você aprova."""
     e = novo_estado("s")
     transicao(e, "musica", "ok")
     transicao(e, "musica", "faz")
     transicao(e, "musica", "revisar", artefato="faixa-1.mp3", custo_real=0.08)
     assert e["custo_total_usd"]["gasto"] == 0.08
     transicao(e, "musica", "aprova")
-    assert e["custo_total_usd"]["gasto"] == 0.08          # não dobra
+    assert e["custo_total_usd"]["gasto"] == 0.08          # nêo dobra

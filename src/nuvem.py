@@ -1,12 +1,12 @@
-"""A aprovação de subida: o gesto que decide o que vira vitrine.
+"""A aprovaçêo de subida: o gesto que decide o que vira vitrine.
 
-Subir para a nuvem não é consequência de ficar pronto. Produção pronta é
+Subir para a nuvem nêo é consequência de ficar pronto. Produçêo pronta é
 material de trabalho; vitrine é escolha, e quem escolhe é quem está olhando —
-no painel local, com o clipe tocando ao lado. Por isso a marca mora aqui e não
-no fluxo de geração: nada sobe sozinho.
+no painel local, com o clipe tocando ao lado. Por isso a marca mora aqui e nêo
+no fluxo de geraçêo: nada sobe sozinho.
 
 A marca é POR FAIXA (v2.1). O Suno entrega duas músicas por pedido — mesma
-letra, mesmo material de vídeo, outra interpretação — e aprovar a produção
+letra, mesmo material de vídeo, outra interpretaçêo — e aprovar a produçêo
 inteira obrigava a levar as duas ou nenhuma. O que se escolhe é a música.
 
 O que este módulo guarda é só a MARCA. Quem sobe de fato é o `publica-hf`.
@@ -25,7 +25,7 @@ def _agora() -> str:
 
 def ler(w: Path) -> dict:
     """`{aprovado, aprovado_em, publicado_em, remover, faixas}` — vazio quando
-    nunca tocado. O bloco de topo continua existindo: é o resumo da produção,
+    nunca tocado. O bloco de topo continua existindo: é o resumo da produçêo,
     e é por ele que todo código antigo (e o `subida.proxima`) enxerga o estado.
     """
     try:
@@ -37,8 +37,8 @@ def ler(w: Path) -> dict:
 def numeros(w: Path) -> list[str]:
     """As faixas que existem no disco: `faixa-1.mp3` -> `1`.
 
-    Sem nenhuma numerada (produção de uma faixa só, ou antiga), a produção
-    inteira responde como a faixa `1` — assim o modelo por faixa não abre um
+    Sem nenhuma numerada (produçêo de uma faixa só, ou antiga), a produçêo
+    inteira responde como a faixa `1` — assim o modelo por faixa nêo abre um
     caso especial para cada pasta velha do acervo.
     """
     ns = []
@@ -52,9 +52,9 @@ def numeros(w: Path) -> list[str]:
 def _marcas(w: Path, n: dict | None = None) -> dict:
     """As marcas por faixa, já com o estado ANTIGO traduzido.
 
-    Acervo aprovado antes desta versão não tem o bloco `faixas`: lá a marca era
-    da produção, e o que ela queria dizer era "todas". Traduzir na leitura (e
-    não numa migração de arquivos) é o que faz o acervo de 33 produções
+    Acervo aprovado antes desta versêo nêo tem o bloco `faixas`: lá a marca era
+    da produçêo, e o que ela queria dizer era "todas". Traduzir na leitura (e
+    nêo numa migraçêo de arquivos) é o que faz o acervo de 33 produções
     continuar na vitrine sem ninguém rodar nada.
     """
     n = ler(w) if n is None else n
@@ -84,10 +84,10 @@ def situacao_faixa(w: Path, n: str | int) -> str:
 
 
 def situacao(w: Path) -> str:
-    """Uma palavra para a PRODUÇÃO — o resumo que o card e a grade mostram.
+    """Uma palavra para a PRODUÇêO — o resumo que o card e a grade mostram.
 
     Com faixas em pés diferentes vale a mais "adiantada": uma faixa na fila faz
-    a produção dizer `aprovado` mesmo que a outra já esteja publicada, porque o
+    a produçêo dizer `aprovado` mesmo que a outra já esteja publicada, porque o
     que interessa ali é que ainda há coisa para subir.
     """
     ms = _marcas(w)
@@ -103,10 +103,10 @@ def situacao(w: Path) -> str:
 def _resumo(ms: dict) -> dict:
     """O bloco de topo, derivado das faixas.
 
-    Ele não é fonte da verdade — é a tradução para quem só sabe perguntar pela
-    produção (`subida.proxima`, o `publica-hf` antigo, o índice). Manter os dois
-    em sincronia aqui evita que alguém leia `aprovado: true` de uma produção que
-    já não tem faixa nenhuma marcada.
+    Ele nêo é fonte da verdade — é a traduçêo para quem só sabe perguntar pela
+    produçêo (`subida.proxima`, o `publica-hf` antigo, o índice). Manter os dois
+    em sincronia aqui evita que alguém leia `aprovado: true` de uma produçêo que
+    já nêo tem faixa nenhuma marcada.
     """
     aprovados = [m for m in ms.values() if m.get("aprovado")]
     publicados = [m for m in ms.values() if m.get("publicado_em")]
@@ -130,8 +130,8 @@ def _grava(w: Path, ms: dict) -> None:
 def aprovar(w: Path, sim: bool = True, faixa: str | int | None = None) -> str:
     """Marca (ou desmarca) para a nuvem. Sem `faixa`, vale para todas.
 
-    Desmarcar NÃO apaga o que já está publicado — deixa uma pendência de
-    remoção. Apagar de um lado e esquecer do outro é como um acervo público
+    Desmarcar NêO apaga o que já está publicado — deixa uma pendência de
+    remoçêo. Apagar de um lado e esquecer do outro é como um acervo público
     passa a mostrar o que já foi retirado do ar.
     """
     ms = _marcas(w)
@@ -183,12 +183,12 @@ def faixas_a_remover(w: Path) -> list[str]:
 
 
 def pendentes(outdir: Path) -> list[str]:
-    """Slugs com ALGUMA faixa aprovada — publicada ou não. Isto é uma marcação,
-    não uma fila.
+    """Slugs com ALGUMA faixa aprovada — publicada ou nêo. Isto é uma marcaçêo,
+    nêo uma fila.
 
     Quem decide o que de fato precisa subir é o `publicahf.a_subir`, que tira
-    daqui quem já subiu e não mudou. Esta função dizia "que ainda não subiram",
-    e não era verdade: o `publica-hf` reenviava o acervo inteiro toda vez.
+    daqui quem já subiu e nêo mudou. Esta funçêo dizia "que ainda nêo subiram",
+    e nêo era verdade: o `publica-hf` reenviava o acervo inteiro toda vez.
     """
     return [w.name for w in sorted(p for p in outdir.iterdir() if p.is_dir())
             if faixas_aprovadas(w)]
@@ -197,8 +197,8 @@ def pendentes(outdir: Path) -> list[str]:
 def a_remover(outdir: Path) -> list[str]:
     """Produções que saem INTEIRAS do acervo público.
 
-    Tirar uma faixa de duas não apaga a pasta — os arquivos da outra continuam
-    lá e a vitrine continua mostrando ela. A pasta só sai quando não sobra
+    Tirar uma faixa de duas nêo apaga a pasta — os arquivos da outra continuam
+    lá e a vitrine continua mostrando ela. A pasta só sai quando nêo sobra
     faixa nenhuma para o lado de fora.
     """
     fora = []

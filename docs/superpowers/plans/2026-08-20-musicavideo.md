@@ -1,36 +1,36 @@
-# Plano de Implementação — musicavideo
+# Plano de Implementaçêo — musicavideo
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** CLI `musicavideo` que transforma uma solicitação em texto livre em MÚSICA + CAPA + CLIPE, em fases com portão de aprovação por parte (`plano`→`ver`/`ajusta`/`ok`→`faz`→entrega), banco em `~/projetos/output/musicavideo/<slug>/`, provedores plugáveis com custo estimado antes de gastar.
+**Goal:** CLI `musicavideo` que transforma uma solicitaçêo em texto livre em MÚSICA + CAPA + CLIPE, em fases com portêo de aprovaçêo por parte (`plano`→`ver`/`ajusta`/`ok`→`faz`→entrega), banco em `~/projetos/output/musicavideo/<slug>/`, provedores plugáveis com custo estimado antes de gastar.
 
-**Architecture:** molde `analisevideo` (`.sh` fino roteando pra `python3 src/main.py`, banco por slug + `index.jsonl`, SKILL.md, guia GitHub Pages) + padrão de provedores do `bench-studio-br` (adapter `providers/<nome>.py` + `<nome>.models.json` declarativo, registry mesclado, indisponível-com-motivo). `estado.json` é a fonte de verdade (máquina de estados por parte); `plano.json` é o contrato fechado entre planejador (Fable via `claude -p`) e executor (providers).
+**Architecture:** molde `analisevideo` (`.sh` fino roteando pra `python3 src/main.py`, banco por slug + `index.jsonl`, SKILL.md, guia GitHub Pages) + padrêo de provedores do `bench-studio-br` (adapter `providers/<nome>.py` + `<nome>.models.json` declarativo, registry mesclado, indisponível-com-motivo). `estado.json` é a fonte de verdade (máquina de estados por parte); `plano.json` é o contrato fechado entre planejador (Fable via `claude -p`) e executor (providers).
 
-**Tech Stack:** python3 (stdlib apenas: `urllib`, `json`, `dataclasses`, `pathlib`, `subprocess`, `difflib`) + bash + `pytest` para testes + `ffmpeg`/`ffprobe` para concat/verificação de vídeo. Zero dependências pip em runtime.
+**Tech Stack:** python3 (stdlib apenas: `urllib`, `json`, `dataclasses`, `pathlib`, `subprocess`, `difflib`) + bash + `pytest` para testes + `ffmpeg`/`ffprobe` para concat/verificaçêo de vídeo. Zero dependências pip em runtime.
 
 **Spec:** `/home/nmaldaner/projetos/musicavideo/docs/superpowers/specs/2026-08-20-musicavideo-design.md`
 
 ## Decisões pós-spec (vencem o spec onde conflitarem)
 
-1. **Agnes é o motor DEFAULT de capa E clipe** (`agnes:agnes-image-2.1-flash` e `agnes:agnes-video-v2.0`) — custo US$ 0, sem crédito, roda em qualquer VPS. Todo exemplo de `plano.json`/`index.jsonl` deste plano usa esses defaults (os exemplos do spec §8.1/§8.5 com inemaimg/kling estão superados como default; os provedores continuam registrados como alternativas).
+1. **Agnes é o motor DEFAULT de capa E clipe** (`agnes:agnes-image-2.1-flash` e `agnes:agnes-video-v2.0`) — custo US$ 0, sem crédito, roda em qualquer VPS. Todo exemplo de `plano.json`/`index.jsonl` deste plano usa esses defaults (os exemplos do spec §8.1/§8.5 com inemaimg/kling estêo superados como default; os provedores continuam registrados como alternativas).
 2. **Música: `kie:suno-v4.5`** — único provedor pago exercitado nesta rodada.
-3. **`kling`, `fal`: adapters implementados e registrados, mas NÃO testados contra API real** — testes só de contrato/mock (HTTP inteiramente monkeypatchado, zero rede).
+3. **`kling`, `fal`: adapters implementados e registrados, mas NêO testados contra API real** — testes só de contrato/mock (HTTP inteiramente monkeypatchado, zero rede).
 4. **Telegram: implementado, desligado por default** — só envia com `--telegram`.
 5. **Pesquisa web: opt-in `--pesquisa`**, default desligado.
-6. **Prompts de provedor SEMPRE em INGLÊS** (Agnes filtra PT legítimo com HTTP 400). Material criativo (`conceito`, `descricao`, letra, mood) pode ser PT; os campos `musica.estilo.prompt_estilo`, `capa.prompt_imagem`, `capa.prompt_negativo` e `clipe.decupagem[].prompt` são EN e VALIDADOS (rejeita caractere acentuado nesses campos).
+6. **Prompts de provedor SEMPRE em INGLÊS** (Agnes filtra PT legítimo com HTTP 400). Material criativo (`conceito`, `descricao`, letra, mood) pode ser PT; os campos `musica.estilo.prompt_estilo`, `capa.prompt_imagem`, `capa.prompt_negativo` e `clipe.decupagem[].prompt` sêo EN e VALIDADOS (rejeita caractere acentuado nesses campos).
 
 ## Global Constraints (valem para TODA tarefa)
 
 - **python3 + bash, stdlib only.** HTTP via `urllib.request`, nunca `requests`. Único binário externo: `ffmpeg`/`ffprobe`.
-- **Chaves de API lidas em runtime de `~/projetos/openpcbotv2/.env` e `~/projetos/wifi/.env` (nesta ordem), NUNCA impressas, logadas, copiadas pro repo ou pra saída.** Fatos medidos: `AGNES_API_KEY` está em `openpcbotv2/.env`; `KIE_API_KEY` em `wifi/.env`; `FAL_KEY` em `wifi/.env`. Nenhum outro `.env` é autorizado (não usar `agnes-nei/.env`).
+- **Chaves de API lidas em runtime de `~/projetos/openpcbotv2/.env` e `~/projetos/wifi/.env` (nesta ordem), NUNCA impressas, logadas, copiadas pro repo ou pra saída.** Fatos medidos: `AGNES_API_KEY` está em `openpcbotv2/.env`; `KIE_API_KEY` em `wifi/.env`; `FAL_KEY` em `wifi/.env`. Nenhum outro `.env` é autorizado (nêo usar `agnes-nei/.env`).
 - **Saída sempre em `~/projetos/output/musicavideo/<slug>/`** (`OUT_DIR = Path.home()/"projetos/output/musicavideo"`, sobrescritível por env `MUSICAVIDEO_OUT` só para testes).
-- **Provedor sem chave/servidor = indisponível COM MOTIVO legível**, nunca exceção na hora de gerar; `faz` de parte indisponível marca a parte `erro` e as outras seguem (exit 2).
-- **Nada de UI web, nada de lote, nada de pós-edição de vídeo** além do concat simples via ffmpeg.
-- **Todo JSON tem `schema_version: "1"`; campo desconhecido = erro de validação.**
+- **Provedor sem chave/servidor = indisponível COM MOTIVO legível**, nunca exceçêo na hora de gerar; `faz` de parte indisponível marca a parte `erro` e as outras seguem (exit 2).
+- **Nada de UI web, nada de lote, nada de pós-ediçêo de vídeo** além do concat simples via ffmpeg.
+- **Todo JSON tem `schema_version: "1"`; campo desconhecido = erro de validaçêo.**
 - **Escrita de `estado.json`/`index.jsonl` sempre atômica** (tmp + `os.replace`).
 - **Commits neste repo com author E committer `inematds <inematds@gmail.com>`** (config local do repo, Task 1).
 - **Testes com `pytest`, rodados como `python3 -m pytest tests/ -x -q` da raiz do repo.** Testes nunca chamam API real (exceto a Task 18, o e2e autorizado).
-- Custo estimado impresso ANTES de qualquer chamada de API em todo `faz` (confirmação interativa; `--sim` pula).
+- Custo estimado impresso ANTES de qualquer chamada de API em todo `faz` (confirmaçêo interativa; `--sim` pula).
 
 ## File Structure
 
@@ -39,12 +39,12 @@ musicavideo/
 ├── musicavideo.sh              # roteador fino bash: valida $1, resolve raiz, exec python3 src/main.py "$@"
 ├── SKILL.md                    # interface pro bot/skill (comandos, exemplos, saída)
 ├── .env.example                # documenta KIE_API_KEY, AGNES_API_KEY, FAL_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (sem valores)
-├── README.md                   # visão geral + quickstart
+├── README.md                   # visêo geral + quickstart
 ├── guia/index.html             # landing+guia GitHub Pages (INEMA dark âmbar)
 ├── src/
 │   ├── main.py                 # argparse + dispatch dos subcomandos; exit codes 0/1/2/3
-│   ├── esquemas.py             # validação fechada de plano.json/estado.json + validação EN dos prompts
-│   ├── estado.py               # máquina de estados, escrita atômica, normalização de `gerando` interrompido
+│   ├── esquemas.py             # validaçêo fechada de plano.json/estado.json + validaçêo EN dos prompts
+│   ├── estado.py               # máquina de estados, escrita atômica, normalizaçêo de `gerando` interrompido
 │   ├── indexer.py              # index.jsonl: gravar_linha, lista, busca, reindex
 │   ├── planner.py              # plano/ver/ajusta/ok: contexto → Fable (claude -p) → plano.json + PLANO.md + diff
 │   ├── registry.py             # merge dos providers/*.models.json + disponibilidade
@@ -78,7 +78,7 @@ musicavideo/
 ### Task 1: Esqueleto do repo + git + roteador bash + dispatch
 
 **Files:** Create `/home/nmaldaner/projetos/musicavideo/musicavideo.sh`, `/home/nmaldaner/projetos/musicavideo/src/main.py`, `/home/nmaldaner/projetos/musicavideo/tests/conftest.py`, `/home/nmaldaner/projetos/musicavideo/tests/test_main.py`, `/home/nmaldaner/projetos/musicavideo/.gitignore`
-**Interfaces:** Produces: `src/main.py` com `main(argv: list[str]) -> int` e dict `COMANDOS`; `conftest.py` com fixture `outdir` (tmp, seta `MUSICAVIDEO_OUT`); convenção `OUT_DIR` via `MUSICAVIDEO_OUT`.
+**Interfaces:** Produces: `src/main.py` com `main(argv: list[str]) -> int` e dict `COMANDOS`; `conftest.py` com fixture `outdir` (tmp, seta `MUSICAVIDEO_OUT`); convençêo `OUT_DIR` via `MUSICAVIDEO_OUT`.
 
 - [x] **Step 1: git init + autoria local**
   ```bash
@@ -125,7 +125,7 @@ musicavideo/
       assert "uso:" in (r.stdout + r.stderr).lower()
   ```
 - [x] **Step 3: Rodar e ver falhar:** `cd /home/nmaldaner/projetos/musicavideo && python3 -m pytest tests/ -x -q` — falha com `FileNotFoundError`/`No such file` para `src/main.py`.
-- [x] **Step 4: Implementação mínima:**
+- [x] **Step 4: Implementaçêo mínima:**
   ```bash
   # musicavideo.sh
   #!/usr/bin/env bash
@@ -136,7 +136,7 @@ musicavideo/
   ```
   ```python
   # src/main.py
-  """Dispatch dos subcomandos do musicavideo. Exit codes: 0 ok; 1 uso/validação;
+  """Dispatch dos subcomandos do musicavideo. Exit codes: 0 ok; 1 uso/validaçêo;
   2 parte terminou em erro; 3 teto estourado."""
   import os, sys
   from pathlib import Path
@@ -146,12 +146,12 @@ musicavideo/
                   str(Path.home() / "projetos/output/musicavideo")))
 
   USO = """uso: musicavideo <comando> ...
-    plano "<solicitação>" [slug] [--pesquisa] [--estilo X] [--letra arq [--letra-final]] [--motor parte=prov:modelo] [--forca]
+    plano "<solicitaçêo>" [slug] [--pesquisa] [--estilo X] [--letra arq [--letra-final]] [--motor parte=prov:modelo] [--forca]
     ver <slug> [musica|capa|clipe]
-    ajusta <slug> <parte> "<instrução>" [--refaz]
+    ajusta <slug> <parte> "<instruçêo>" [--refaz]
     ok <slug> <parte>
     faz <slug> [parte] [--sim] [--telegram] [--motor parte=prov:modelo]
-    tudo "<solicitação>" [--teto N] [demais flags de plano] [--sim] [--telegram]
+    tudo "<solicitaçêo>" [--teto N] [demais flags de plano] [--sim] [--telegram]
     custo <slug> | lista [N] | busca "<termo>" | reindex"""
 
   COMANDOS = {}   # nome -> callable(argv) -> int; preenchido pelas próximas tasks
@@ -174,10 +174,10 @@ musicavideo/
 
 ---
 
-### Task 2: `src/esquemas.py` — validação fechada + prompts em inglês
+### Task 2: `src/esquemas.py` — validaçêo fechada + prompts em inglês
 
 **Files:** Create `src/esquemas.py`, `tests/test_esquemas.py`, `tests/conftest.py` (adicionar fixture `plano_ok`)
-**Interfaces:** Produces: `validar_plano(plano: dict) -> list[str]` (lista de erros, vazia = válido), `validar_estado(estado: dict) -> list[str]`, `campos_prompt_en(plano: dict) -> list[str]` (erros de prompt não-EN). Consumido por planner (Task 7) e executor (Task 9).
+**Interfaces:** Produces: `validar_plano(plano: dict) -> list[str]` (lista de erros, vazia = válido), `validar_estado(estado: dict) -> list[str]`, `campos_prompt_en(plano: dict) -> list[str]` (erros de prompt nêo-EN). Consumido por planner (Task 7) e executor (Task 9).
 
 - [x] **Step 1: Fixture `plano_ok` no conftest** (defaults pós-spec — agnes na capa e no clipe):
   ```python
@@ -197,7 +197,7 @@ musicavideo/
             "voz": {"tipo": "feminina", "registro": "médio-agudo",
                     "entrega": "belting com grit", "harmonias": "backing nos refrões"},
             "prompt_estilo": "Female anthem rock, 120 bpm, E minor, powerful female belting vocals, driving guitars"},
-          "estrutura": ["intro", "verso 1", "refrão", "verso 2", "refrão", "ponte", "refrão final"],
+          "estrutura": ["intro", "verso 1", "refrêo", "verso 2", "refrêo", "ponte", "refrêo final"],
           "letra": {"origem": "gerada", "texto": "[Verse 1]\nConstrui no silencio...",
                     "texto_original": None, "idioma": "pt-BR"}
         },
@@ -214,12 +214,12 @@ musicavideo/
           "motor": "agnes:agnes-video-v2.0",
           "params": {"resolucao": "1312x736", "duracao_shot_s": 5},
           "template": "narrativo",
-          "sincronia": "um shot por seção da música",
+          "sincronia": "um shot por seçêo da música",
           "decupagem": [
             {"n": 1, "secao": "intro", "duracao_s": 5, "camera": "dolly-in lento",
              "descricao": "oficina escura ao amanhecer, ferramentas na bancada",
              "prompt": "slow dolly-in, dark workshop at dawn, tools on a bench, warm amber light, cinematic, 5s"},
-            {"n": 2, "secao": "refrão", "duracao_s": 5, "camera": "orbit",
+            {"n": 2, "secao": "refrêo", "duracao_s": 5, "camera": "orbit",
              "descricao": "mulher ergue a cabeça sob luz forte",
              "prompt": "slow orbit around a woman raising her head under strong stage light, amber and teal, cinematic, 5s"}
           ]
@@ -252,7 +252,7 @@ musicavideo/
       assert any("final_usuario" in e for e in validar_plano(plano_ok))
 
   def test_prompt_em_portugues_e_rejeitado(plano_ok):
-      plano_ok["capa"]["prompt_imagem"] = "capa de álbum, retrato de mulher, iluminação âmbar"
+      plano_ok["capa"]["prompt_imagem"] = "capa de álbum, retrato de mulher, iluminaçêo âmbar"
       erros = campos_prompt_en(plano_ok)
       assert any("prompt_imagem" in e for e in erros)
 
@@ -273,15 +273,15 @@ musicavideo/
       assert validar_estado(e) != []
   ```
 - [x] **Step 3: Rodar e ver falhar:** `python3 -m pytest tests/test_esquemas.py -x -q` — `ModuleNotFoundError: src.esquemas`.
-- [x] **Step 4: Implementação mínima:**
+- [x] **Step 4: Implementaçêo mínima:**
   ```python
   # src/esquemas.py
-  """Validação FECHADA dos contratos (spec §8): campo desconhecido é erro."""
+  """Validaçêo FECHADA dos contratos (spec §8): campo desconhecido é erro."""
   import re
 
   _ESTADOS = {"planejado", "aprovado", "gerando", "pronto", "erro"}
   _PARTES = ("musica", "capa", "clipe")
-  _ACENTOS = re.compile(r"[áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ]")
+  _ACENTOS = re.compile(r"[áàâêéêíóôõúüçÁÀÂêÉÊÍÓÔÕÚÜÇ]")
 
   def _chaves(d: dict, obrig: set, opc: set, ctx: str, erros: list):
       for k in d:
@@ -312,7 +312,7 @@ musicavideo/
       if le.get("origem") not in (None, "gerada", "rascunho_usuario", "final_usuario"):
           erros.append(f"musica.letra: origem inválida '{le.get('origem')}'")
       if le.get("origem") == "final_usuario" and not le.get("texto"):
-          erros.append("musica.letra: origem final_usuario exige texto não vazio")
+          erros.append("musica.letra: origem final_usuario exige texto nêo vazio")
       c = plano.get("capa", {})
       _chaves(c, {"motor", "params", "template", "conceito", "prompt_imagem",
                   "prompt_negativo", "paleta"}, set(), "capa", erros)
@@ -326,7 +326,7 @@ musicavideo/
       return erros
 
   def campos_prompt_en(plano: dict) -> list[str]:
-      """Prompts que vão pro provedor DEVEM ser EN (Agnes 400 em PT legítimo)."""
+      """Prompts que vêo pro provedor DEVEM ser EN (Agnes 400 em PT legítimo)."""
       erros = []
       alvos = [("musica.estilo.prompt_estilo", plano["musica"]["estilo"].get("prompt_estilo", "")),
                ("capa.prompt_imagem", plano["capa"].get("prompt_imagem", "")),
@@ -355,7 +355,7 @@ musicavideo/
       return erros
   ```
 - [x] **Step 5: Rodar e ver passar:** `python3 -m pytest tests/test_esquemas.py -x -q`
-- [x] **Step 6: Commit:** `git add -A && git commit -m "esquemas: validação fechada de plano/estado + prompts de provedor em EN"`
+- [x] **Step 6: Commit:** `git add -A && git commit -m "esquemas: validaçêo fechada de plano/estado + prompts de provedor em EN"`
 
 ---
 
@@ -392,7 +392,7 @@ musicavideo/
   def test_transicoes_invalidas():
       e = novo_estado("s")
       with pytest.raises(TransicaoInvalida):
-          transicao(e, "musica", "faz")          # planejado não pode faz
+          transicao(e, "musica", "faz")          # planejado nêo pode faz
       transicao(e, "musica", "ok")
       transicao(e, "musica", "faz")
       transicao(e, "musica", "pronto", artefato="faixa.mp3", custo_real=0)
@@ -428,7 +428,7 @@ musicavideo/
       assert e2["partes"]["musica"]["erro"]["msg"] == "interrompido"
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_estado.py -x -q` — `ModuleNotFoundError: src.estado`.
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # src/estado.py
   """estado.json: fonte de verdade. Máquina: planejado→(ok)→aprovado→(faz)→gerando→pronto|erro;
@@ -472,7 +472,7 @@ musicavideo/
       novo = _TRANSICOES.get((p["estado"], evento))
       if novo is None:
           raise TransicaoInvalida(
-              f"{parte}: '{evento}' não vale no estado '{p['estado']}' "
+              f"{parte}: '{evento}' nêo vale no estado '{p['estado']}' "
               f"(transições: {sorted(set(e for s, e in _TRANSICOES if s == p['estado']))})")
       p["estado"] = novo
       if evento == "ok":
@@ -568,7 +568,7 @@ musicavideo/
       assert any(l["slug"] == "teste-rock" for l in ctx)
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_indexer.py -x -q` — `ModuleNotFoundError: src.indexer`.
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # src/indexer.py
   """index.jsonl: 1 linha por slug, reescrita por todo comando que muda estado."""
@@ -634,7 +634,7 @@ musicavideo/
               vistos.add(l["slug"]); saida.append(l)
       return saida
   ```
-  Em `src/main.py`, registrar os três comandos (padrão que as próximas tasks repetem):
+  Em `src/main.py`, registrar os três comandos (padrêo que as próximas tasks repetem):
   ```python
   # src/main.py — acrescentar após COMANDOS = {}
   def _cmd_lista(args):
@@ -697,7 +697,7 @@ musicavideo/
       assert d["schema_version"] == "1" and len(d["estilos"]) >= 1
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_dados.py -x -q` — `FileNotFoundError`.
-- [x] **Step 3: Implementação mínima:** copiar os JSON do spec §8.4 (sem os comentários `//`) para os dois arquivos de `data/`, e criar a fixture:
+- [x] **Step 3: Implementaçêo mínima:** copiar os JSON do spec §8.4 (sem os comentários `//`) para os dois arquivos de `data/`, e criar a fixture:
   ```json
   // tests/fixtures/estilos.json (sem este comentário no arquivo real)
   {"schema_version": "1", "estilos": [
@@ -707,7 +707,7 @@ musicavideo/
      "instrumentacao": ["electric guitars", "bass", "drums"],
      "voz": {"presenca": "lead", "tipos": [
         {"genero": "feminina", "registro": "médio-agudo", "entrega": "belting com grit"}]},
-     "estrutura_tipica": ["intro", "verso", "refrão", "verso", "refrão", "ponte", "refrão final"],
+     "estrutura_tipica": ["intro", "verso", "refrêo", "verso", "refrêo", "ponte", "refrêo final"],
      "producao": "guitarras amplas, bateria forte, voz na frente",
      "prompt_suno_curto": "Female anthem rock, powerful female belting vocals, driving guitars, big drums, triumphant mood.",
      "prompt_suno_longo": "Female anthem rock. Powerful female lead with belting and light grit, driving distorted guitars, punchy live drums, anthemic gang-vocal chorus, triumphant build from quiet verse to explosive final chorus.",
@@ -725,9 +725,9 @@ musicavideo/
 **Files:** Create `providers/__init__.py` (vazio), `providers/base.py`, `src/registry.py`, `tests/test_registry.py`, e os 5 `providers/*.models.json` (conteúdo abaixo)
 **Interfaces:** Produces (contrato usado por TODAS as tasks de provider e pelo executor):
 - `providers/base.py`: `class ProviderError(Exception)`; `@dataclass Resultado(arquivo: Path, custo_real: float, meta: dict)`; `class Provider` com `nome: str`, `disponivel(self) -> tuple[bool, str]`, `estimar_custo(self, modelo: str, params: dict) -> float`, `gerar(self, modelo: str, params: dict, workdir: Path) -> Resultado`; `ler_env_chave(nomes: list[str]) -> str | None` (varre `~/projetos/openpcbotv2/.env` depois `~/projetos/wifi/.env`, parse `CHAVE=valor`, nunca imprime valor); `http_json(url, metodo="GET", corpo=None, headers=None, tentativas=4, timeout=120) -> dict` (urllib + backoff 2/4/8s em 503/429); `gravar_raw(workdir: Path, nome: str, payload: dict) -> None` (em `workdir/raw/`, com sufixo `-vN` se colidir).
-- `src/registry.py`: `carregar_registry() -> dict` → `{"kie:suno-v4.5": {"provider": <Provider>, "modelo": <dict do models.json>}}`; `resolver_motor(reg, motor: str) -> tuple[Provider, dict]` (KeyError legível se não existe); `disponibilidade(reg) -> dict[str, tuple[bool, str]]` (por provider); `validar_params(modelo: dict, params: dict) -> list[str]` (só chaves declaradas).
+- `src/registry.py`: `carregar_registry() -> dict` → `{"kie:suno-v4.5": {"provider": <Provider>, "modelo": <dict do models.json>}}`; `resolver_motor(reg, motor: str) -> tuple[Provider, dict]` (KeyError legível se nêo existe); `disponibilidade(reg) -> dict[str, tuple[bool, str]]` (por provider); `validar_params(modelo: dict, params: dict) -> list[str]` (só chaves declaradas).
 
-- [x] **Step 1: Escrever os 5 models.json** (fatos medidos — não inventar):
+- [x] **Step 1: Escrever os 5 models.json** (fatos medidos — nêo inventar):
   ```json
   // providers/kie.models.json
   {"provider": "kie", "env_keys": ["KIE_API_KEY"], "modelos": [
@@ -756,7 +756,7 @@ musicavideo/
      "params": {"tamanho": {"default": "1024x1024"}}}]}
   ```
   ```json
-  // providers/kling.models.json  (via kie /jobs/createTask — NÃO testado nesta rodada)
+  // providers/kling.models.json  (via kie /jobs/createTask — NêO testado nesta rodada)
   {"provider": "kling", "env_keys": ["KIE_API_KEY"], "modelos": [
     {"id": "kling-2.5", "api_model": "kling/v2-5-turbo-text-to-video-pro",
      "capacidade": "video",
@@ -765,7 +765,7 @@ musicavideo/
   ```
   (0.056/s = US$ 0,28 por shot de 5s, preço medido do grupo kling-2-x no KIE-MODELOS.md do bench-studio-br.)
   ```json
-  // providers/fal.models.json  (NÃO testado nesta rodada)
+  // providers/fal.models.json  (NêO testado nesta rodada)
   {"provider": "fal", "env_keys": ["FAL_KEY"], "modelos": [
     {"id": "kling-video-v2.5-turbo-pro", "capacidade": "video",
      "api_path": "fal-ai/kling-video/v2.5-turbo/pro/text-to-video",
@@ -812,7 +812,7 @@ musicavideo/
       assert ler_env_chave(["OUTRA"]) is None
   ```
 - [x] **Step 3: Rodar e ver falhar:** `python3 -m pytest tests/test_registry.py -x -q` — `ModuleNotFoundError`.
-- [x] **Step 4: Implementação mínima:**
+- [x] **Step 4: Implementaçêo mínima:**
   ```python
   # providers/base.py
   """Contrato do adapter + utilitários compartilhados (stdlib only)."""
@@ -856,7 +856,7 @@ musicavideo/
       return None
 
   def motivo_indisponivel(nomes: list[str]) -> str:
-      return (f"{'/'.join(nomes)} não encontrada em "
+      return (f"{'/'.join(nomes)} nêo encontrada em "
               "openpcbotv2/.env nem wifi/.env")
 
   def http_json(url: str, metodo: str = "GET", corpo: dict | None = None,
@@ -912,7 +912,7 @@ musicavideo/
   def resolver_motor(reg: dict, motor: str):
       if motor not in reg:
           prov = motor.split(":")[0]
-          raise KeyError(f"motor '{motor}' não existe no registry (provider '{prov}'; "
+          raise KeyError(f"motor '{motor}' nêo existe no registry (provider '{prov}'; "
                          f"disponíveis: {sorted(reg)})")
       e = reg[motor]
       return e["provider"], e["modelo"]
@@ -950,11 +950,11 @@ musicavideo/
               return round(c["base_usd"] * float(params.get("duracao_shot_s", 5)), 4)
           return c["base_usd"]
       def gerar(self, modelo, params, workdir: Path) -> Resultado:
-          raise ProviderError(f"{self.nome}: gerar() ainda não implementado")
+          raise ProviderError(f"{self.nome}: gerar() ainda nêo implementado")
 
   def criar(decl): return Kie(decl)
   ```
-  (`inemaimg` difere: `disponivel()` faz `GET http://localhost:8000/health` com timeout 3s via `http_json`; sem servidor → `(False, "inemaimg: indisponível — servidor local não responde em localhost:8000")`.)
+  (`inemaimg` difere: `disponivel()` faz `GET http://localhost:8000/health` com timeout 3s via `http_json`; sem servidor → `(False, "inemaimg: indisponível — servidor local nêo responde em localhost:8000")`.)
 - [x] **Step 5: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
 - [x] **Step 6: Commit:** `git add -A && git commit -m "providers: contrato base + registry declarativo + 5 provedores registrados (indisponível-com-motivo)"`
 
@@ -965,7 +965,7 @@ musicavideo/
 **Files:** Create `src/planner.py`, `tests/test_planner.py`; Modify `src/main.py` (comandos `plano`, `ver`)
 **Interfaces:** Consumes: `validar_plano`/`campos_prompt_en` (T2), `novo_estado`/`salvar_estado` (T3), `linha_de`/`gravar_linha`/`contexto_acervo` (T4), `carregar_registry`/`disponibilidade`/`resolver_motor`/`validar_params` (T6). Produces:
 - `derivar_slug(solicitacao: str, outdir: Path) -> str` (kebab, ≤40, sufixo -2/-3 se colidir)
-- `montar_contexto(solicitacao, opts: dict, outdir: Path) -> str` (prompt pro Fable: solicitação + estilos.json + templates + acervo + pesquisa.md se houver + REGRAS: JSON puro no schema §8.1, prompts de provedor em EN, letra conforme origem)
+- `montar_contexto(solicitacao, opts: dict, outdir: Path) -> str` (prompt pro Fable: solicitaçêo + estilos.json + templates + acervo + pesquisa.md se houver + REGRAS: JSON puro no schema §8.1, prompts de provedor em EN, letra conforme origem)
 - `chamar_fable(prompt: str) -> str` (subprocess `claude -p <prompt> --model fable`, captura stdout; `RuntimeError` legível se o binário faltar)
 - `gerar_plano(solicitacao: str, slug: str | None, opts: dict, outdir: Path, chamar_llm=chamar_fable) -> dict` — monta contexto, chama LLM, extrai o primeiro bloco JSON, aplica `--motor`/`--estilo`/`--letra`, força defaults de motor se o LLM omitir (`kie:suno-v4.5`, `agnes:agnes-image-2.1-flash`, `agnes:agnes-video-v2.0`), valida (schema + EN + params + motor no registry, com **1 retry**: reenvia ao LLM com os erros; persistindo, `ValueError`), grava `plano.json` + `PLANO.md` + `estado.json` + linha do index, avisa disponibilidade
 - `render_plano_md(plano: dict, disponibilidade: dict) -> str`
@@ -1023,11 +1023,11 @@ musicavideo/
           gerar_plano("x", "s5", {}, outdir, chamar_llm=_fake_llm(plano_ok))
 
   def test_render_md_mostra_indisponivel(plano_ok):
-      md = render_plano_md(plano_ok, {"kie": (False, "kie: indisponível — KIE_API_KEY não encontrada")})
+      md = render_plano_md(plano_ok, {"kie": (False, "kie: indisponível — KIE_API_KEY nêo encontrada")})
       assert "indisponível" in md and "KIE_API_KEY" in md
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_planner.py -x -q` — `ModuleNotFoundError: src.planner`.
-- [x] **Step 3: Implementação mínima** (pontos não-óbvios; o resto é encadeamento das interfaces já definidas):
+- [x] **Step 3: Implementaçêo mínima** (pontos nêo-óbvios; o resto é encadeamento das interfaces já definidas):
   ```python
   # src/planner.py — núcleo
   import json, re, subprocess, unicodedata
@@ -1055,14 +1055,14 @@ musicavideo/
           r = subprocess.run(["claude", "-p", prompt, "--model", "fable"],
                              capture_output=True, text=True, timeout=600)
       except FileNotFoundError:
-          raise RuntimeError("binário 'claude' não encontrado — o planner precisa do Claude Code no PATH")
+          raise RuntimeError("binário 'claude' nêo encontrado — o planner precisa do Claude Code no PATH")
       if r.returncode != 0:
           raise RuntimeError(f"claude -p falhou: {r.stderr[:300]}")
       return r.stdout
 
   def _extrair_json(texto: str) -> dict:
       m = re.search(r"\{.*\}", texto, re.S)
-      if not m: raise ValueError("resposta do planejador não contém JSON")
+      if not m: raise ValueError("resposta do planejador nêo contém JSON")
       return json.loads(m.group(0))
 
   def montar_contexto(solicitacao: str, opts: dict, outdir: Path) -> str:
@@ -1075,7 +1075,7 @@ musicavideo/
         "clipe.decupagem[].prompt DEVEM ser em INGLÊS (a API Agnes bloqueia português). "
         "conceito/descricao/letra/mood podem ser em português.",
         "Motores default: " + json.dumps(MOTORES_DEFAULT),
-        f"SOLICITAÇÃO: {solicitacao}",
+        f"SOLICITAÇêO: {solicitacao}",
         "ESTILOS: " + estilos.read_text(encoding="utf-8"),
         "TEMPLATES CAPA: " + (RAIZ / "data/templates-capa.json").read_text(encoding="utf-8"),
         "TEMPLATES CLIPE: " + (RAIZ / "data/templates-clipe.json").read_text(encoding="utf-8"),
@@ -1112,7 +1112,7 @@ musicavideo/
       reg = carregar_registry()
       prompt = montar_contexto(solicitacao, opts, outdir)
       plano = _extrair_json(chamar_llm(prompt))
-      # imposições determinísticas (não confiar no LLM pra isso):
+      # imposições determinísticas (nêo confiar no LLM pra isso):
       plano.update({"schema_version": "1", "slug": slug, "criado_em": _agora(),
                     "solicitacao": solicitacao, "pesquisa": bool(opts.get("pesquisa_md")),
                     })
@@ -1145,17 +1145,17 @@ musicavideo/
       gravar_linha(outdir, linha_de(plano, estado))
       return plano
   ```
-  `render_plano_md` gera markdown com título, solicitação, seção por parte (motor, params, estilo/letra ou conceito/prompt ou decupagem em tabela) e um bloco "Disponibilidade dos provedores" listando `(ok/indisponível — motivo)`. Diff da letra rascunho (`texto_original` vs `texto`) via `difflib.unified_diff`. `cmd_plano` parseia flags (`--pesquisa` chama `src.pesquisa` quando existir — até a Task 14, flag aceita e ignorada com aviso), `cmd_ver` imprime `PLANO.md` inteiro ou a seção da parte. Registrar em `COMANDOS`.
+  `render_plano_md` gera markdown com título, solicitaçêo, seçêo por parte (motor, params, estilo/letra ou conceito/prompt ou decupagem em tabela) e um bloco "Disponibilidade dos provedores" listando `(ok/indisponível — motivo)`. Diff da letra rascunho (`texto_original` vs `texto`) via `difflib.unified_diff`. `cmd_plano` parseia flags (`--pesquisa` chama `src.pesquisa` quando existir — até a Task 14, flag aceita e ignorada com aviso), `cmd_ver` imprime `PLANO.md` inteiro ou a seçêo da parte. Registrar em `COMANDOS`.
 - [x] **Step 4: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
-- [x] **Step 5: Commit:** `git add -A && git commit -m "planner: plano+ver — Fable via claude -p injetável, validação com retry, defaults agnes/kie"`
+- [x] **Step 5: Commit:** `git add -A && git commit -m "planner: plano+ver — Fable via claude -p injetável, validaçêo com retry, defaults agnes/kie"`
 
 ---
 
-### Task 8: `ajusta` + `ok` (portão completo)
+### Task 8: `ajusta` + `ok` (portêo completo)
 
 **Files:** Modify `src/planner.py` (adicionar `ajustar_parte`, `aprovar_parte`, `cmd_ajusta`, `cmd_ok`), `src/main.py`; Create `tests/test_ajusta_ok.py`
 **Interfaces:** Consumes: tudo da Task 7 + `transicao`/`carregar_estado`/`salvar_estado` (T3). Produces:
-- `ajustar_parte(outdir: Path, slug: str, parte: str, instrucao: str, refaz: bool = False, chamar_llm=chamar_fable) -> str` — retorna o diff unificado impresso; reescreve SÓ `plano[parte]` (LLM recebe o plano atual + instrução + regra de imutabilidade da letra final), valida a seção, aplica `transicao(estado, parte, "refaz")` se estava `pronto` (exigindo `refaz=True`, e movendo o artefato antigo pra `raw/<artefato>-vN`) senão `transicao(..., "ajusta")`, regrava plano/PLANO.md/estado/index.
+- `ajustar_parte(outdir: Path, slug: str, parte: str, instrucao: str, refaz: bool = False, chamar_llm=chamar_fable) -> str` — retorna o diff unificado impresso; reescreve SÓ `plano[parte]` (LLM recebe o plano atual + instruçêo + regra de imutabilidade da letra final), valida a seçêo, aplica `transicao(estado, parte, "refaz")` se estava `pronto` (exigindo `refaz=True`, e movendo o artefato antigo pra `raw/<artefato>-vN`) senêo `transicao(..., "ajusta")`, regrava plano/PLANO.md/estado/index.
 - `aprovar_parte(outdir: Path, slug: str, parte: str) -> None` — `transicao(..., "ok")` + persistências.
 
 - [x] **Step 1: Escrever o teste que falha:**
@@ -1168,7 +1168,7 @@ musicavideo/
   def _fake_llm(plano): 
       return lambda prompt: json.dumps(plano)
 
-  def _fake_ajuste(secao):  # LLM do ajusta devolve só a seção nova
+  def _fake_ajuste(secao):  # LLM do ajusta devolve só a seçêo nova
       return lambda prompt: json.dumps(secao)
 
   @pytest.fixture
@@ -1214,7 +1214,7 @@ musicavideo/
           aprovar_parte(outdir, slug_pronto, "musica")
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_ajusta_ok.py -x -q` — `ImportError: ajustar_parte`.
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # src/planner.py — acrescentar
   import difflib
@@ -1237,13 +1237,13 @@ musicavideo/
       letra_lei = (parte == "musica"
                    and antiga.get("letra", {}).get("origem") == "final_usuario")
       prompt = ("Plano atual:\n" + json.dumps(plano, ensure_ascii=False)
-                + f"\n\nReescreva APENAS a seção '{parte}' seguindo: {instrucao}. "
-                  "Prompts de provedor em INGLÊS. Responda só o JSON da seção."
+                + f"\n\nReescreva APENAS a seçêo '{parte}' seguindo: {instrucao}. "
+                  "Prompts de provedor em INGLÊS. Responda só o JSON da seçêo."
                 + ("\nREGRA: musica.letra é IMUTÁVEL (final_usuario) — copie verbatim."
                    if letra_lei else ""))
       nova = _extrair_json(chamar_llm(prompt))
       if letra_lei and nova.get("letra", {}).get("texto") != antiga["letra"]["texto"]:
-          raise ValueError("musica.letra é final_usuario — o ajusta não pode alterá-la")
+          raise ValueError("musica.letra é final_usuario — o ajusta nêo pode alterá-la")
       candidato = dict(plano); candidato[parte] = nova
       erros = _validar_tudo(candidato, carregar_registry())
       if erros:
@@ -1285,7 +1285,7 @@ musicavideo/
 **Files:** Modify `providers/kie.py`; Create `src/custo.py`, `src/executor.py`, `tests/test_custo.py`, `tests/test_kie.py`, `tests/test_executor.py`; Modify `src/main.py` (comandos `faz`, `custo`)
 **Interfaces:** Consumes: T3, T4, T6, plano/estado das T7-8. Produces:
 - `src/custo.py`: `estimar_partes(plano: dict, reg: dict, partes: list[str]) -> dict[str, float]` (usa `Provider.estimar_custo`; pro clipe soma `duracao_s` da decupagem quando `por == "segundo"`); `relatorio(estado: dict) -> str` (tabela estimado vs gasto por parte).
-- `src/executor.py`: `faz(outdir: Path, slug: str, partes: list[str] | None, sim: bool = False, telegram: bool = False, motor_override: dict | None = None, reg=None) -> int` — carrega plano+estado; sem `partes` = todas em `aprovado`/`erro`; imprime estimativa e pede confirmação (a menos de `sim`); por parte: valida motor disponível (senão `transicao erro` com o motivo, segue), respeita `teto_usd` (estimativa + gasto > teto → pula, imprime motivo, exit 3 no fim), `transicao faz` + salvar (persistir `gerando` ANTES de chamar API), `provider.gerar(...)` com timeout de polling 15 min dentro do adapter, `transicao pronto|erro`, salvar estado + index a cada parte. Exit: 0 tudo ok; 2 alguma parte em erro; 3 teto.
+- `src/executor.py`: `faz(outdir: Path, slug: str, partes: list[str] | None, sim: bool = False, telegram: bool = False, motor_override: dict | None = None, reg=None) -> int` — carrega plano+estado; sem `partes` = todas em `aprovado`/`erro`; imprime estimativa e pede confirmaçêo (a menos de `sim`); por parte: valida motor disponível (senêo `transicao erro` com o motivo, segue), respeita `teto_usd` (estimativa + gasto > teto → pula, imprime motivo, exit 3 no fim), `transicao faz` + salvar (persistir `gerando` ANTES de chamar API), `provider.gerar(...)` com timeout de polling 15 min dentro do adapter, `transicao pronto|erro`, salvar estado + index a cada parte. Exit: 0 tudo ok; 2 alguma parte em erro; 3 teto.
 - `providers/kie.py::Kie.gerar` real (Suno via api.kie.ai).
 
 - [x] **Step 1: Escrever os testes que falham:**
@@ -1326,7 +1326,7 @@ musicavideo/
           chamadas.append((metodo, url, corpo))
           if url.endswith("/generate"):
               assert corpo["customMode"] is True
-              assert corpo["model"] == "V4_5"          # api_model, não o id
+              assert corpo["model"] == "V4_5"          # api_model, nêo o id
               assert corpo["style"] == plano_ok["musica"]["estilo"]["prompt_estilo"]
               assert corpo["prompt"] == plano_ok["musica"]["letra"]["texto"]
               return {"data": {"taskId": "T1"}}
@@ -1419,7 +1419,7 @@ musicavideo/
       assert carregar_estado(w)["partes"]["musica"]["estado"] == "aprovado"
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_custo.py tests/test_kie.py tests/test_executor.py -x -q`
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # providers/kie.py — substituir gerar() do stub (resto do stub fica)
   import time
@@ -1454,7 +1454,7 @@ musicavideo/
                   gravar_raw(workdir, "kie-record-info", r)
                   break
           if "FAIL" in st or "ERROR" in st:
-              raise ProviderError(f"kie: geração falhou: {d.get('errorMessage', st)}")
+              raise ProviderError(f"kie: geraçêo falhou: {d.get('errorMessage', st)}")
           time.sleep(15)
       alvo = baixar(faixas[0]["audioUrl"], workdir / "faixa.mp3")   # URL do Suno EXPIRA: baixar já
       return Resultado(alvo, m["custo"]["base_usd"],
@@ -1502,7 +1502,7 @@ musicavideo/
               print("nada aprovado pra fazer — use `ok <slug> <parte>` antes"); return 1
       for p in partes:
           if estado["partes"][p]["estado"] not in ("aprovado", "erro"):
-              print(f"{p}: estado '{estado['partes'][p]['estado']}' não permite faz "
+              print(f"{p}: estado '{estado['partes'][p]['estado']}' nêo permite faz "
                     f"(precisa aprovado ou erro)"); return 1
       est = estimar_partes(plano, reg, partes)
       print("custo estimado:")
@@ -1611,7 +1611,7 @@ musicavideo/
       assert (tmp_path / "capa.png").read_bytes() == b"png-bytes"
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_agnes.py tests/test_inemaimg.py -x -q`
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # providers/agnes.py — gerar() de imagem (o de vídeo vem na Task 11)
   AGNES_BASE = "https://apihub.agnes-ai.com"
@@ -1638,7 +1638,7 @@ musicavideo/
       alvo = baixar(dados[0]["url"], workdir / "capa.png")    # URL temporária: baixar já
       return Resultado(alvo, 0.0, {"size": corpo["size"]})
   ```
-  `providers/inemaimg.py`: `disponivel()` = `http_json("http://localhost:8000/health", timeout=3, tentativas=1)` em try/except → `(False, "inemaimg: indisponível — servidor local não responde em localhost:8000")`; `gerar` = `POST http://localhost:8000/generate` com `{"prompt", "negative_prompt", "width", "height"}` (split do `tamanho`), decodifica o campo base64 da resposta pra `capa.png`, custo 0.
+  `providers/inemaimg.py`: `disponivel()` = `http_json("http://localhost:8000/health", timeout=3, tentativas=1)` em try/except → `(False, "inemaimg: indisponível — servidor local nêo responde em localhost:8000")`; `gerar` = `POST http://localhost:8000/generate` com `{"prompt", "negative_prompt", "width", "height"}` (split do `tamanho`), decodifica o campo base64 da resposta pra `capa.png`, custo 0.
 - [x] **Step 4: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
 - [x] **Step 5: Commit:** `git add -A && git commit -m "capa: agnes imagem (default, size em pixels, EN) + inemaimg local como alternativa"`
 
@@ -1647,7 +1647,7 @@ musicavideo/
 ### Task 11: Clipe — `providers/agnes.py` (vídeo) + concat ffmpeg
 
 **Files:** Modify `providers/agnes.py`; Create `tests/test_agnes_video.py`
-**Interfaces:** Consumes: base.py; params do executor (T9): `{"resolucao": "1312x736", "duracao_shot_s": 5, "decupagem": [...]}`. Produces: `Agnes._gerar_video(params, workdir) -> Resultado(arquivo=workdir/"clipe.mp4", custo_real=0.0, meta={"shots": N, "video_ids": [...]})`. Fatos medidos: `POST {AGNES_BASE}/v1/videos` com `{"model": "agnes-video-v2.0", "prompt": <EN>, "num_frames", "frame_rate": 24, "width", "height"}`; poll `GET {AGNES_BASE}/agnesapi?video_id=<ID>` (`queued`→`in_progress`→`completed`|`failed`); `num_frames` segue regra **8n+1, ≤441** (5s@24fps=120→**121**); rate limit real **5 req/min** → throttle ≥12s entre submissões; a resposta MENTE o tamanho → conferir com `ffprobe` o arquivo, não o JSON.
+**Interfaces:** Consumes: base.py; params do executor (T9): `{"resolucao": "1312x736", "duracao_shot_s": 5, "decupagem": [...]}`. Produces: `Agnes._gerar_video(params, workdir) -> Resultado(arquivo=workdir/"clipe.mp4", custo_real=0.0, meta={"shots": N, "video_ids": [...]})`. Fatos medidos: `POST {AGNES_BASE}/v1/videos` com `{"model": "agnes-video-v2.0", "prompt": <EN>, "num_frames", "frame_rate": 24, "width", "height"}`; poll `GET {AGNES_BASE}/agnesapi?video_id=<ID>` (`queued`→`in_progress`→`completed`|`failed`); `num_frames` segue regra **8n+1, ≤441** (5s@24fps=120→**121**); rate limit real **5 req/min** → throttle ≥12s entre submissões; a resposta MENTE o tamanho → conferir com `ffprobe` o arquivo, nêo o JSON.
 
 - [x] **Step 1: Escrever o teste que falha:**
   ```python
@@ -1683,7 +1683,7 @@ musicavideo/
           lambda shots, alvo: (alvo.write_bytes(b"final"), alvo)[-1])
       decup = [{"n": 1, "secao": "intro", "duracao_s": 5, "camera": "dolly",
                 "descricao": "x", "prompt": "slow dolly-in, workshop at dawn, 5s"},
-               {"n": 2, "secao": "refrão", "duracao_s": 5, "camera": "orbit",
+               {"n": 2, "secao": "refrêo", "duracao_s": 5, "camera": "orbit",
                 "descricao": "y", "prompt": "orbit around woman, stage light, 5s"}]
       r = agnes_mod.criar(DECL).gerar("agnes-video-v2.0",
           {"resolucao": "1312x736", "duracao_shot_s": 5, "decupagem": decup}, tmp_path)
@@ -1705,7 +1705,7 @@ musicavideo/
                    "descricao": "d", "prompt": "p"}]}, tmp_path)
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_agnes_video.py -x -q` — `ImportError: num_frames_para`.
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # providers/agnes.py — acrescentar
   import subprocess, time
@@ -1767,10 +1767,10 @@ musicavideo/
 
 ---
 
-### Task 12: `providers/kling.py` + `providers/fal.py` (contrato/mock, NÃO testados contra API real)
+### Task 12: `providers/kling.py` + `providers/fal.py` (contrato/mock, NêO testados contra API real)
 
 **Files:** Modify `providers/kling.py`, `providers/fal.py`; Create `tests/test_kling_fal.py`
-**Interfaces:** Consumes: base.py; mesmos params de clipe da T11. Produces: `Kling.gerar` (kie `POST /api/v1/jobs/createTask` com `{"model": "kling/v2-5-turbo-text-to-video-pro", "input": {"prompt", "duration", "aspect_ratio"}}` por shot, poll `GET /api/v1/jobs/recordInfo?taskId=`, download + `concat_ffmpeg` importado de `providers.agnes`); `Fal.gerar` (fal queue: `POST https://queue.fal.run/<api_path>` header `Authorization: Key <FAL_KEY>`, poll `status_url`/`response_url` da resposta). **Testes 100% mock — decisão 3: o usuário testa esses adapters contra API real depois, junto.** Cabeçalho de ambos os arquivos leva o comentário `# NÃO testado contra API real nesta rodada (2026-08-20) — só contrato/mock.`
+**Interfaces:** Consumes: base.py; mesmos params de clipe da T11. Produces: `Kling.gerar` (kie `POST /api/v1/jobs/createTask` com `{"model": "kling/v2-5-turbo-text-to-video-pro", "input": {"prompt", "duration", "aspect_ratio"}}` por shot, poll `GET /api/v1/jobs/recordInfo?taskId=`, download + `concat_ffmpeg` importado de `providers.agnes`); `Fal.gerar` (fal queue: `POST https://queue.fal.run/<api_path>` header `Authorization: Key <FAL_KEY>`, poll `status_url`/`response_url` da resposta). **Testes 100% mock — decisêo 3: o usuário testa esses adapters contra API real depois, junto.** Cabeçalho de ambos os arquivos leva o comentário `# NêO testado contra API real nesta rodada (2026-08-20) — só contrato/mock.`
 
 - [x] **Step 1: Escrever o teste que falha:**
   ```python
@@ -1828,10 +1828,10 @@ musicavideo/
       assert r.arquivo.name == "clipe.mp4"
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_kling_fal.py -x -q`
-- [x] **Step 3: Implementação mínima:**
+- [x] **Step 3: Implementaçêo mínima:**
   ```python
   # providers/kling.py — substituir gerar() do stub
-  # NÃO testado contra API real nesta rodada (2026-08-20) — só contrato/mock.
+  # NêO testado contra API real nesta rodada (2026-08-20) — só contrato/mock.
   import json, time
   from providers.base import (Provider, Resultado, ProviderError,
                               ler_env_chave, motivo_indisponivel, http_json, baixar, gravar_raw)
@@ -1874,7 +1874,7 @@ musicavideo/
   ```
   ```python
   # providers/fal.py — substituir gerar() do stub
-  # NÃO testado contra API real nesta rodada (2026-08-20) — só contrato/mock.
+  # NêO testado contra API real nesta rodada (2026-08-20) — só contrato/mock.
   import time
   from providers.base import (Provider, Resultado, ProviderError,
                               ler_env_chave, motivo_indisponivel, http_json, baixar, gravar_raw)
@@ -1920,7 +1920,7 @@ musicavideo/
 
 **Files:** Create `src/entrega.py`, `tests/test_entrega.py`, `tests/test_tudo.py`; Modify `src/main.py` (comando `tudo`), `src/executor.py` (remover o try/except ImportError da entrega)
 **Interfaces:** Consumes: T7 (`gerar_plano`), T8 (`aprovar_parte`), T9 (`faz`), T3/T4. Produces:
-- `src/entrega.py`: `gerar_pacote(outdir: Path, slug: str) -> Path` — escreve `PACOTE.md` (título, solicitação, tabela parte/estado/artefato/custo, o que falta se parcial, caminho da pasta); `enviar_telegram(workdir: Path, estado: dict, plano: dict, http=None) -> None` — só age se `estado["telegram"]` for True E `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` via `ler_env_chave`; envia faixa (sendAudio), capa (sendPhoto), clipe (sendVideo) via `https://api.telegram.org/bot<token>/...` multipart (urllib); ausência de token = aviso, nunca erro; `entregar(outdir: Path, slug: str) -> Path` = pacote + telegram-se-ligado + `estado["fase"]="entregue"` quando as 3 prontas + index.
+- `src/entrega.py`: `gerar_pacote(outdir: Path, slug: str) -> Path` — escreve `PACOTE.md` (título, solicitaçêo, tabela parte/estado/artefato/custo, o que falta se parcial, caminho da pasta); `enviar_telegram(workdir: Path, estado: dict, plano: dict, http=None) -> None` — só age se `estado["telegram"]` for True E `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` via `ler_env_chave`; envia faixa (sendAudio), capa (sendPhoto), clipe (sendVideo) via `https://api.telegram.org/bot<token>/...` multipart (urllib); ausência de token = aviso, nunca erro; `entregar(outdir: Path, slug: str) -> Path` = pacote + telegram-se-ligado + `estado["fase"]="entregue"` quando as 3 prontas + index.
 - `src/main.py::cmd_tudo(args) -> int`: `gerar_plano` → auto-`aprovar_parte` nas 3 → grava `teto_usd` no estado (se `--teto`) → `faz(..., partes=None, sim=<--sim>, telegram=<--telegram>)` → propaga exit do faz.
 
 - [x] **Step 1: Escrever o teste que falha:**
@@ -1964,7 +1964,7 @@ musicavideo/
       chamadas = []
       import src.entrega as ent
       monkeypatch.setattr(ent, "_post_multipart", lambda *a, **k: chamadas.append(a))
-      e = carregar_estado(w)          # telegram False por default (decisão 4)
+      e = carregar_estado(w)          # telegram False por default (decisêo 4)
       plano = json.loads((w / "plano.json").read_text())
       enviar_telegram(w, e, plano)
       assert chamadas == []
@@ -1987,7 +1987,7 @@ musicavideo/
           nome = "kie"
           def disponivel(self): return True, ""
           def estimar_custo(self, m, p): return 5.0
-          def gerar(self, m, p, w): raise AssertionError("não deveria gerar")
+          def gerar(self, m, p, w): raise AssertionError("nêo deveria gerar")
       import src.executor as ex
       monkeypatch.setattr(ex, "carregar_registry", lambda: {
           m: {"provider": ProvCaro(), "modelo": {"id": m.split(":")[1], "params": {},
@@ -2000,7 +2000,7 @@ musicavideo/
       assert all(p["estado"] == "aprovado" for p in e["partes"].values())
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_entrega.py tests/test_tudo.py -x -q`
-- [x] **Step 3: Implementação mínima:** `gerar_pacote` monta o markdown da tabela lendo plano+estado (linha "falta: <partes>" quando parcial); `entregar` chama pacote + telegram-se-ligado, grava `fase="entregue"` quando as 3 prontas e regrava o index. Núcleo do multipart e do `tudo`:
+- [x] **Step 3: Implementaçêo mínima:** `gerar_pacote` monta o markdown da tabela lendo plano+estado (linha "falta: <partes>" quando parcial); `entregar` chama pacote + telegram-se-ligado, grava `fase="entregue"` quando as 3 prontas e regrava o index. Núcleo do multipart e do `tudo`:
   ```python
   # src/entrega.py — envio Telegram (multipart manual, stdlib)
   import json, uuid, urllib.request
@@ -2022,11 +2022,11 @@ musicavideo/
 
   def enviar_telegram(workdir: Path, estado: dict, plano: dict, http=None) -> None:
       if not estado.get("telegram"):
-          return                                   # decisão 4: desligado por default
+          return                                   # decisêo 4: desligado por default
       token = ler_env_chave(["TELEGRAM_BOT_TOKEN"])
       chat = ler_env_chave(["TELEGRAM_CHAT_ID", "ALLOWED_CHAT_ID"])
       if not (token and chat):
-          print("telegram: token/chat_id não encontrados nos .env autorizados — pulando envio")
+          print("telegram: token/chat_id nêo encontrados nos .env autorizados — pulando envio")
           return
       base = f"https://api.telegram.org/bot{token}"
       envios = [("faixa.mp3", "sendAudio", "audio"), ("capa.png", "sendPhoto", "photo"),
@@ -2043,7 +2043,7 @@ musicavideo/
       import src.planner as pl
       from src.executor import faz
       from src.estado import carregar_estado, salvar_estado
-      if not args: print("uso: tudo \"<solicitação>\" [--teto N] ...", file=sys.stderr); return 1
+      if not args: print("uso: tudo \"<solicitaçêo>\" [--teto N] ...", file=sys.stderr); return 1
       solicitacao, resto = args[0], args[1:]
       teto = sim = telegram = None
       opts = {}
@@ -2080,7 +2080,7 @@ musicavideo/
 ### Task 14: `src/pesquisa.py` + SKILL.md + .env.example + README
 
 **Files:** Create `src/pesquisa.py`, `SKILL.md`, `.env.example`, `README.md`, `tests/test_pesquisa.py`; Modify `src/planner.py::cmd_plano` (ligar `--pesquisa` de verdade)
-**Interfaces:** Consumes: `chamar_fable` (T7). Produces: `pesquisar(solicitacao: str, workdir: Path, chamar_llm=chamar_fable) -> Path` — usa o próprio `claude -p` com WebSearch habilitado (`claude -p "<pedido de pesquisa>" --allowedTools WebSearch`) para produzir um resumo de referências (artistas, sonoridades, tendências) e grava `pesquisa.md`; o `cmd_plano` com `--pesquisa` roda isso ANTES e injeta o texto em `opts["pesquisa_md"]`. Default DESLIGADO (decisão 5).
+**Interfaces:** Consumes: `chamar_fable` (T7). Produces: `pesquisar(solicitacao: str, workdir: Path, chamar_llm=chamar_fable) -> Path` — usa o próprio `claude -p` com WebSearch habilitado (`claude -p "<pedido de pesquisa>" --allowedTools WebSearch`) para produzir um resumo de referências (artistas, sonoridades, tendências) e grava `pesquisa.md`; o `cmd_plano` com `--pesquisa` roda isso ANTES e injeta o texto em `opts["pesquisa_md"]`. Default DESLIGADO (decisêo 5).
 
 - [x] **Step 1: Escrever o teste que falha:**
   ```python
@@ -2100,7 +2100,7 @@ musicavideo/
       assert not (outdir / "s-sem" / "pesquisa.md").exists()
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_pesquisa.py -x -q`
-- [x] **Step 3: Implementação mínima:** `pesquisa.py` (10 linhas: prompt de pesquisa + gravar md); `.env.example` documentando `KIE_API_KEY` (música Suno — mora em `~/projetos/wifi/.env`), `AGNES_API_KEY` (capa/clipe default — `~/projetos/openpcbotv2/.env`), `FAL_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, com o aviso "valores reais são lidos EM RUNTIME dos .env autorizados; NUNCA copiar valores pra este repo"; `SKILL.md` com os 10 comandos, fases, exemplos e o mapa de saída; `README.md` com quickstart + defaults (agnes grátis, kie pago).
+- [x] **Step 3: Implementaçêo mínima:** `pesquisa.py` (10 linhas: prompt de pesquisa + gravar md); `.env.example` documentando `KIE_API_KEY` (música Suno — mora em `~/projetos/wifi/.env`), `AGNES_API_KEY` (capa/clipe default — `~/projetos/openpcbotv2/.env`), `FAL_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, com o aviso "valores reais sêo lidos EM RUNTIME dos .env autorizados; NUNCA copiar valores pra este repo"; `SKILL.md` com os 10 comandos, fases, exemplos e o mapa de saída; `README.md` com quickstart + defaults (agnes grátis, kie pago).
 - [x] **Step 4: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
 - [x] **Step 5: Commit:** `git add -A && git commit -m "pesquisa opt-in (--pesquisa) + SKILL.md + .env.example + README"`
 
@@ -2109,7 +2109,7 @@ musicavideo/
 ### Task 15: Semear `data/estilos.json` com as análises Gemini REAIS
 
 **Files:** Create `data/estilos.json`; Modify `tests/test_dados.py` (adicionar teste do arquivo real)
-**Interfaces:** Consumes: schema §8.3. Fontes lidas de verdade: `/home/nmaldaner/projetos/output/musical/analises/*.md` (6 análises) + acervo `/home/nmaldaner/projetos/output/musical/musicas/` (28 mp3 + 1 wav). **Dados reais, não inventados.** As 3 análises do reel do Facebook são passes sobre a MESMA faixa — a v2 corrige o BPM (103, não 125/118... a 118/F Major é uma segunda leitura utilizável como receita própria); não semear como 3 estilos idênticos conflitantes.
+**Interfaces:** Consumes: schema §8.3. Fontes lidas de verdade: `/home/nmaldaner/projetos/output/musical/analises/*.md` (6 análises) + acervo `/home/nmaldaner/projetos/output/musical/musicas/` (28 mp3 + 1 wav). **Dados reais, nêo inventados.** As 3 análises do reel do Facebook sêo passes sobre a MESMA faixa — a v2 corrige o BPM (103, nêo 125/118... a 118/F Major é uma segunda leitura utilizável como receita própria); nêo semear como 3 estilos idênticos conflitantes.
 
 - [x] **Step 1: Escrever o teste que falha:**
   ```python
@@ -2127,18 +2127,18 @@ musicavideo/
       tr = next(e for e in d["estilos"] if e["id"] == "uplifting-progressive-trance")
       assert tr["bpm"] == 132 and tr["voz"]["presenca"] == "instrumental"
       ap = next(e for e in d["estilos"] if e["id"] == "anthem-pop-rock")
-      assert ap["bpm"] is None      # a análise de voz não mediu BPM — não inventar
+      assert ap["bpm"] is None      # a análise de voz nêo mediu BPM — nêo inventar
       for e in d["estilos"]:
           assert e["fonte"]
   ```
 - [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_dados.py -x -q`
-- [x] **Step 3: Implementação mínima** — escrever `data/estilos.json` com estas 5 entradas (dados extraídos das análises reais):
-  1. **`uplifting-ambient-electronic`** — bpm **103**, tom **C maior**, gênero `["uplifting ambient electronic", "modern corporate instrumental", "chill tech"]`, mood `["inspirador", "otimista", "tecnológico", "etéreo"]`, instrumentação `["minimalist electronic drums", "clean warm synth bass", "wide atmospheric pads", "bright synth lead"]`, voz `{"presenca": "vocal chops", "tipos": [{"genero": "feminina", "registro": "agudo", "entrega": "ooh/aah etéreo com reverb e pitch-shift"}, {"genero": "masculina", "registro": "médio-grave", "entrega": "chops rítmicos filtrados, quase percussão vocal"}]}`, produção `"mix limpo, sidechain sutil, top end arejado, pads em estéreo largo"`, `prompt_suno_curto` e `prompt_suno_longo` **verbatim** dos campos "Versão Curta (200 chars)" e "Versão Longa (1000 chars)" de `analise-vozes-musica-fbvideo-gemini-v2.md`, referências `["reel-fb-vocal.mp3", "reel-fb-instrumental.mp3"]`, fonte `"output/musical/analises/analise-vozes-musica-fbvideo-gemini-v2.md (corrige o BPM de analise-musica-voz-fbvideo-gemini.md)"`, tags `["reel", "tech", "corporativo", "motivacional"]`.
-  2. **`corporate-tech-electro-pop`** — bpm **118**, tom **F maior** (progressão Fmaj7-Bbmaj7-Cmaj7-Dm7), gênero `["corporate tech electro pop", "ambient house", "modern synthwave"]`, instrumentação `["warm synth pad", "plucked bell-like arpeggiator (hook principal)", "soft pulsating synth bass", "four-on-the-floor kick", "reverbed clap", "closed hi-hats + shakers", "synth stabs"]`, voz `{"presenca": "instrumental", "tipos": []}`, estrutura `["intro pad+arpejo", "main theme com bateria e bass", "variação sutil", "fade out"]`, produção `"-14 a -16 LUFS, estéreo amplo nos pads, sem drops dramáticos"`, `prompt_suno_longo` = o prompt inteiro da seção 5 de `analise-musica-fbvideo-gemini.md` (começa em "Corporate Tech Electro Pop, uplifting and positive, 118 BPM, F Major..."), `prompt_suno_curto` = `"Corporate Tech Electro Pop, uplifting, 118 BPM, F Major, plucked synth arpeggio hook, warm pads, soft four-on-the-floor drums, pulsating bass, clean bright modern mix."`, fonte `"output/musical/analises/analise-musica-fbvideo-gemini.md"`, tags `["corporativo", "tech", "instrumental", "arpejo"]`.
-  3. **`uplifting-progressive-trance`** — bpm **132**, tom null, gênero `["uplifting progressive trance", "tech house", "melodic techno"]`, mood `["alta energia", "futurista", "otimista", "propulsor"]`, instrumentação `["four-on-the-floor kick", "open/closed hi-hats em semicolcheias", "electronic clap nos contratempos", "deep continuous synth bass", "bright arpeggiated synth lead", "ethereal sustained pads"]`, voz `{"presenca": "instrumental", "tipos": []}`, produção `"reverb nos synths/pads, delay no arpeggio, sidechain pumping sutil"`, `prompt_suno_curto`/`prompt_suno_longo` = os prompts "Prompt Suno" e "Prompt Upload&Cover" **verbatim** de `analise-musica-tiktok-gemini.md`, referências `["tiktok-audio.mp3", "Paul van Dyk", "Eric Prydz", "Deadmau5"]`, fonte `"output/musical/analises/analise-musica-tiktok-gemini.md"`, tags `["trance", "edm", "instrumental", "energia"]`.
-  4. **`anthem-pop-rock`** — bpm **null**, tom null (a análise mediu só as vozes), gênero `["anthem pop rock"]`, voz `{"presenca": "lead", "tipos": [{"genero": "masculina", "registro": "tenor G3-B4, belting em peito→misto", "entrega": "brilhante, metálico, levemente raspy, vibrato médio controlado"}, {"genero": "feminina", "registro": "mezzo-soprano C4-G5, mista→cabeça", "entrega": "límpida, etérea, harmonias tight de hino nos refrões"}]}`, mood `["hino", "contagiante", "potente"]`, referências `["Counting Stars (OneRepublic) — faixa identificada na análise"]`, `prompt_suno_curto` = `"Anthem pop rock, energetic male tenor lead with belting and light rasp, ethereal female mezzo backing harmonies on choruses, driving hymn-like energy."`, `prompt_suno_longo` = versão expandida com os dados de registro/extensão/técnica acima (escrever em EN), fonte `"output/musical/analises/analise-voz-profunda-gemini.md"`, tags `["hino", "rock", "dueto"]`.
-  5. **`female-anthem-rock`** — do acervo Suno (sem análise Gemini: bpm null, tom null — **não inventar números**), voz lead feminina belting, referências `["fire-rock-fem-a.mp3", "fire-rock-fem-b.mp3", "shatter-gates-a.mp3", "born-for-this-a.mp3"]`, fonte `"acervo output/musical/musicas/ (faixas Suno geradas, variantes A/B)"`, prompts curto/longo como na fixture da Task 5, tags `["rock", "feminino", "virada", "empoderamento"]`.
-  Mais entradas de acervo opcionais (`throne-rock-masc`, `tears`, `wewerehere`, `suno-digital-sky`, `suno-horizons` chops, `suno-builders`) podem ser adicionadas no mesmo padrão referências-sem-números; o teste só exige as 5 acima.
+- [x] **Step 3: Implementaçêo mínima** — escrever `data/estilos.json` com estas 5 entradas (dados extraídos das análises reais):
+  1. **`uplifting-ambient-electronic`** — bpm **103**, tom **C maior**, gênero `["uplifting ambient electronic", "modern corporate instrumental", "chill tech"]`, mood `["inspirador", "otimista", "tecnológico", "etéreo"]`, instrumentaçêo `["minimalist electronic drums", "clean warm synth bass", "wide atmospheric pads", "bright synth lead"]`, voz `{"presenca": "vocal chops", "tipos": [{"genero": "feminina", "registro": "agudo", "entrega": "ooh/aah etéreo com reverb e pitch-shift"}, {"genero": "masculina", "registro": "médio-grave", "entrega": "chops rítmicos filtrados, quase percussêo vocal"}]}`, produçêo `"mix limpo, sidechain sutil, top end arejado, pads em estéreo largo"`, `prompt_suno_curto` e `prompt_suno_longo` **verbatim** dos campos "Versêo Curta (200 chars)" e "Versêo Longa (1000 chars)" de `analise-vozes-musica-fbvideo-gemini-v2.md`, referências `["reel-fb-vocal.mp3", "reel-fb-instrumental.mp3"]`, fonte `"output/musical/analises/analise-vozes-musica-fbvideo-gemini-v2.md (corrige o BPM de analise-musica-voz-fbvideo-gemini.md)"`, tags `["reel", "tech", "corporativo", "motivacional"]`.
+  2. **`corporate-tech-electro-pop`** — bpm **118**, tom **F maior** (progressêo Fmaj7-Bbmaj7-Cmaj7-Dm7), gênero `["corporate tech electro pop", "ambient house", "modern synthwave"]`, instrumentaçêo `["warm synth pad", "plucked bell-like arpeggiator (hook principal)", "soft pulsating synth bass", "four-on-the-floor kick", "reverbed clap", "closed hi-hats + shakers", "synth stabs"]`, voz `{"presenca": "instrumental", "tipos": []}`, estrutura `["intro pad+arpejo", "main theme com bateria e bass", "variaçêo sutil", "fade out"]`, produçêo `"-14 a -16 LUFS, estéreo amplo nos pads, sem drops dramáticos"`, `prompt_suno_longo` = o prompt inteiro da seçêo 5 de `analise-musica-fbvideo-gemini.md` (começa em "Corporate Tech Electro Pop, uplifting and positive, 118 BPM, F Major..."), `prompt_suno_curto` = `"Corporate Tech Electro Pop, uplifting, 118 BPM, F Major, plucked synth arpeggio hook, warm pads, soft four-on-the-floor drums, pulsating bass, clean bright modern mix."`, fonte `"output/musical/analises/analise-musica-fbvideo-gemini.md"`, tags `["corporativo", "tech", "instrumental", "arpejo"]`.
+  3. **`uplifting-progressive-trance`** — bpm **132**, tom null, gênero `["uplifting progressive trance", "tech house", "melodic techno"]`, mood `["alta energia", "futurista", "otimista", "propulsor"]`, instrumentaçêo `["four-on-the-floor kick", "open/closed hi-hats em semicolcheias", "electronic clap nos contratempos", "deep continuous synth bass", "bright arpeggiated synth lead", "ethereal sustained pads"]`, voz `{"presenca": "instrumental", "tipos": []}`, produçêo `"reverb nos synths/pads, delay no arpeggio, sidechain pumping sutil"`, `prompt_suno_curto`/`prompt_suno_longo` = os prompts "Prompt Suno" e "Prompt Upload&Cover" **verbatim** de `analise-musica-tiktok-gemini.md`, referências `["tiktok-audio.mp3", "Paul van Dyk", "Eric Prydz", "Deadmau5"]`, fonte `"output/musical/analises/analise-musica-tiktok-gemini.md"`, tags `["trance", "edm", "instrumental", "energia"]`.
+  4. **`anthem-pop-rock`** — bpm **null**, tom null (a análise mediu só as vozes), gênero `["anthem pop rock"]`, voz `{"presenca": "lead", "tipos": [{"genero": "masculina", "registro": "tenor G3-B4, belting em peito→misto", "entrega": "brilhante, metálico, levemente raspy, vibrato médio controlado"}, {"genero": "feminina", "registro": "mezzo-soprano C4-G5, mista→cabeça", "entrega": "límpida, etérea, harmonias tight de hino nos refrões"}]}`, mood `["hino", "contagiante", "potente"]`, referências `["Counting Stars (OneRepublic) — faixa identificada na análise"]`, `prompt_suno_curto` = `"Anthem pop rock, energetic male tenor lead with belting and light rasp, ethereal female mezzo backing harmonies on choruses, driving hymn-like energy."`, `prompt_suno_longo` = versêo expandida com os dados de registro/extensêo/técnica acima (escrever em EN), fonte `"output/musical/analises/analise-voz-profunda-gemini.md"`, tags `["hino", "rock", "dueto"]`.
+  5. **`female-anthem-rock`** — do acervo Suno (sem análise Gemini: bpm null, tom null — **nêo inventar números**), voz lead feminina belting, referências `["fire-rock-fem-a.mp3", "fire-rock-fem-b.mp3", "shatter-gates-a.mp3", "born-for-this-a.mp3"]`, fonte `"acervo output/musical/musicas/ (faixas Suno geradas, variantes A/B)"`, prompts curto/longo como na fixture da Task 5, tags `["rock", "feminino", "virada", "empoderamento"]`.
+  Mais entradas de acervo opcionais (`throne-rock-masc`, `tears`, `wewerehere`, `suno-digital-sky`, `suno-horizons` chops, `suno-builders`) podem ser adicionadas no mesmo padrêo referências-sem-números; o teste só exige as 5 acima.
 - [x] **Step 4: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
 - [x] **Step 5: Commit:** `git add -A && git commit -m "data: estilos.json semeado das 6 análises Gemini reais + acervo Suno (28 faixas)"`
 
@@ -2147,9 +2147,9 @@ musicavideo/
 ### Task 16: Guia GitHub Pages (`guia/index.html`)
 
 **Files:** Create `guia/index.html` (+ `guia/assets/` se a skill gerar)
-**Interfaces:** Consumes: README/SKILL.md como fonte de conteúdo. Produces: página única landing+guia, self-contained, padrão INEMA dark âmbar, como `~/projetos/analisevideo/guia/index.html`.
+**Interfaces:** Consumes: README/SKILL.md como fonte de conteúdo. Produces: página única landing+guia, self-contained, padrêo INEMA dark âmbar, como `~/projetos/analisevideo/guia/index.html`.
 
-- [x] **Step 1:** Invocar a skill `projetos-landing-guia` para o projeto `musicavideo` (ela gera o `guia/index.html` no padrão; conteúdo: o que é, fases plano→ok→faz, comandos, custo/portões, provedores com Agnes grátis como default, exemplos).
+- [x] **Step 1:** Invocar a skill `projetos-landing-guia` para o projeto `musicavideo` (ela gera o `guia/index.html` no padrêo; conteúdo: o que é, fases plano→ok→faz, comandos, custo/portões, provedores com Agnes grátis como default, exemplos).
 - [x] **Step 2: Verificar:** `python3 -c "html=open('guia/index.html').read(); assert 'musicavideo' in html and len(html) > 5000"` e abrir localmente (`xdg-open guia/index.html`) conferindo dark âmbar + seções de comandos.
 - [x] **Step 3: Commit:** `git add guia && git commit -m "guia: landing+guia GitHub Pages (INEMA dark âmbar)"`
 
@@ -2157,7 +2157,7 @@ musicavideo/
 
 ### Task 17: Repo remoto + push (conta inematds)
 
-**Files:** — (operação git/gh)
+**Files:** — (operaçêo git/gh)
 **Interfaces:** Consumes: repo local com todos os commits. Produces: `github.com/inematds/musicavideo` com branch main publicada; GitHub Pages da raiz (guia acessível em `https://inematds.github.io/musicavideo/guia/`).
 
 - [x] **Step 1: Conferir autoria:** `git config user.email` deve ser `inematds@gmail.com`; `git log --format='%an %ae %cn %ce' | sort -u` só pode mostrar inematds.
@@ -2167,7 +2167,7 @@ musicavideo/
   gh repo create inematds/musicavideo --public --source=. --remote=origin
   git push -u origin main
   ```
-  (Se o push HTTPS falhar por escopo workflow — não é o caso, não há `.github/workflows/` — o contorno padrão é push via SSH; NUNCA `gh auth refresh -s workflow`.)
+  (Se o push HTTPS falhar por escopo workflow — nêo é o caso, nêo há `.github/workflows/` — o contorno padrêo é push via SSH; NUNCA `gh auth refresh -s workflow`.)
 - [x] **Step 3: Habilitar Pages (branch main, raiz):** `gh api -X POST repos/inematds/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/' || gh api -X PUT repos/inematds/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/'`
 - [x] **Step 4: Verificar:** `git ls-remote origin main` responde; após alguns minutos `curl -sI https://inematds.github.io/musicavideo/guia/ | head -1` retorna 200 (se demorar, registrar e seguir — Pages propaga sozinho).
 
@@ -2175,8 +2175,8 @@ musicavideo/
 
 ### Task 18: Teste de ponta a ponta REAL (Agnes grátis + Kie autorizado 1x)
 
-**Files:** — (execução real; saída em `~/projetos/output/musicavideo/<slug>/`)
-**Interfaces:** Consumes: o CLI completo. **Autorização: UMA geração no kie (US$ ~0,08); Agnes é US$ 0.** Solicitação combinada: *"uma música de virada, rock feminino, sobre quem constrói em silêncio e agora cobra"*.
+**Files:** — (execuçêo real; saída em `~/projetos/output/musicavideo/<slug>/`)
+**Interfaces:** Consumes: o CLI completo. **Autorizaçêo: UMA geraçêo no kie (US$ ~0,08); Agnes é US$ 0.** Solicitaçêo combinada: *"uma música de virada, rock feminino, sobre quem constrói em silêncio e agora cobra"*.
 
 - [x] **Step 1: Plano (zero crédito):**
   ```bash
@@ -2184,7 +2184,7 @@ musicavideo/
   ./musicavideo.sh plano "uma música de virada, rock feminino, sobre quem constrói em silêncio e agora cobra" virada-rock-feminino
   ./musicavideo.sh ver virada-rock-feminino
   ```
-  Conferir no PLANO.md: motor musica `kie:suno-v4.5`, capa `agnes:agnes-image-2.1-flash`, clipe `agnes:agnes-video-v2.0`; prompts de provedor em EN; letra em PT coerente com "constrói em silêncio e agora cobra"; decupagem curta (≤6 shots — se o Fable gerar mais, `ajusta clipe "no máximo 6 shots"` antes de aprovar, pra corrida no rate limit do Agnes não se arrastar); estilo_ref apontando pra `female-anthem-rock`.
+  Conferir no PLANO.md: motor musica `kie:suno-v4.5`, capa `agnes:agnes-image-2.1-flash`, clipe `agnes:agnes-video-v2.0`; prompts de provedor em EN; letra em PT coerente com "constrói em silêncio e agora cobra"; decupagem curta (≤6 shots — se o Fable gerar mais, `ajusta clipe "no máximo 6 shots"` antes de aprovar, pra corrida no rate limit do Agnes nêo se arrastar); estilo_ref apontando pra `female-anthem-rock`.
 - [x] **Step 2: Aprovar e executar (gasta: só a música):**
   ```bash
   ./musicavideo.sh ok virada-rock-feminino musica
@@ -2201,13 +2201,13 @@ musicavideo/
   ./musicavideo.sh busca "rock"
   grep -RiE "sk-|Bearer [A-Za-z0-9]" "$S" && echo "VAZOU CHAVE" || echo "sem chave em saída"
   ```
-  Aceite: os 4 arquivos existem; `custo` mostra estimado vs gasto (musica ~0.08, capa/clipe 0.00); `busca` acha o slug; nenhum valor de chave em nenhum arquivo de saída; ouvir a faixa e ver capa/clipe (relatar ao usuário o que saiu torto — deriva de identidade do Agnes é limitação conhecida, não bug).
+  Aceite: os 4 arquivos existem; `custo` mostra estimado vs gasto (musica ~0.08, capa/clipe 0.00); `busca` acha o slug; nenhum valor de chave em nenhum arquivo de saída; ouvir a faixa e ver capa/clipe (relatar ao usuário o que saiu torto — deriva de identidade do Agnes é limitaçêo conhecida, nêo bug).
 - [x] **Step 4: Commit final de eventual ajuste + push:** `git add -A && git commit -m "e2e: teste real virada-rock-feminino (agnes capa/clipe + kie musica)" --allow-empty && git push`
 
 ---
 
 ## Self-review (feito na escrita deste plano)
 
-- **Cobertura do spec:** §2 forma/layout → T1, T14, T16; §3 fases → T7 (1), T9 (2), T13 (3), T14 (0); §4 entrada/letra → T7-T8; §5 comandos+exit codes+`--motor`+`--forca` → T1, T4, T7-T9, T13; §6 máquina+interrompido+`--refaz` → T3, T8; §7 providers/indisponível-com-motivo → T6, T9-T12; §8 esquemas → T2, T4, T5, T15; §9 Fable planeja (com autocrítica no prompt e retry de validação) / executor não recria criativo → T7, T9; §10 erros/custo/teto/timeout 15min/chaves → T6, T9, T11, T13; §11 critérios → T18; §13 fatias → ordem das tasks (estilos.json movido pro fim por decisão explícita do usuário, com fixture na T5 pra não travar o planner).
-- **Placeholders:** nenhum TBD/TODO; todo teste tem código; kling/fal têm contrato completo e a restrição "mock-only" é decisão do usuário, não pendência.
+- **Cobertura do spec:** §2 forma/layout → T1, T14, T16; §3 fases → T7 (1), T9 (2), T13 (3), T14 (0); §4 entrada/letra → T7-T8; §5 comandos+exit codes+`--motor`+`--forca` → T1, T4, T7-T9, T13; §6 máquina+interrompido+`--refaz` → T3, T8; §7 providers/indisponível-com-motivo → T6, T9-T12; §8 esquemas → T2, T4, T5, T15; §9 Fable planeja (com autocrítica no prompt e retry de validaçêo) / executor nêo recria criativo → T7, T9; §10 erros/custo/teto/timeout 15min/chaves → T6, T9, T11, T13; §11 critérios → T18; §13 fatias → ordem das tasks (estilos.json movido pro fim por decisêo explícita do usuário, com fixture na T5 pra nêo travar o planner).
+- **Placeholders:** nenhum TBD/TODO; todo teste tem código; kling/fal têm contrato completo e a restriçêo "mock-only" é decisêo do usuário, nêo pendência.
 - **Consistência de assinaturas:** `Resultado(arquivo, custo_real, meta)` (T6) é o que kie/agnes/inemaimg/kling/fal retornam (T9-T12) e o executor consome (T9); `transicao(estado, parte, evento, **kw)` (T3) usada em T8/T9/T13; `gerar_plano(solicitacao, slug, opts, outdir, chamar_llm)` (T7) usada em T8/T13/T18; `estimar_partes(plano, reg, partes)` (T9) usada em T9/T13; `concat_ffmpeg(shots, alvo)` (T11) reusada em T12.

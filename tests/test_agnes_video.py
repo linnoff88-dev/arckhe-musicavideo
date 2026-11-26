@@ -58,7 +58,7 @@ def test_gerar_video_shots_poll_concat(tmp_path, monkeypatch):
                         lambda shots, alvo: (alvo.write_bytes(b"final"), alvo)[-1])
     decup = [{"n": 1, "secao": "intro", "duracao_s": 5, "camera": "dolly",
               "descricao": "x", "prompt": "slow dolly-in, workshop at dawn, 5s"},
-             {"n": 2, "secao": "refrão", "duracao_s": 5, "camera": "orbit",
+             {"n": 2, "secao": "refrêo", "duracao_s": 5, "camera": "orbit",
               "descricao": "y", "prompt": "orbit around woman, stage light, 5s"}]
     r = agnes_mod.criar(DECL).gerar("agnes-video-v2.0",
                                     {"resolucao": "1312x736", "duracao_shot_s": 5,
@@ -71,7 +71,7 @@ def test_gerar_video_shots_poll_concat(tmp_path, monkeypatch):
     assert len(list((tmp_path / "raw").glob("agnes-shot-*.json"))) == 2
 
 
-# O MVD#89 (2026-08-21): o POST devolve o id, mas o endpoint de status ainda não
+# O MVD#89 (2026-08-21): o POST devolve o id, mas o endpoint de status ainda nêo
 # conhece a task e responde `404 task not found`. O adaptador tratava isso como
 # falha fatal e abortava o shot — quando as tasks abortadas COMPLETARAM em 73s.
 # Vídeo gerado e jogado fora, duas vezes, e o diagnóstico virou "a Agnes caiu",
@@ -84,7 +84,7 @@ def test_404_no_poll_e_task_ainda_nao_visivel_nao_falha(tmp_path, monkeypatch):
         if metodo == "POST":
             return {"video_id": "V1"}
         chamadas["polls"] += 1
-        if chamadas["polls"] <= 3:          # a janela em que a task não existe
+        if chamadas["polls"] <= 3:          # a janela em que a task nêo existe
             raise ProviderError('HTTP 404 em .../agnesapi: {"error":{"code":404}}')
         return {"status": "completed", "video_url": "http://tmp/shot.mp4"}
 
@@ -105,7 +105,7 @@ def test_404_no_poll_e_task_ainda_nao_visivel_nao_falha(tmp_path, monkeypatch):
     assert chamadas["polls"] == 4      # insistiu nos três 404 e pegou o completed
 
 
-# Erro que NÃO é 404 continua abortando o shot: 401 é chave errada, e insistir
+# Erro que NêO é 404 continua abortando o shot: 401 é chave errada, e insistir
 # nele seria esconder o problema atrás de um timeout de 15 minutos.
 def test_erro_que_nao_e_404_continua_abortando(tmp_path, monkeypatch):
     import pytest
@@ -155,7 +155,7 @@ def test_resolucao_como_rotulo_nao_estoura(tmp_path, monkeypatch):
     assert (corpos[0]["width"], corpos[0]["height"]) == (1920, 1080)
 
 
-# FILA CHEIA é o provedor dizendo "retry later", não falha. Abortar ali derrubou
+# FILA CHEIA é o provedor dizendo "retry later", nêo falha. Abortar ali derrubou
 # o clipe do MVD#91 com a música pronta e paga.
 def test_503_fila_cheia_espera_e_repete(tmp_path, monkeypatch):
     from providers.base import ProviderError
@@ -186,7 +186,7 @@ def test_503_fila_cheia_espera_e_repete(tmp_path, monkeypatch):
     assert tentativas["post"] == 3      # esperou as duas recusas e conseguiu
 
 
-# Erro que NÃO é fila cheia continua abortando na hora.
+# Erro que NêO é fila cheia continua abortando na hora.
 def test_500_no_post_continua_abortando(tmp_path, monkeypatch):
     import pytest
     from providers.base import ProviderError
@@ -206,7 +206,7 @@ def test_500_no_post_continua_abortando(tmp_path, monkeypatch):
 
 
 def test_todos_os_shots_falhando_vira_provider_error(tmp_path, monkeypatch):
-    """Um shot falho é pulado; TODOS falhando não dá clipe nenhum."""
+    """Um shot falho é pulado; TODOS falhando nêo dá clipe nenhum."""
     import pytest
     from providers.base import ProviderError
     monkeypatch.setattr(agnes_mod, "ler_env_chave", lambda n: "k")
@@ -228,7 +228,7 @@ def _decup(n):
 
 
 def test_shot_barrado_pelo_filtro_e_preenchido_pra_manter_a_duracao(tmp_path, monkeypatch):
-    """Barrado sem alt e sem reescritor: preenche com vizinho da seção — a duração fica."""
+    """Barrado sem alt e sem reescritor: preenche com vizinho da seçêo — a duraçêo fica."""
     from providers.base import ProviderError
     montados = {}
 
@@ -253,8 +253,8 @@ def test_shot_barrado_pelo_filtro_e_preenchido_pra_manter_a_duracao(tmp_path, mo
     r = agnes_mod.criar(DECL).gerar("agnes-video-v2.0",
                                     {"resolucao": "1312x736", "decupagem": _decup(10)}, tmp_path)
     assert r.meta["shots_barrados"] == []       # ninguém ficou de fora
-    assert r.meta["shots_preenchidos"] == [3]   # o 3 entrou por substituição
-    assert montados["n"] == 10                  # duração preservada
+    assert r.meta["shots_preenchidos"] == [3]   # o 3 entrou por substituiçêo
+    assert montados["n"] == 10                  # duraçêo preservada
 
 
 def test_muitos_shots_barrados_e_erro(tmp_path, monkeypatch):
@@ -271,7 +271,7 @@ def test_muitos_shots_barrados_e_erro(tmp_path, monkeypatch):
 
 
 def test_shots_ja_baixados_sao_reaproveitados(tmp_path, monkeypatch):
-    """Retomar uma corrida interrompida não pode regerar o que já está no disco."""
+    """Retomar uma corrida interrompida nêo pode regerar o que já está no disco."""
     posts = []
     (tmp_path / "raw").mkdir()
     for i in (1, 2):
@@ -295,7 +295,7 @@ def test_shots_ja_baixados_sao_reaproveitados(tmp_path, monkeypatch):
     assert posts == ["shot 3", "shot 4"]   # 1 e 2 vieram do disco
 
 
-# --- cota diária: espera, não falha (2026-08-26) -----------------------------
+# --- cota diária: espera, nêo falha (2026-08-26) -----------------------------
 
 MSG_COTA = ('HTTP 429 em https://apihub.agnes-ai.com/v1/videos: {"error":{"code":"",'
             '"message":"Daily API usage limit reached. Please try again after '
@@ -334,7 +334,7 @@ def test_espera_tem_teto_e_piso():
 
 
 def test_cota_dorme_e_retoma_em_vez_de_derrubar(monkeypatch, tmp_path):
-    """O clipe não pode morrer por um limite que se resolve sozinho."""
+    """O clipe nêo pode morrer por um limite que se resolve sozinho."""
     from providers import agnes
     from providers.base import ProviderError
     dormidas, tentativas = [], {"n": 0}
@@ -367,7 +367,7 @@ def test_cota_dorme_e_retoma_em_vez_de_derrubar(monkeypatch, tmp_path):
 
 
 def test_troca_de_conta_antes_de_dormir(monkeypatch, tmp_path):
-    """A cota é diária e POR CONTA: a reserva tem o dia inteiro, então trocar
+    """A cota é diária e POR CONTA: a reserva tem o dia inteiro, entêo trocar
     devolve o render na hora. Dormir é o último recurso."""
     from providers import agnes
     from providers.base import ProviderError
@@ -391,7 +391,7 @@ def test_troca_de_conta_antes_de_dormir(monkeypatch, tmp_path):
     except Exception:
         pass
     assert ag._conta == 1                     # virou para a reserva
-    assert dormidas == []                     # e NÃO dormiu
+    assert dormidas == []                     # e NêO dormiu
     assert "AGNES_API_KEY_2" in ag._headers()["Authorization"]
 
 

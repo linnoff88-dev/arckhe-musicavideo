@@ -71,7 +71,7 @@ def test_persistencia_atomica_e_interrompido(outdir):
 
 
 def test_gerando_de_corrida_viva_nao_vira_erro(outdir):
-    """Enquanto o processo que gera está vivo, leitura não pode dizer 'interrompido'."""
+    """Enquanto o processo que gera está vivo, leitura nêo pode dizer 'interrompido'."""
     from src.estado import marcar_gerando, desmarcar_gerando
     w = outdir / "s2"
     w.mkdir()
@@ -92,5 +92,5 @@ def test_lock_de_processo_morto_e_ignorado(outdir):
     transicao(e, "capa", "ok")
     transicao(e, "capa", "faz")
     salvar_estado(w, e)
-    (w / ".gerando-capa.pid").write_text("999999")   # pid que não existe
+    (w / ".gerando-capa.pid").write_text("999999")   # pid que nêo existe
     assert carregar_estado(w)["partes"]["capa"]["estado"] == "erro"
