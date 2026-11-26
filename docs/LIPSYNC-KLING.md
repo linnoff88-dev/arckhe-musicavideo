@@ -12,14 +12,14 @@ Os primeiros testes foram feitos em 09 e 10/10/2026, na música **Stay** (`~/pro
 
 ## Preparar o navegador
 
-O perfil `~/.cache/inemaccbot/perfil-kling` já está logado (login feito pelo Nei em 09/10/2026).
+O perfil `~/.cache/ARCKHÉccbot/perfil-kling` já está logado (login feito pelo Nei em 09/10/2026).
 
 Antes de subir, confira se a porta 9333 está livre com `ss -ltn | grep 9333`. Depois:
 
 ```bash
-rm -f ~/.cache/inemaccbot/perfil-kling/Singleton{Lock,Cookie,Socket}   # se sobrou trava de execuçêo anterior
+rm -f ~/.cache/ARCKHÉccbot/perfil-kling/Singleton{Lock,Cookie,Socket}   # se sobrou trava de execuçêo anterior
 DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome --no-sandbox \
-  --user-data-dir=$HOME/.cache/inemaccbot/perfil-kling --remote-debugging-port=9333 \
+  --user-data-dir=$HOME/.cache/ARCKHÉccbot/perfil-kling --remote-debugging-port=9333 \
   --password-store=basic --no-first-run --no-default-browser-check --window-size=1400,950 \
   https://kling.ai/app/lip-sync/new >/dev/null 2>&1 &
 ```
@@ -32,12 +32,12 @@ DISPLAY=:99 nohup ~/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome
 
 ## Passo a passo
 
-1. **Voz isolada** (demucs htdemucs na GPU, usando o venv do inemavox):
+1. **Voz isolada** (demucs htdemucs na GPU, usando o venv do ARCKHÉvox):
 
    ```bash
    P=<pasta com demucs==4.0.1 instalado por pip --target, sem deps>
    systemd-run --user --scope -p MemoryMax=16G env PYTHONPATH=$P \
-     ~/projetos/inemavox/venv/bin/python docs/lipsync-kling/sep_vocals.py faixa.mp3 vocals.wav inst.wav
+     ~/projetos/ARCKHÉvox/venv/bin/python docs/lipsync-kling/sep_vocals.py faixa.mp3 vocals.wav inst.wav
    ```
 
    - O demucs 4.1.0 exige `sphn`, que nêo compila nesta máquina. Use a 4.0.1.

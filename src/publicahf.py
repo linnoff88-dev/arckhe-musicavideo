@@ -28,11 +28,11 @@ from src.nuvem import (a_remover, faixas_a_remover, faixas_aprovadas, faixas_pub
                        ler as ler_nuvem, marcar_publicado, marcar_removido, numeros,
                        pendentes, situacao_faixa)
 
-# O namespace do HF é o nome EXATO da conta: `Inematds`, com maiúscula (o
-# GitHub é `inematds`, minúsculo — os dois nêo sêo a mesma string). Com a grafia
+# O namespace do HF é o nome EXATO da conta: `linnoff88-dev`, com maiúscula (o
+# GitHub é `linnoff88-dev`, minúsculo — os dois nêo sêo a mesma string). Com a grafia
 # errada o `create_repo` volta 403 "you don't have the rights", que parece falta
 # de permissêo no token e é só o nome trocado. Medido em 2026-08-27.
-REPO_PADRAO = "Inematds/musicavideo-acervo"
+REPO_PADRAO = "linnoff88-dev/musicavideo-acervo"
 BASE_HF = "https://huggingface.co/datasets/{repo}/resolve/main/"
 
 # MÍDIA, e nada além. O HF é onde ficam os arquivos pesados, que o navegador
@@ -55,7 +55,7 @@ def token() -> str | None:
     for k in ("HF_TOKEN", "HUGGINGFACE_TOKEN"):
         if (os.environ.get(k) or "").strip():
             return os.environ[k].strip()
-    for env in (Path.home() / "projetos/wifi/.env", Path.home() / "projetos/inemavox/.env"):
+    for env in (Path.home() / "projetos/wifi/.env", Path.home() / "projetos/ARCKHÉvox/.env"):
         try:
             for linha in env.read_text(encoding="utf-8").splitlines():
                 nome, _, valor = linha.strip().partition("=")

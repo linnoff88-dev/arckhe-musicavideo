@@ -14,7 +14,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-# O NÚMERO É O DO BOT. `MVD#122` já existe: é assim que o inemaccbot numera os
+# O NÚMERO É O DO BOT. `MVD#122` já existe: é assim que o ARCKHÉccbot numera os
 # fluxos, é o que aparece no Telegram, no `/aprovar MVD#N` e nas linhas de
 # FALHAS deste repo. Criar uma segunda numeraçêo aqui produzia dois "MVD 25"
 # falando de produções diferentes — que é o oposto do que um identificador
@@ -22,7 +22,7 @@ from pathlib import Path
 # inventa número (na mesma sequência, acima do topo do bot) para o que nasceu
 # fora dele.
 FORMATO = "MVD#%d"
-BANCO_BOT = "projetos/inemaccbot/inemaccbot.db"
+BANCO_BOT = "projetos/ARCKHÉccbot/ARCKHÉccbot.db"
 
 
 def formatar(n: int) -> str:

@@ -12,7 +12,7 @@
 
 ## Decisões pós-spec (vencem o spec onde conflitarem)
 
-1. **Agnes é o motor DEFAULT de capa E clipe** (`agnes:agnes-image-2.1-flash` e `agnes:agnes-video-v2.0`) — custo US$ 0, sem crédito, roda em qualquer VPS. Todo exemplo de `plano.json`/`index.jsonl` deste plano usa esses defaults (os exemplos do spec §8.1/§8.5 com inemaimg/kling estêo superados como default; os provedores continuam registrados como alternativas).
+1. **Agnes é o motor DEFAULT de capa E clipe** (`agnes:agnes-image-2.1-flash` e `agnes:agnes-video-v2.0`) — custo US$ 0, sem crédito, roda em qualquer VPS. Todo exemplo de `plano.json`/`index.jsonl` deste plano usa esses defaults (os exemplos do spec §8.1/§8.5 com ARCKHÉimg/kling estêo superados como default; os provedores continuam registrados como alternativas).
 2. **Música: `kie:suno-v4.5`** — único provedor pago exercitado nesta rodada.
 3. **`kling`, `fal`: adapters implementados e registrados, mas NêO testados contra API real** — testes só de contrato/mock (HTTP inteiramente monkeypatchado, zero rede).
 4. **Telegram: implementado, desligado por default** — só envia com `--telegram`.
@@ -28,7 +28,7 @@
 - **Nada de UI web, nada de lote, nada de pós-ediçêo de vídeo** além do concat simples via ffmpeg.
 - **Todo JSON tem `schema_version: "1"`; campo desconhecido = erro de validaçêo.**
 - **Escrita de `estado.json`/`index.jsonl` sempre atômica** (tmp + `os.replace`).
-- **Commits neste repo com author E committer `inematds <inematds@gmail.com>`** (config local do repo, Task 1).
+- **Commits neste repo com author E committer `linnoff88-dev <linnoff88-dev@gmail.com>`** (config local do repo, Task 1).
 - **Testes com `pytest`, rodados como `python3 -m pytest tests/ -x -q` da raiz do repo.** Testes nunca chamam API real (exceto a Task 18, o e2e autorizado).
 - Custo estimado impresso ANTES de qualquer chamada de API em todo `faz` (confirmaçêo interativa; `--sim` pula).
 
@@ -40,7 +40,7 @@ musicavideo/
 ├── SKILL.md                    # interface pro bot/skill (comandos, exemplos, saída)
 ├── .env.example                # documenta KIE_API_KEY, AGNES_API_KEY, FAL_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (sem valores)
 ├── README.md                   # visêo geral + quickstart
-├── guia/index.html             # landing+guia GitHub Pages (INEMA dark âmbar)
+├── guia/index.html             # landing+guia GitHub Pages (ARCKHÉ dark âmbar)
 ├── src/
 │   ├── main.py                 # argparse + dispatch dos subcomandos; exit codes 0/1/2/3
 │   ├── esquemas.py             # validaçêo fechada de plano.json/estado.json + validaçêo EN dos prompts
@@ -56,7 +56,7 @@ musicavideo/
 │   ├── base.py                 # Provider, Resultado, ProviderError, ler_env_chave, http_json (urllib+retry)
 │   ├── kie.py + kie.models.json           # música Suno via api.kie.ai (POST /generate, poll record-info)
 │   ├── agnes.py + agnes.models.json       # capa (images/generations) E clipe (POST /videos, keyframes) — DEFAULT
-│   ├── inemaimg.py + inemaimg.models.json # capa alternativa (flux2-klein local, localhost:8000)
+│   ├── ARCKHÉimg.py + ARCKHÉimg.models.json # capa alternativa (flux2-klein local, localhost:8000)
 │   ├── kling.py + kling.models.json       # clipe alternativo via kie /jobs/createTask (mock-only nesta rodada)
 │   └── fal.py + fal.models.json           # clipe alternativo via queue.fal.run (mock-only nesta rodada)
 ├── data/
@@ -68,7 +68,7 @@ musicavideo/
 │   ├── fixtures/estilos.json   # mini-estilos p/ testes do planner (o real vem na Task 15)
 │   ├── test_esquemas.py  test_estado.py  test_indexer.py
 │   ├── test_planner.py   test_registry.py  test_custo.py
-│   ├── test_kie.py  test_agnes.py  test_inemaimg.py  test_kling_fal.py
+│   ├── test_kie.py  test_agnes.py  test_ARCKHÉimg.py  test_kling_fal.py
 │   ├── test_executor.py  test_entrega.py  test_main.py
 └── docs/superpowers/{specs,plans}/...
 ```
@@ -84,8 +84,8 @@ musicavideo/
   ```bash
   cd /home/nmaldaner/projetos/musicavideo
   git init
-  git config user.name "inematds"
-  git config user.email "inematds@gmail.com"
+  git config user.name "linnoff88-dev"
+  git config user.email "linnoff88-dev@gmail.com"
   printf '__pycache__/\n*.pyc\n.pytest_cache/\n' > .gitignore
   ```
 - [x] **Step 2: Escrever o teste que falha** — `tests/conftest.py` e `tests/test_main.py`:
@@ -206,7 +206,7 @@ musicavideo/
           "params": {"tamanho": "1024x1024"},
           "template": "retrato-centralizado",
           "conceito": "Mulher de perfil em contraluz âmbar, punho fechado",
-          "prompt_imagem": "album cover, three-quarter portrait of a determined woman in amber backlight, closed fist, cinematic, space for bold title, 1:1",
+          "prompt_imagem": "album cover, three-quarter portrait of a determined woman in amber backlight, closed fist, cARCKHÉtic, space for bold title, 1:1",
           "prompt_negativo": "text, watermark, logo, front-facing symmetric pose",
           "paleta": ["#E8A13C", "#1A1A2E"]
         },
@@ -218,10 +218,10 @@ musicavideo/
           "decupagem": [
             {"n": 1, "secao": "intro", "duracao_s": 5, "camera": "dolly-in lento",
              "descricao": "oficina escura ao amanhecer, ferramentas na bancada",
-             "prompt": "slow dolly-in, dark workshop at dawn, tools on a bench, warm amber light, cinematic, 5s"},
+             "prompt": "slow dolly-in, dark workshop at dawn, tools on a bench, warm amber light, cARCKHÉtic, 5s"},
             {"n": 2, "secao": "refrêo", "duracao_s": 5, "camera": "orbit",
              "descricao": "mulher ergue a cabeça sob luz forte",
-             "prompt": "slow orbit around a woman raising her head under strong stage light, amber and teal, cinematic, 5s"}
+             "prompt": "slow orbit around a woman raising her head under strong stage light, amber and teal, cARCKHÉtic, 5s"}
           ]
         }
       }
@@ -749,8 +749,8 @@ musicavideo/
                 "duracao_shot_s": {"default": 5, "max": 18}}}]}
   ```
   ```json
-  // providers/inemaimg.models.json
-  {"provider": "inemaimg", "env_keys": [], "modelos": [
+  // providers/ARCKHÉimg.models.json
+  {"provider": "ARCKHÉimg", "env_keys": [], "modelos": [
     {"id": "flux2-klein", "capacidade": "imagem",
      "custo": {"base_usd": 0.0, "por": "geracao"},
      "params": {"tamanho": {"default": "1024x1024"}}}]}
@@ -783,7 +783,7 @@ musicavideo/
   def test_registry_tem_os_5_provedores_e_defaults():
       reg = carregar_registry()
       for motor in ("kie:suno-v4.5", "agnes:agnes-image-2.1-flash", "agnes:agnes-video-v2.0",
-                    "inemaimg:flux2-klein", "kling:kling-2.5", "fal:kling-video-v2.5-turbo-pro"):
+                    "ARCKHÉimg:flux2-klein", "kling:kling-2.5", "fal:kling-video-v2.5-turbo-pro"):
           assert motor in reg, motor
 
   def test_resolver_motor_inexistente_erra_legivel():
@@ -930,7 +930,7 @@ musicavideo/
       return [f"param desconhecido '{k}' pro modelo {modelo['id']}"
               for k in params if k not in declarados]
   ```
-  Para o registry importar sem os adapters prontos, criar nesta task **stubs mínimos** `providers/kie.py`, `providers/agnes.py`, `providers/inemaimg.py`, `providers/kling.py`, `providers/fal.py`, todos com o mesmo esqueleto (as Tasks 9-12 substituem `gerar`):
+  Para o registry importar sem os adapters prontos, criar nesta task **stubs mínimos** `providers/kie.py`, `providers/agnes.py`, `providers/ARCKHÉimg.py`, `providers/kling.py`, `providers/fal.py`, todos com o mesmo esqueleto (as Tasks 9-12 substituem `gerar`):
   ```python
   # providers/kie.py (stub desta task; mesmo shape nos outros 4, mudando nome/env_keys)
   from pathlib import Path
@@ -954,7 +954,7 @@ musicavideo/
 
   def criar(decl): return Kie(decl)
   ```
-  (`inemaimg` difere: `disponivel()` faz `GET http://localhost:8000/health` com timeout 3s via `http_json`; sem servidor → `(False, "inemaimg: indisponível — servidor local nêo responde em localhost:8000")`.)
+  (`ARCKHÉimg` difere: `disponivel()` faz `GET http://localhost:8000/health` com timeout 3s via `http_json`; sem servidor → `(False, "ARCKHÉimg: indisponível — servidor local nêo responde em localhost:8000")`.)
 - [x] **Step 5: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
 - [x] **Step 6: Commit:** `git add -A && git commit -m "providers: contrato base + registry declarativo + 5 provedores registrados (indisponível-com-motivo)"`
 
@@ -1551,10 +1551,10 @@ musicavideo/
 
 ---
 
-### Task 10: Capa — `providers/agnes.py` (imagem) + `providers/inemaimg.py`
+### Task 10: Capa — `providers/agnes.py` (imagem) + `providers/ARCKHÉimg.py`
 
-**Files:** Modify `providers/agnes.py`, `providers/inemaimg.py`; Create `tests/test_agnes.py`, `tests/test_inemaimg.py`
-**Interfaces:** Consumes: base.py (T6), executor `_params_de` capa (T9: `{"tamanho", "prompt", "prompt_negativo"}`). Produces: `Agnes.gerar("agnes-image-2.1-flash", params, workdir) -> Resultado(arquivo=workdir/"capa.png", custo_real=0.0, meta)`; `Inemaimg.gerar("flux2-klein", ...) -> Resultado` idem. Fatos medidos do Agnes imagem: endpoint `POST https://apihub.agnes-ai.com/v1/images/generations`, corpo `{"model", "prompt", "size": "1024x1024"}` (size SEMPRE em pixels), prompt EN obrigatório, ~34% de 503 (o retry do `http_json` já cobre), URL de saída temporária (baixar na hora).
+**Files:** Modify `providers/agnes.py`, `providers/ARCKHÉimg.py`; Create `tests/test_agnes.py`, `tests/test_ARCKHÉimg.py`
+**Interfaces:** Consumes: base.py (T6), executor `_params_de` capa (T9: `{"tamanho", "prompt", "prompt_negativo"}`). Produces: `Agnes.gerar("agnes-image-2.1-flash", params, workdir) -> Resultado(arquivo=workdir/"capa.png", custo_real=0.0, meta)`; `ARCKHÉimg.gerar("flux2-klein", ...) -> Resultado` idem. Fatos medidos do Agnes imagem: endpoint `POST https://apihub.agnes-ai.com/v1/images/generations`, corpo `{"model", "prompt", "size": "1024x1024"}` (size SEMPRE em pixels), prompt EN obrigatório, ~34% de 503 (o retry do `http_json` já cobre), URL de saída temporária (baixar na hora).
 
 - [x] **Step 1: Escrever o teste que falha:**
   ```python
@@ -1587,12 +1587,12 @@ musicavideo/
       assert prov.estimar_custo("agnes-video-v2.0", {"duracao_shot_s": 10}) == 0.0
   ```
   ```python
-  # tests/test_inemaimg.py
+  # tests/test_ARCKHÉimg.py
   import json
   from pathlib import Path
-  import providers.inemaimg as im
+  import providers.ARCKHÉimg as im
 
-  DECL = json.loads((Path(__file__).resolve().parents[1] / "providers/inemaimg.models.json").read_text())
+  DECL = json.loads((Path(__file__).resolve().parents[1] / "providers/ARCKHÉimg.models.json").read_text())
 
   def test_disponivel_sem_servidor_da_motivo(monkeypatch):
       from providers.base import ProviderError
@@ -1610,7 +1610,7 @@ musicavideo/
           {"tamanho": "1024x1024", "prompt": "album cover", "prompt_negativo": ""}, tmp_path)
       assert (tmp_path / "capa.png").read_bytes() == b"png-bytes"
   ```
-- [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_agnes.py tests/test_inemaimg.py -x -q`
+- [x] **Step 2: Rodar e ver falhar:** `python3 -m pytest tests/test_agnes.py tests/test_ARCKHÉimg.py -x -q`
 - [x] **Step 3: Implementaçêo mínima:**
   ```python
   # providers/agnes.py — gerar() de imagem (o de vídeo vem na Task 11)
@@ -1638,9 +1638,9 @@ musicavideo/
       alvo = baixar(dados[0]["url"], workdir / "capa.png")    # URL temporária: baixar já
       return Resultado(alvo, 0.0, {"size": corpo["size"]})
   ```
-  `providers/inemaimg.py`: `disponivel()` = `http_json("http://localhost:8000/health", timeout=3, tentativas=1)` em try/except → `(False, "inemaimg: indisponível — servidor local nêo responde em localhost:8000")`; `gerar` = `POST http://localhost:8000/generate` com `{"prompt", "negative_prompt", "width", "height"}` (split do `tamanho`), decodifica o campo base64 da resposta pra `capa.png`, custo 0.
+  `providers/ARCKHÉimg.py`: `disponivel()` = `http_json("http://localhost:8000/health", timeout=3, tentativas=1)` em try/except → `(False, "ARCKHÉimg: indisponível — servidor local nêo responde em localhost:8000")`; `gerar` = `POST http://localhost:8000/generate` com `{"prompt", "negative_prompt", "width", "height"}` (split do `tamanho`), decodifica o campo base64 da resposta pra `capa.png`, custo 0.
 - [x] **Step 4: Rodar e ver passar:** `python3 -m pytest tests/ -x -q`
-- [x] **Step 5: Commit:** `git add -A && git commit -m "capa: agnes imagem (default, size em pixels, EN) + inemaimg local como alternativa"`
+- [x] **Step 5: Commit:** `git add -A && git commit -m "capa: agnes imagem (default, size em pixels, EN) + ARCKHÉimg local como alternativa"`
 
 ---
 
@@ -2147,29 +2147,29 @@ musicavideo/
 ### Task 16: Guia GitHub Pages (`guia/index.html`)
 
 **Files:** Create `guia/index.html` (+ `guia/assets/` se a skill gerar)
-**Interfaces:** Consumes: README/SKILL.md como fonte de conteúdo. Produces: página única landing+guia, self-contained, padrêo INEMA dark âmbar, como `~/projetos/analisevideo/guia/index.html`.
+**Interfaces:** Consumes: README/SKILL.md como fonte de conteúdo. Produces: página única landing+guia, self-contained, padrêo ARCKHÉ dark âmbar, como `~/projetos/analisevideo/guia/index.html`.
 
 - [x] **Step 1:** Invocar a skill `projetos-landing-guia` para o projeto `musicavideo` (ela gera o `guia/index.html` no padrêo; conteúdo: o que é, fases plano→ok→faz, comandos, custo/portões, provedores com Agnes grátis como default, exemplos).
 - [x] **Step 2: Verificar:** `python3 -c "html=open('guia/index.html').read(); assert 'musicavideo' in html and len(html) > 5000"` e abrir localmente (`xdg-open guia/index.html`) conferindo dark âmbar + seções de comandos.
-- [x] **Step 3: Commit:** `git add guia && git commit -m "guia: landing+guia GitHub Pages (INEMA dark âmbar)"`
+- [x] **Step 3: Commit:** `git add guia && git commit -m "guia: landing+guia GitHub Pages (ARCKHÉ dark âmbar)"`
 
 ---
 
-### Task 17: Repo remoto + push (conta inematds)
+### Task 17: Repo remoto + push (conta linnoff88-dev)
 
 **Files:** — (operaçêo git/gh)
-**Interfaces:** Consumes: repo local com todos os commits. Produces: `github.com/inematds/musicavideo` com branch main publicada; GitHub Pages da raiz (guia acessível em `https://inematds.github.io/musicavideo/guia/`).
+**Interfaces:** Consumes: repo local com todos os commits. Produces: `github.com/linnoff88-dev/musicavideo` com branch main publicada; GitHub Pages da raiz (guia acessível em `https://linnoff88-dev.github.io/arckhe-/guia/`).
 
-- [x] **Step 1: Conferir autoria:** `git config user.email` deve ser `inematds@gmail.com`; `git log --format='%an %ae %cn %ce' | sort -u` só pode mostrar inematds.
+- [x] **Step 1: Conferir autoria:** `git config user.email` deve ser `linnoff88-dev@gmail.com`; `git log --format='%an %ae %cn %ce' | sort -u` só pode mostrar linnoff88-dev.
 - [x] **Step 2: Criar remoto e push:**
   ```bash
   cd /home/nmaldaner/projetos/musicavideo
-  gh repo create inematds/musicavideo --public --source=. --remote=origin
+  gh repo create linnoff88-dev/musicavideo --public --source=. --remote=origin
   git push -u origin main
   ```
   (Se o push HTTPS falhar por escopo workflow — nêo é o caso, nêo há `.github/workflows/` — o contorno padrêo é push via SSH; NUNCA `gh auth refresh -s workflow`.)
-- [x] **Step 3: Habilitar Pages (branch main, raiz):** `gh api -X POST repos/inematds/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/' || gh api -X PUT repos/inematds/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/'`
-- [x] **Step 4: Verificar:** `git ls-remote origin main` responde; após alguns minutos `curl -sI https://inematds.github.io/musicavideo/guia/ | head -1` retorna 200 (se demorar, registrar e seguir — Pages propaga sozinho).
+- [x] **Step 3: Habilitar Pages (branch main, raiz):** `gh api -X POST repos/linnoff88-dev/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/' || gh api -X PUT repos/linnoff88-dev/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/'`
+- [x] **Step 4: Verificar:** `git ls-remote origin main` responde; após alguns minutos `curl -sI https://linnoff88-dev.github.io/arckhe-/guia/ | head -1` retorna 200 (se demorar, registrar e seguir — Pages propaga sozinho).
 
 ---
 
@@ -2210,4 +2210,4 @@ musicavideo/
 
 - **Cobertura do spec:** §2 forma/layout → T1, T14, T16; §3 fases → T7 (1), T9 (2), T13 (3), T14 (0); §4 entrada/letra → T7-T8; §5 comandos+exit codes+`--motor`+`--forca` → T1, T4, T7-T9, T13; §6 máquina+interrompido+`--refaz` → T3, T8; §7 providers/indisponível-com-motivo → T6, T9-T12; §8 esquemas → T2, T4, T5, T15; §9 Fable planeja (com autocrítica no prompt e retry de validaçêo) / executor nêo recria criativo → T7, T9; §10 erros/custo/teto/timeout 15min/chaves → T6, T9, T11, T13; §11 critérios → T18; §13 fatias → ordem das tasks (estilos.json movido pro fim por decisêo explícita do usuário, com fixture na T5 pra nêo travar o planner).
 - **Placeholders:** nenhum TBD/TODO; todo teste tem código; kling/fal têm contrato completo e a restriçêo "mock-only" é decisêo do usuário, nêo pendência.
-- **Consistência de assinaturas:** `Resultado(arquivo, custo_real, meta)` (T6) é o que kie/agnes/inemaimg/kling/fal retornam (T9-T12) e o executor consome (T9); `transicao(estado, parte, evento, **kw)` (T3) usada em T8/T9/T13; `gerar_plano(solicitacao, slug, opts, outdir, chamar_llm)` (T7) usada em T8/T13/T18; `estimar_partes(plano, reg, partes)` (T9) usada em T9/T13; `concat_ffmpeg(shots, alvo)` (T11) reusada em T12.
+- **Consistência de assinaturas:** `Resultado(arquivo, custo_real, meta)` (T6) é o que kie/agnes/ARCKHÉimg/kling/fal retornam (T9-T12) e o executor consome (T9); `transicao(estado, parte, evento, **kw)` (T3) usada em T8/T9/T13; `gerar_plano(solicitacao, slug, opts, outdir, chamar_llm)` (T7) usada em T8/T13/T18; `estimar_partes(plano, reg, partes)` (T9) usada em T9/T13; `concat_ffmpeg(shots, alvo)` (T11) reusada em T12.

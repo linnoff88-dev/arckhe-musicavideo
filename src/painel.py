@@ -21,7 +21,7 @@ from src.versao import NOME, VERSAO
 
 
 def raiz_output() -> Path:
-    return Path(os.environ.get("INEMA_OUTPUT",
+    return Path(os.environ.get("ARCKHÉ_OUTPUT",
                 str(Path.home() / "projetos/output")))
 
 

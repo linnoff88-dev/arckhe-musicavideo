@@ -15,7 +15,7 @@
 # inteiro. Numa rede que não seja sua, tire o `--lan`.
 
 [Unit]
-Description=INEMA MUSICAVIDEO V1 - painel de trabalho (local/LAN)
+Description=ARCKHÉ MUSICAVIDEO V1 - painel de trabalho (local/LAN)
 After=network-online.target
 Wants=network-online.target
 

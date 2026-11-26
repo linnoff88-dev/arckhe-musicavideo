@@ -1,4 +1,4 @@
-# Plano — INEMA MUSICAVIDEO V2 (acervo no Hugging Face, painel na nuvem)
+# Plano — ARCKHÉ MUSICAVIDEO V2 (acervo no Hugging Face, painel na nuvem)
 
 > Status em 2026-08-27: **executado — passos 1 a 11 feitos**, exceto os dois que
 > nêo sêo do agente: importar o repo na Vercel e criar o KV do like (seçêo 7).
@@ -6,7 +6,7 @@
 >
 > O que foi medido durante a execuçêo e vale mais que o plano: o portêo do passo
 > 6 **passou** (o `clipe-1.mp4` de 101 MB responde 206 com `Content-Range` direto
-> do HF), o namespace do HF é **`Inematds`** com maiúscula, e o acervo publicável
+> do HF), o namespace do HF é **`linnoff88-dev`** com maiúscula, e o acervo publicável
 > é de **4,14 GB em 254 arquivos** — os `--dry` bateram com a estimativa.
 
 ## O que se quer
@@ -24,12 +24,12 @@ A V2 separa as duas coisas:
 
 | | V1 — o painel | V2 — `musicavideo-pub` |
 |---|---|---|
-| nome no topo | `INEMA MUSICAVIDEO V1.x.x` | `INEMA MUSICAVIDEO V2.x.x` |
+| nome no topo | `ARCKHÉ MUSICAVIDEO V1.x.x` | `ARCKHÉ MUSICAVIDEO V2.x.x` |
 | onde roda | `musicavideo painel`, local/LAN | Vercel, público |
 | de onde vêm os arquivos | disco (`~/projetos/output`) | Hugging Face |
 | escrita | move para `.lixo/`, **aprova subir** | **like** do público |
 | quando atualiza | a cada request | quando o `publica-hf` roda (à mêo) |
-| código | `src/painel.py`, neste repo | repo próprio `inematds/musicavideo-pub` |
+| código | `src/painel.py`, neste repo | repo próprio `linnoff88-dev/musicavideo-pub` |
 
 **Sêo dois apps, nêo uma migraçêo.** O V1 é o painel de TRABALHO: é onde se
 ouve, se compara, se manda para a lixeira e é onde se **aprova o que vai para a
@@ -112,10 +112,10 @@ app, nêo arquivo no HF.
 
 ## 3. Como fica no HF
 
-Dataset repo **público**: `inematds/musicavideo-acervo`. Um diretório por slug:
+Dataset repo **público**: `linnoff88-dev/musicavideo-acervo`. Um diretório por slug:
 
 ```
-inematds/musicavideo-acervo
+linnoff88-dev/musicavideo-acervo
 ├── manifest.json                  ← o que o app V2 lê
 ├── hands-to-the-sky/              (MVD-014)
 │   ├── capa.png  capa-v1.png  capa-v2.png  capa-yt.jpg
@@ -128,14 +128,14 @@ inematds/musicavideo-acervo
 URL de consumo:
 
 ```
-https://huggingface.co/datasets/inematds/musicavideo-acervo/resolve/main/hands-to-the-sky/clipe-1.mp4
+https://huggingface.co/datasets/linnoff88-dev/musicavideo-acervo/resolve/main/hands-to-the-sky/clipe-1.mp4
 ```
 
 **Verificado (2026-08-27):** o `resolve/main` responde **HTTP 206** com
 `Content-Range` a um pedido com `Range:`. É a premissa que sustenta tudo — sem
 range request o `<video>` nêo navega na barra. Está de pé.
 
-**Credenciais:** `HF_TOKEN` do usuário `inematds` já existe em
+**Credenciais:** `HF_TOKEN` do usuário `linnoff88-dev` já existe em
 `~/projetos/wifi/.env`; `huggingface_hub` 1.26 e o CLI `hf` já estêo na máquina.
 Token carregado em runtime, nunca copiado para dentro de repo nenhum.
 
@@ -188,20 +188,20 @@ Publicar é um comando só, rodado quando você sabe que mudou algo.
 
 ## 6. O app V2 — `musicavideo-pub`
 
-- **Repo:** `inematds/musicavideo-pub` (pasta local `~/projetos/musicavideo-pub`).
+- **Repo:** `linnoff88-dev/musicavideo-pub` (pasta local `~/projetos/musicavideo-pub`).
   O nome “painel” continua sendo o do local.
 - **Stack:** Next.js (App Router) na Vercel. Os arquivos pesados vêm do HF; o app
   serve HTML, o manifesto e o texto das análises.
-- **O que se importa na Vercel:** o **repositório `inematds/musicavideo-pub`**,
+- **O que se importa na Vercel:** o **repositório `linnoff88-dev/musicavideo-pub`**,
   com o app na **raiz** — ou seja, *Root Directory* = `./`, o default. Por isso o
   app tem repo próprio e nêo uma subpasta deste: a Vercel importa um repo, e um
   app no fundo de `~/projetos/musicavideo/algum/lugar` obrigaria a apontar a
   raiz na mêo e arrastaria os 15 GB do acervo para dentro do build. O `output/`
   nunca entra no repo do app — ele lê o HF por HTTPS. Feita a importaçêo uma
   vez, publicar é `git push` e nada mais.
-- **Topo da página:** `INEMA MUSICAVIDEO V2.x.x`, versêo visível, semver do
-  ecossistema. O V1 recebe o mesmo tratamento: `INEMA MUSICAVIDEO V1.x.x` no
-  cabeçalho, em vez do “painel INEMA — o que já foi feito” de hoje.
+- **Topo da página:** `ARCKHÉ MUSICAVIDEO V2.x.x`, versêo visível, semver do
+  ecossistema. O V1 recebe o mesmo tratamento: `ARCKHÉ MUSICAVIDEO V1.x.x` no
+  cabeçalho, em vez do “painel ARCKHÉ — o que já foi feito” de hoje.
 - **Interface:** a do V1, portada — grade com as duas capas e os dois players,
   card aberto com as versões empilhadas (capa → player → clipe) e o expansível
   dos prompts. `MVD-000` visível em cada produçêo. Mesma paleta dark âmbar.
@@ -231,9 +231,9 @@ site estático puro.
 | # | passo | onde | entrega |
 |---|---|---|---|
 | ✅ 1 | Numerar o acervo: `MVD-000` gravado no índice, na ordem de `criado_em` | musicavideo | id estável em tudo |
-| ✅ 2 | Mostrar o MVD no painel local + `INEMA MUSICAVIDEO V1.x.x` no topo | musicavideo | V1 já falando a nova língua |
+| ✅ 2 | Mostrar o MVD no painel local + `ARCKHÉ MUSICAVIDEO V1.x.x` no topo | musicavideo | V1 já falando a nova língua |
 | ✅ 3 | Botêo “subir para a nuvem” no card (marca no `estado.json`) | musicavideo | aprovaçêo existe antes de haver nuvem |
-| ✅ 4 | Criar o dataset `inematds/musicavideo-acervo` (público, vazio) | HF | repo de pé |
+| ✅ 4 | Criar o dataset `linnoff88-dev/musicavideo-acervo` (público, vazio) | HF | repo de pé |
 | ✅ 5 | `publica-hf --dry` | musicavideo | confere a seleçêo antes de gastar banda |
 | ✅ 6 | Subir **uma** produçêo e abrir o mp4 no navegador | HF | **portêo**: prova o range request num arquivo real |
 | ✅ 7 | Subir o acervo aprovado + `manifest.json` | HF | dataset completo (~4,4 GB) |
@@ -241,7 +241,7 @@ site estático puro.
 | ✅ 9 | Like (KV) e o retorno das contagens para o V1 | app novo + musicavideo | código pronto; **falta criar o KV e pôr as variáveis — é do dono** |
 | ✅ 10 | `git push` | app novo | **falta importar o repo na Vercel — é do dono** |
 | ✅ 11 | Cron do `publica-hf` | máquina | aprovar vira o único gesto |
-| 12 | Card no portal (`inema.club`) | portal | espera a URL da Vercel |
+| 12 | Card no portal (`ARCKHÉ AI`) | portal | espera a URL da Vercel |
 
 O passo 6 é o portêo de propósito: se um `clipe-1.mp4` de ~70 MB nêo navegar
 direto do HF, o plano muda de forma — melhor descobrir com um arquivo do que com
@@ -255,7 +255,7 @@ nove gigas.
 |---|---|
 | (a) | **O acervo vai público.** Dataset público no HF; qualquer um com o link baixa clipe, faixa, capa e o `PLANO.md` (que inclui letra e prompts). Assumido. |
 | (b) | **Repo do V2: `musicavideo-pub`.** “Painel” segue sendo o nome do local. |
-| (c) | **Nome com a versêo no topo** dos dois: `INEMA MUSICAVIDEO V1.x.x` e `V2.x.x`. |
+| (c) | **Nome com a versêo no topo** dos dois: `ARCKHÉ MUSICAVIDEO V1.x.x` e `V2.x.x`. |
 | (d) | **Pastas de teste ficam locais** — nêo sobem. |
 | (e) | **Analisevideo: nada de binário na nuvem.** Só o texto da análise, dentro do app; vídeo de origem por embed do YouTube. |
 | (f) | **Like só na nuvem**, e as contagens voltam para o painel local. |

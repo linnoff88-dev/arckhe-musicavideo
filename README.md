@@ -15,7 +15,7 @@ Melhorias pedidas e ainda nêÂ£o feitas: [`docs/MELHORIAS.md`](docs/MELHORIA
 
 | | |
 |---|---|
-| **Guia de uso** (landing + passo a passo) | https://inematds.github.io/musicavideo/guia/ |
+| **Guia de uso** (landing + passo a passo) | https://linnoff88-dev.github.io/arckhe-/guia/ |
 | **As fases, passo a passo** | [docs/FASES.md](docs/FASES.md) |
 | **Refazer: mudar o que jêÂ¡ foi feito** (todos os comandos e flags) | [docs/REFAZER.md](docs/REFAZER.md) |
 | **Como funciona por dentro** | [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md) |
@@ -34,7 +34,7 @@ Aqui **o plano êÂ© o produto**: um `plano.json` de esquema fechado onde a e
 da mêÂºsica, o conceito da capa e a decupagem do clipe sêÂ£o decididos **juntos**,
 olhando dois bancos medidos de material real ê¢â¬â estilos musicais (BPM, tom,
 instrumentaêÂ§êÂ£o, voz) e referêÂªncias visuais vindas do
-[analisevideo](https://github.com/inematds/analisevideo) (paleta em hex, cêÂ¢mera,
+[analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta em hex, cêÂ¢mera,
 cortes por minuto). A execuêÂ§êÂ£o êÂ© sêÂ³ a consequêÂªncia ê¢â¬â e êÂ© plugêÂ¡vel.
 
 **Planejar êÂ© barato, executar êÂ© caro.** Toda a qualidade se decide antes do
@@ -76,7 +76,7 @@ teto opcional, e o que jêÂ¡ foi pago nunca êÂ© apagado sem vocêÂª
 ## InstalaêÂ§êÂ£o
 
 ```bash
-git clone https://github.com/inematds/musicavideo.git && cd musicavideo
+git clone https://github.com/linnoff88-dev/musicavideo.git && cd musicavideo
 sudo apt install ffmpeg          # concat, montagem e folha de contato
 # python3 stdlib apenas ê¢â¬â nenhum pip install
 ```
@@ -141,7 +141,7 @@ sendo o nome da pasta; o MVD êÂ© o nome que se diz em voz alta.
 
 **O painel** (`painel [--porta N] [--lan]`) sobe um servidor local em :5400 ê¢â¬â sêÂ³ leitura,
 sem chave nenhuma ê¢â¬â com duas abas: os pacotes do musicavideo e as anêÂ¡lises do
-[analisevideo](https://github.com/inematds/analisevideo) (paleta, look, ritmo,
+[analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta, look, ritmo,
 tags, analise.md). Busca em tudo, na hora ê¢â¬â a pêÂ¡gina êÂ© montada a cada request,
 entêÂ£o nunca fica velha. Por padrêÂ£o sêÂ³ em `127.0.0.1`; `--lan` publica na rede local (sem senha ê¢â¬â quem
 alcanêÂ§ar a porta vêÂª o acervo inteiro).
@@ -181,7 +181,7 @@ quer ver quando o resultado sai diferente do plano, e antes sêÂ³ existia de
 `plano.json`. Depois dele seguem o PACOTE.md e o PLANO.md.
 
 **Cada versêÂ£o tem a SUA capa**, nêÂ£o a mesma imagem com um selo trocado: a versêÂ£o
-1 usa o fundo da capa aprovada e, da 2 em diante, o `inemaimg` (flux2-klein,
+1 usa o fundo da capa aprovada e, da 2 em diante, o `ARCKHÉimg` (flux2-klein,
 local, custo zero) gera uma imagem prêÂ³pria com o mesmo prompt ê¢â¬â mesma direêÂ§êÂ£o de
 arte, cena nova. O têÂ­tulo NêÆO muda: êÂ© a mesma mêÂºsica, e nome diferente faria o
 acervo e a busca mentirem; quem separa as duas êÂ© o selo `VERSêÆO`. Servidor local
@@ -195,11 +195,11 @@ bash $S arte <slug> --versao 2            # sêÂ³ recompêÂµe a arte sob
 
 ### A nuvem (V2): Hugging Face + `musicavideo-pub`
 
-O painel local (`INEMA MUSICAVIDEO V1.x.x`) sêÂ³ existe onde o acervo existe. A
+O painel local (`ARCKHÉ MUSICAVIDEO V1.x.x`) sêÂ³ existe onde o acervo existe. A
 vitrine êÂ© a outra metade: os finais vêÂ£o para um dataset pêÂºblico do Hugging Face
 e o painel pêÂºblico roda na Vercel, em repo prêÂ³prio
-([musicavideo-pub](https://github.com/inematds/musicavideo-pub),
-`INEMA MUSICAVIDEO V2.x.x`). SêÂ£o dois apps ê¢â¬â ligar um nêÂ£o desliga o outro.
+([musicavideo-pub](https://github.com/linnoff88-dev/musicavideo-pub),
+`ARCKHÉ MUSICAVIDEO V2.x.x`). SêÂ£o dois apps ê¢â¬â ligar um nêÂ£o desliga o outro.
 
 ```bash
 bash $S nuvem MVD-014            # aprova a subida (o mesmo que o botêÂ£o no card)
@@ -240,7 +240,7 @@ ninguêÂ©m saberia qual painel estêÂ¡ certo.
 | parte | default | custo | alternativas |
 |---|---|---|---|
 | mêÂºsica | `kie:suno-v4.5` | ~US$ 0,08 (traz 2 faixas) | ê¢â¬â |
-| capa | `agnes:agnes-image-2.1-flash` | **US$ 0** | `inemaimg:flux2-klein` (servidor local) |
+| capa | `agnes:agnes-image-2.1-flash` | **US$ 0** | `ARCKHÉimg:flux2-klein` (servidor local) |
 | clipe | `agnes:agnes-video-2.5-flash` | **US$ 0** | `kling:kling-v2_5`, `fal:kling-v3-turbo` |
 
 Os defaults de capa e clipe sêÂ£o de custo zero de propêÂ³sito: **roda em qualquer
@@ -284,7 +284,7 @@ adaptador tratava como fatal.
 
 ---
 
-## No bot do Telegram (inemaccbot)
+## No bot do Telegram (ARCKHÉccbot)
 
 Este repo êÂ© plugado no bot como FLUXO: `/musicavideo <sua descriêÂ§êÂ£o>`. Desde
 2026-08-21 as quatro fases rodam **sem agente** ê¢â¬â o `flow.json` declara o comando

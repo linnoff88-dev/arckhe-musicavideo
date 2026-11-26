@@ -182,7 +182,7 @@ def _cmd_arte(args):
               "com `musicavideo faz <slug> capa`", file=sys.stderr)
         return 1
     titulo = livres[1] if len(livres) > 1 else plano.get("titulo", "")
-    # `--nova` gera uma IMAGEM PRÓPRIA para esta versêo (inemaimg, custo zero),
+    # `--nova` gera uma IMAGEM PRÓPRIA para esta versêo (ARCKHÉimg, custo zero),
     # em vez de reusar o fundo da capa principal. É o que tira as duas capas
     # idênticas das produções antigas, feitas antes de a versêo ganhar imagem.
     if opts.get("nova") and str(opts.get("versao", "")).isdigit():

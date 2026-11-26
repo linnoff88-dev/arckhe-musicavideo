@@ -5,4 +5,4 @@ Dois painéis vivem lado a lado — o local (aqui) e a vitrine
 saber qual dos dois é vira adivinhaçêo.
 """
 VERSAO = "2.3.3"
-NOME = "INEMA MUSICAVIDEO"
+NOME = "ARCKHÉ MUSICAVIDEO"

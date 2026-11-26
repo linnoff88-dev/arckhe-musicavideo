@@ -1,6 +1,6 @@
 // Lê o histórico do Kling (aba nova), casa cada Lip Sync pronto com o arquivo de entrada vNN.mp4 e baixa como <dir>/ks<NN>.mp4.
 // Mostra também quem ainda está na fila. Uso: node kling_baixar.mjs <dir>
-import { chromium } from '/home/nmaldaner/projetos/inemaccbot/node_modules/playwright/index.mjs';
+import { chromium } from '/home/nmaldaner/projetos/ARCKHÉccbot/node_modules/playwright/index.mjs';
 import { existsSync, writeFileSync } from 'node:fs';
 const [, , dir] = process.argv;
 const browser = await chromium.connectOverCDP('http://127.0.0.1:9333');

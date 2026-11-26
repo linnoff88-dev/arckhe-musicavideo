@@ -290,7 +290,7 @@ declarado no `flow.json`. Fora do bot, é só copiar a pasta para
 
 ## As mesmas fases, rodando pelo BOT
 
-Plugado no inemaccbot, o ciclo acima é o mesmo — o que muda é quem digita. Desde
+Plugado no ARCKHÉccbot, o ciclo acima é o mesmo — o que muda é quem digita. Desde
 2026-08-21 o `flow.json` declara o COMANDO de cada fase e o bot executa direto,
 sem agente lendo prompt (`tarefa: cli.rodar`):
 

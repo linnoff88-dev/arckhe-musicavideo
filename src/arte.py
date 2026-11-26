@@ -22,7 +22,7 @@ TIPOGRAFIA_PADRAO = {
     "fonte": FONTE_FALLBACK, "posicao": "base", "largura_alvo": 0.7,
     "alinhamento": "centro", "caixa_alta": True, "max_linhas": 2,
     "entrelinha": 1.0, "tracking": 0.02, "contraste": "sombra",
-    # `simples` = título sobre a imagem; `poster` = cartaz de cinema (tagline,
+    # `simples` = título sobre a imagem; `poster` = cartaz de cARCKHÉ (tagline,
     # título no terço inferior, filete, billing block). Ver compor_poster.
     "estilo": "simples",
 }
@@ -334,13 +334,13 @@ def compor_capa_yt(bruta: Path, titulo: str, paleta: list[str] | None,
 #   tagline          uma linha, pequena, tracking largo, na cor de acento.
 #   título           terço inferior, quase toda a largura, sombra dura.
 #   filete           risco curto separando título e créditos.
-#   billing block    linha condensada minúscula — é o que o olho lê como cinema.
+#   billing block    linha condensada minúscula — é o que o olho lê como cARCKHÉ.
 #
 # Tudo determinístico: recompor nêo custa nada, e a decisêo de posiçêo é do
 # TEMPLATE, nêo de um modelo.
 
 ACENTO_PADRAO = (214, 158, 114)
-CREDITOS_PADRAO = "MUSICAVIDEO  ·  INEMA.CLUB  ·  TRILHA ORIGINAL"
+CREDITOS_PADRAO = "MUSICAVIDEO  ·  ARCKHÉ AI  ·  TRILHA ORIGINAL"
 
 
 def _base_escura(img: Image.Image, altura=0.52, forca=0.88) -> Image.Image:
@@ -409,7 +409,7 @@ TIPOGRAFIA_POSTER = {
 def compor_poster(bruta: Path, titulo: str, destino: Path, *,
                   tagline: str = "", creditos: str = CREDITOS_PADRAO,
                   versao: int | None = None, acento=ACENTO_PADRAO) -> Path:
-    """Capa em estilo cartaz de cinema. Sempre parte da imagem CRUA."""
+    """Capa em estilo cartaz de cARCKHÉ. Sempre parte da imagem CRUA."""
     bruta, destino = Path(bruta), Path(destino)
     if not bruta.exists():
         raise ArteError(f"imagem crua nêo encontrada: {bruta}")

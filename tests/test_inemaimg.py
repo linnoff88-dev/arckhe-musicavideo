@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
-import providers.inemaimg as im
+import providers.ARCKHÉimg as im
 
-DECL = json.loads((Path(__file__).resolve().parents[1] / "providers/inemaimg.models.json").read_text())
+DECL = json.loads((Path(__file__).resolve().parents[1] / "providers/ARCKHÉimg.models.json").read_text())
 
 
 def test_disponivel_sem_servidor_da_motivo(monkeypatch):

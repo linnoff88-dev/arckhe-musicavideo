@@ -1,4 +1,4 @@
-"""inemaimg — servidor local de imagem (flux2-klein no DGX). Sem chave, custo zero."""
+"""ARCKHÉimg — servidor local de imagem (flux2-klein no DGX). Sem chave, custo zero."""
 import base64
 from pathlib import Path
 
@@ -8,8 +8,8 @@ from providers.base import (Provider, Resultado, ProviderError, http_json, grava
 BASE_URL = "http://localhost:8000"
 
 
-class Inemaimg(Provider):
-    nome = "inemaimg"
+class ARCKHÉimg(Provider):
+    nome = "ARCKHÉimg"
 
     def __init__(self, decl):
         self.decl = decl
@@ -38,12 +38,12 @@ class Inemaimg(Provider):
         resp = http_json(f"{BASE_URL}/generate", "POST", corpo, timeout=600)
         b64 = resp.get("image") or resp.get("image_base64") or ""
         if not b64:
-            raise ProviderError(f"inemaimg: resposta sem imagem base64: {str(resp)[:300]}")
-        gravar_raw(workdir, "inemaimg-capa", {"request": corpo, "response_keys": list(resp)})
+            raise ProviderError(f"ARCKHÉimg: resposta sem imagem base64: {str(resp)[:300]}")
+        gravar_raw(workdir, "ARCKHÉimg-capa", {"request": corpo, "response_keys": list(resp)})
         alvo = workdir / "capa.png"
         alvo.write_bytes(base64.b64decode(b64))
         return Resultado(alvo, 0.0, {"size": f"{largura}x{altura}"})
 
 
 def criar(decl):
-    return Inemaimg(decl)
+    return ARCKHÉimg(decl)

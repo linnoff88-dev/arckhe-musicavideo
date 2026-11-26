@@ -14,7 +14,7 @@ Mejoras solicitadas y aún pendientes: [`docs/MELHORIAS.md`](docs/MELHORIAS.md).
 
 | | |
 |---|---|
-| **Guía de uso** (landing + paso a paso) | https://inematds.github.io/musicavideo/guia/es/ |
+| **Guía de uso** (landing + paso a paso) | https://linnoff88-dev.github.io/arckhe-/guia/es/ |
 | **Las fases, paso a paso** | [docs/FASES.md](docs/FASES.md) |
 | **Rehacer: cambiar lo que ya se hizo** (todos los comandos y flags) | [docs/REFAZER.md](docs/REFAZER.md) |
 | **Cómo funciona por dentro** | [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md) |
@@ -26,7 +26,7 @@ Mejoras solicitadas y aún pendientes: [`docs/MELHORIAS.md`](docs/MELHORIAS.md).
 
 Pedirle a un agente genérico «haz una canción sobre X» da como resultado cualquier tema, una portada que no conecta con él y ningún videoclip. Los tres quedan desconectados porque nunca hubo un plan común.
 
-Aquí **el plan es el producto**: un `plano.json` de esquema cerrado donde la estructura de la música, el concepto de la portada y el desglose del videoclip se deciden **juntos**, consultando dos bancos de material real medido: estilos musicales (BPM, tono, instrumentación, voz) y referencias visuales provenientes de [analisevideo](https://github.com/inematds/analisevideo) (paleta en hex, cámara, cortes por minuto). La ejecución es solo la consecuencia, y se puede conectar con distintos motores.
+Aquí **el plan es el producto**: un `plano.json` de esquema cerrado donde la estructura de la música, el concepto de la portada y el desglose del videoclip se deciden **juntos**, consultando dos bancos de material real medido: estilos musicales (BPM, tono, instrumentación, voz) y referencias visuales provenientes de [analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta en hex, cámara, cortes por minuto). La ejecución es solo la consecuencia, y se puede conectar con distintos motores.
 
 **Planificar es barato; ejecutar es caro.** Toda la calidad se decide antes del primer centavo.
 
@@ -54,7 +54,7 @@ Aquí **el plan es el producto**: un `plano.json` de esquema cerrado donde la es
 ## Instalación
 
 ```bash
-git clone https://github.com/inematds/musicavideo.git && cd musicavideo
+git clone https://github.com/linnoff88-dev/musicavideo.git && cd musicavideo
 sudo apt install ffmpeg          # concat, montaje y hoja de contacto
 # solo python3 stdlib — no requiere pip install
 ```
@@ -113,7 +113,7 @@ bash $S publica-hf              # sube la aprobada a Hugging Face
 
 **Cada producción tiene un número: `MVD-001`, `MVD-002`, …** Se asigna una sola vez, en orden de creación, se guarda en `estado.json` y nunca se vuelve a numerar, ni siquiera cuando se borra la carpeta. Es lo que aparece en la tarjeta, lo que acepta la búsqueda y lo que entienden los comandos en lugar del slug (`arte MVD-014 --versao 2`). El slug sigue siendo el nombre de la carpeta; MVD es el nombre que se dice en voz alta.
 
-**El panel** (`painel [--porta N] [--lan]`) inicia un servidor local en :5400 — solo lectura, sin ninguna clave — con dos pestañas: los paquetes de musicavideo y los análisis de [analisevideo](https://github.com/inematds/analisevideo) (paleta, look, ritmo, tags, analise.md). Busca en todo, al instante: la página se genera con cada request, así que nunca queda desactualizada. Por defecto, solo en `127.0.0.1`; `--lan` lo publica en la red local (sin contraseña: quien pueda acceder al puerto verá toda la colección).
+**El panel** (`painel [--porta N] [--lan]`) inicia un servidor local en :5400 — solo lectura, sin ninguna clave — con dos pestañas: los paquetes de musicavideo y los análisis de [analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta, look, ritmo, tags, analise.md). Busca en todo, al instante: la página se genera con cada request, así que nunca queda desactualizada. Por defecto, solo en `127.0.0.1`; `--lan` lo publica en la red local (sin contraseña: quien pueda acceder al puerto verá toda la colección).
 
 **Se mantiene en línea por sí solo.** El panel es la mesa de trabajo: que esté fuera de línea por olvidar ejecutar el comando es un defecto, no un ahorro. Un servicio de systemd del usuario lo mantiene activo desde el arranque.
 
@@ -133,7 +133,7 @@ En la **cuadrícula**, la parte superior de la tarjeta muestra las dos portadas 
 
 **Al abrir la tarjeta**, las versiones aparecen apiladas: portada de la versión, reproductor de la pista y enlace para ver el videoclip de esa versión. Debajo está el desplegable cerrado **«ver los prompts que se enviaron a los proveedores»**: concepto y tagline de la portada, el prompt de estilo que leyó Suno, el prompt de la portada y el negativo, y el desglose plano a plano (sección, cámara, prompt y el `prompt_alt` de cada plano). Es lo que se quiere ver cuando el resultado no coincide con el plan, y antes solo existía dentro de `plano.json`. Después aparecen PACOTE.md y PLANO.md.
 
-**Cada versión tiene SU PROPIA portada**, no la misma imagen con un sello distinto: la versión 1 usa el fondo de la portada aprobada y, desde la 2 en adelante, `inemaimg` (flux2-klein, local, costo cero) genera una imagen propia con el mismo prompt: misma dirección de arte, nueva escena. El título NO cambia: es la misma canción, y usar nombres diferentes haría que la colección y la búsqueda dieran información falsa; lo que distingue ambas es el sello `VERSêO`. Si el servidor local está fuera de línea, no se rompe nada: la versión vuelve a usar el fondo compartido y el comando avisa. Para rehacerlo en una producción existente:
+**Cada versión tiene SU PROPIA portada**, no la misma imagen con un sello distinto: la versión 1 usa el fondo de la portada aprobada y, desde la 2 en adelante, `ARCKHÉimg` (flux2-klein, local, costo cero) genera una imagen propia con el mismo prompt: misma dirección de arte, nueva escena. El título NO cambia: es la misma canción, y usar nombres diferentes haría que la colección y la búsqueda dieran información falsa; lo que distingue ambas es el sello `VERSêO`. Si el servidor local está fuera de línea, no se rompe nada: la versión vuelve a usar el fondo compartido y el comando avisa. Para rehacerlo en una producción existente:
 
 ```bash
 bash $S arte <slug> --versao 2 --nova     # genera una imagen nueva para la versión 2
@@ -142,8 +142,8 @@ bash $S arte <slug> --versao 2            # solo recompone el arte sobre la imag
 
 ### La nube (V2): Hugging Face + `musicavideo-pub`
 
-El panel local (`INEMA MUSICAVIDEO V1.x.x`) solo existe donde está la colección. La vitrina es la otra mitad: los finales van a un dataset público de Hugging Face y el panel público se ejecuta en Vercel, en un repositorio propio ([musicavideo-pub](https://github.com/inematds/musicavideo-pub),
-`INEMA MUSICAVIDEO V2.x.x`). Son dos aplicaciones; activar una no desactiva la otra.
+El panel local (`ARCKHÉ MUSICAVIDEO V1.x.x`) solo existe donde está la colección. La vitrina es la otra mitad: los finales van a un dataset público de Hugging Face y el panel público se ejecuta en Vercel, en un repositorio propio ([musicavideo-pub](https://github.com/linnoff88-dev/musicavideo-pub),
+`ARCKHÉ MUSICAVIDEO V2.x.x`). Son dos aplicaciones; activar una no desactiva la otra.
 
 ```bash
 bash $S nuvem MVD-014            # aprueba la subida (igual que el botón de la tarjeta)
@@ -171,7 +171,7 @@ bash $S publica-hf --manifesto   # solo el manifiesto, sin volver a enviar ning�
 | parte | predeterminado | costo | alternativas |
 |---|---|---|---|
 | música | `kie:suno-v4.5` | ~US$ 0,08 (incluye 2 pistas) | — |
-| portada | `agnes:agnes-image-2.1-flash` | **US$ 0** | `inemaimg:flux2-klein` (servidor local) |
+| portada | `agnes:agnes-image-2.1-flash` | **US$ 0** | `ARCKHÉimg:flux2-klein` (servidor local) |
 | videoclip | `agnes:agnes-video-2.5-flash` | **US$ 0** | `kling:kling-v2_5`, `fal:kling-v3-turbo` |
 
 Los motores predeterminados de portada y videoclip no cuestan nada a propósito: **funcionan en cualquier VPS**, sin necesidad de una cuenta. Cambiarlos requiere un flag: `--motor clipe=kling:kling-v2_5`, porque el motor está en el plan, nunca en el código.
@@ -196,7 +196,7 @@ Si el proveedor no tiene clave, no se produce un error al momento de generar: ya
 
 ---
 
-## En el bot de Telegram (inemaccbot)
+## En el bot de Telegram (ARCKHÉccbot)
 
 Este repositorio se conecta al bot como FLUJO: `/musicavideo <tu descripción>`. Desde 2026-08-21, las cuatro fases se ejecutan **sin agente**: `flow.json` declara el comando de cada una (`plano`, `faz musica`, `faz` portada+videoclip, `pacote`) y quien las ejecuta es el bot. Los detalles de la mecánica están en [SKILL.md](SKILL.md); la ayuda dentro del chat es `/musicavideo help`, que se obtiene de [HELP.md](HELP.md) de este repositorio.
 

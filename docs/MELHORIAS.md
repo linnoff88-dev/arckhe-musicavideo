@@ -57,13 +57,13 @@ além de caminho. Ver `resolver_faixa_pronta()` em `src/planner.py`.
 
 **O que falta, e onde:**
 
-- **(b) anexo** — o buraco NêO é aqui, é no `flow.json`/inemaccbot: a fase
+- **(b) anexo** — o buraco NêO é aqui, é no `flow.json`/ARCKHÉccbot: a fase
   `plano {{input}} --bruto` só passa o TEXTO do chat adiante. Um MP3 anexado no
   Telegram nêo chega ao CLI. Precisa: o bot baixar o anexo, salvar em algum
   lugar estável e injetar `--faixa-pronta <caminho>` no comando. O CLI já aceita
   caminho — nêo muda nada deste lado.
 - **(c) link** — este lado é nosso: `resolver_faixa_pronta()` teria de aceitar
-  URL e baixar. O `inemavox` já tem downloader (dlp) e é a fonte declarada de
+  URL e baixar. O `ARCKHÉvox` já tem downloader (dlp) e é a fonte declarada de
   música/áudio do dono; usar ele em vez de reimplementar. Cuidados: baixar para
   dentro do slug (a faixa tem de viver na produçêo, como no `--faixa-pronta`),
   medir a duraçêo REAL com ffprobe (é ela que ancora a decupagem), e recusar
@@ -175,11 +175,11 @@ no sujeito) — o certo é escolher a faixa mais vazia.
 
 **Hoje:** o clipe acaba no último shot, com fade-out de 2s no áudio.
 
-**Pedido:** um fecho, como fim de filme — no caso, **inema.club**.
+**Pedido:** um fecho, como fim de filme — no caso, **ARCKHÉ AI**.
 
 A decidir: cartela estática ou animada, quanto tempo, se entra antes ou depois
 do fade da música, e se é fixa para todo clipe ou declarada no `flow.json` (o
-inemaccbot já tem o conceito de *clipe de CTA por variante* no promoavatar —
+ARCKHÉccbot já tem o conceito de *clipe de CTA por variante* no promoavatar —
 vale olhar antes de inventar outro).
 
 ### 4. Clipe: durações diferentes, e transiçêo como CONEXêO
@@ -283,8 +283,8 @@ passa a ser uma entidade citável, como o `MVD#N` é para a produçêo.
 - **A numeraçêo estável** (`src/mvd.py`) resolve o "dar um código a ele" com um
   padrêo já testado: número atribuído uma vez, gravado, que nunca muda. Vale
   reler antes de inventar outro esquema de id.
-- **A skill `inemaref-folder`** já monta folder de personagem com
-  `referencia.json` (e o `inemaref-quadrinho` consome esse folder). Antes de
+- **A skill `ARCKHÉref-folder`** já monta folder de personagem com
+  `referencia.json` (e o `ARCKHÉref-quadrinho` consome esse folder). Antes de
   desenhar o formato daqui, olhar o de lá: personagem que existe em dois
   formatos diferentes na mesma casa é o começo de uma divergência.
 - **`arte.py`** já compõe pôster com selo de versêo a partir da imagem gerada —

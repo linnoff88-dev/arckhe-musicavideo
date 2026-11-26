@@ -1,6 +1,6 @@
 // Submete Lip Sync no kling.ai para cada nn: ls2/v<nn>.mp4 + ls2/a<nn>.mp3. Confere o custo esperado antes de clicar.
 // Uso: node kling_lote.mjs <dir> <nn:custo> [<nn:custo> ...]
-import { chromium } from '/home/nmaldaner/projetos/inemaccbot/node_modules/playwright/index.mjs';
+import { chromium } from '/home/nmaldaner/projetos/ARCKHÉccbot/node_modules/playwright/index.mjs';
 import { appendFileSync } from 'node:fs';
 const [, , dir, ...itens] = process.argv;
 const browser = await chromium.connectOverCDP('http://127.0.0.1:9333');

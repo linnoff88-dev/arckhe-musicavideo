@@ -138,7 +138,7 @@ carrega o último; major zera o resto.
 **Correçêo que muda dado**
 
 - **O número exibido é o do bot, mesmo depois de renumerar.** A v1.2.0 fez o
-  acervo adotar o `MVD#N` do `inemaccbot`, e o disco obedeceu: 30 das 31
+  acervo adotar o `MVD#N` do `ARCKHÉccbot`, e o disco obedeceu: 30 das 31
   produções já tinham `MVD#NNN` no `estado.json`. Só que painel e vitrine liam o
   número do `index.jsonl` — que só é reescrito por quem mexe em estado ou por um
   `reindex`. O resultado é que a renumeraçêo ficou invisível: a vitrine seguiu
@@ -203,7 +203,7 @@ carrega o último; major zera o resto.
 
 **Correçêo que muda dado**
 
-- **O número da produçêo passa a ser o do bot.** O `inemaccbot` já numerava os
+- **O número da produçêo passa a ser o do bot.** O `ARCKHÉccbot` já numerava os
   fluxos como `MVD#122` — é o que aparece no Telegram, no `/aprovar MVD#N` e nas
   linhas de FALHAS deste repo. A numeraçêo própria (`MVD-001…031`) criava dois
   "MVD 25" falando de produções diferentes, que é o oposto do que um
@@ -225,7 +225,7 @@ carrega o último; major zera o resto.
   `publica-hf` leva o acervo aprovado para o Hugging Face e escreve o manifesto
   no repo da vitrine, `likes` traz as curtidas de volta, `cron-nuvem.sh` faz
   isso sozinho.
-- **Capa própria por versêo**: da versêo 2 em diante o `inemaimg` gera uma
+- **Capa própria por versêo**: da versêo 2 em diante o `ARCKHÉimg` gera uma
   imagem só dela, com o mesmo prompt — antes as duas capas eram a mesma imagem
   com o selo trocado.
 - **Painel**: as duas capas com os dois players já na grade; no card aberto, as
@@ -239,6 +239,6 @@ carrega o último; major zera o resto.
   expira. Agora espera o `SUCCESS` (com teto de 5 min).
 - Capa de versêo saía com garatuja de texto: o prompt ia cru para o flux, sem o
   `prompt_sem_tipografia` que já existia.
-- Namespace do Hugging Face é `Inematds` (maiúsculo), nêo o login do GitHub.
+- Namespace do Hugging Face é `linnoff88-dev` (maiúsculo), nêo o login do GitHub.
 - URL do painel nasce com `musicavideo/` na frente: a reescrita para o HF
   ignorava esse prefixo e a vitrine mostrava capa quebrada.

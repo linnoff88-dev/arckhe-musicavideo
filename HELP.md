@@ -43,7 +43,7 @@ Os valores que valem quando você nêo diz nada:
 | público | `unico` — o fluxo tem UM só | `alvos` no `flow.json` |
 | portêo | **liga** em `plano`, `musica` e `capa-clipe` | campo `sem-portao` na hora, ou `pausa_apos` no `flow.json` |
 | motor da música | `kie:suno-v4.5` (~US$ 0,08, traz 2 faixas) | `--motor musica=...` |
-| motor da capa | `agnes:agnes-image-2.1-flash` (**US$ 0**) | `--motor capa=inemaimg:flux2-klein` |
+| motor da capa | `agnes:agnes-image-2.1-flash` (**US$ 0**) | `--motor capa=ARCKHÉimg:flux2-klein` |
 | motor do clipe | `agnes:agnes-video-2.5-flash` (**US$ 0**) | `--motor clipe=kling:kling-v2_5` ou `fal:kling-v3-turbo` |
 | ritmo do clipe | **auto** — o planejador decide pelo bpm/gênero e pelas referências medidas | `--ritmo calmo\|padrao\|variado\|dinamico` |
 | pesquisa prévia | **desligada** (opt-in) | `--pesquisa` |
@@ -186,9 +186,9 @@ esgotada nêo para o render — ele troca de conta.
 | ordem | variável | conta |
 |---|---|---|
 | 1 | `AGNES_API_KEY` | principal |
-| 2 | `AGNES_API_KEY_2` | inemaccbottime |
-| 3 | `AGNES_API_KEY_3` | inemaccbot-ftd |
-| 4 | `AGNES_API_KEY_4` | inemaccbot-futuro |
+| 2 | `AGNES_API_KEY_2` | ARCKHÉccbottime |
+| 3 | `AGNES_API_KEY_3` | ARCKHÉccbot-ftd |
+| 4 | `AGNES_API_KEY_4` | ARCKHÉccbot-futuro |
 
 As chaves moram nos `.env` autorizados (`openpcbotv2/.env`, `wifi/.env`) e a
 cascata é por existência: chave ausente é pulada. Só depois de esgotar TODAS é
@@ -428,6 +428,6 @@ Todos os comandos e todas as flags: **docs/REFAZER.md**.
 ## DOCS
 
 Refazer o que já foi feito: docs/REFAZER.md
-Guia de uso: https://inematds.github.io/musicavideo/guia/
+Guia de uso: https://linnoff88-dev.github.io/arckhe-/guia/
 As fases em detalhe: docs/FASES.md · Por dentro: docs/COMO-FUNCIONA.md
 Interface para o bot: SKILL.md

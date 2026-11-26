@@ -14,7 +14,7 @@ Requested improvements that haven’t been made yet: [`docs/MELHORIAS.md`](docs/
 
 | | |
 |---|---|
-| **User guide** (landing page + step-by-step instructions) | https://inematds.github.io/musicavideo/guia/en/ |
+| **User guide** (landing page + step-by-step instructions) | https://linnoff88-dev.github.io/arckhe-/guia/en/ |
 | **The stages, step by step** | [docs/FASES.md](docs/FASES.md) |
 | **Redo: change what’s already been done** (all commands and flags) | [docs/REFAZER.md](docs/REFAZER.md) |
 | **How it works under the hood** | [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md) |
@@ -26,7 +26,7 @@ Requested improvements that haven’t been made yet: [`docs/MELHORIAS.md`](docs/
 
 Asking a generic agent to “make a song about X” gets you some song, cover art that doesn’t fit it, and no video. The three come out disconnected because there was never a shared plan.
 
-Here, **the plan is the product**: a `plano.json` with a fixed schema where the song structure, cover concept, and video shot breakdown are decided **together**, using two measured databases of real material — musical styles (BPM, key, instrumentation, vocals) and visual references from [analisevideo](https://github.com/inematds/analisevideo) (hex palette, camera, cuts per minute). Execution is just the result — and it’s pluggable.
+Here, **the plan is the product**: a `plano.json` with a fixed schema where the song structure, cover concept, and video shot breakdown are decided **together**, using two measured databases of real material — musical styles (BPM, key, instrumentation, vocals) and visual references from [analisevideo](https://github.com/linnoff88-dev/analisevideo) (hex palette, camera, cuts per minute). Execution is just the result — and it’s pluggable.
 
 **Planning is cheap; execution is expensive.** All the quality decisions are made before the first cent is spent.
 
@@ -53,7 +53,7 @@ Here, **the plan is the product**: a `plano.json` with a fixed schema where the 
 ## Installation
 
 ```bash
-git clone https://github.com/inematds/musicavideo.git && cd musicavideo
+git clone https://github.com/linnoff88-dev/musicavideo.git && cd musicavideo
 sudo apt install ffmpeg          # concat, assembly, and contact sheet
 # python3 stdlib only — no pip install
 ```
@@ -112,7 +112,7 @@ bash $S publica-hf              # uploads the approved production to Hugging Fac
 
 **Each production has a number: `MVD-001`, `MVD-002`, …** Assigned once, in creation order, recorded in `estado.json`, and never renumbered — even when the folder is deleted. It’s what appears on the card, what search accepts, and what commands understand in place of the slug (`arte MVD-014 --versao 2`). The slug remains the folder name; MVD is the name you say out loud.
 
-**The dashboard** (`painel [--porta N] [--lan]`) starts a local server on :5400 — read-only, with no keys — with two tabs: musicavideo packages and [analisevideo](https://github.com/inematds/analisevideo) analyses (palette, look, rhythm, tags, analise.md). Searches everything instantly — the page is built on every request, so it never goes stale. By default, it’s only available at `127.0.0.1`; `--lan` makes it available on the local network (no password — anyone who can reach the port can see the entire archive).
+**The dashboard** (`painel [--porta N] [--lan]`) starts a local server on :5400 — read-only, with no keys — with two tabs: musicavideo packages and [analisevideo](https://github.com/linnoff88-dev/analisevideo) analyses (palette, look, rhythm, tags, analise.md). Searches everything instantly — the page is built on every request, so it never goes stale. By default, it’s only available at `127.0.0.1`; `--lan` makes it available on the local network (no password — anyone who can reach the port can see the entire archive).
 
 **It stays up on its own.** The dashboard is the workbench: being down because you forgot to run the command is a defect, not a saving. A user systemd service keeps it running from boot.
 
@@ -133,7 +133,7 @@ In the **grid**, the top of the card shows both covers side by side, each with i
 
 **When you open the card**, the versions are stacked — version cover, track player, link to watch that version’s video — with a collapsed **“see the prompts sent to providers”** section below: cover concept and tagline, the style prompt Suno received, the cover prompt and negative prompt, and the shot-by-shot breakdown (section, camera, prompt, and each shot’s `prompt_alt`). This is what you want to see when the result differs from the plan; before, it was only available inside `plano.json`. PACOTE.md and PLANO.md follow.
 
-**Each version has ITS OWN cover**, not the same image with a different badge: version 1 uses the approved cover background, and version 2 onward uses `inemaimg` (flux2-klein, local, zero cost) to generate its own image with the same prompt — same art direction, new scene. The title does NOT change: it’s the same song, and a different name would mislead the archive and search; the `VERSêO` badge distinguishes the two. If the local server is down, nothing breaks — the version falls back to the shared background and the command displays a message. To redo this for an existing production:
+**Each version has ITS OWN cover**, not the same image with a different badge: version 1 uses the approved cover background, and version 2 onward uses `ARCKHÉimg` (flux2-klein, local, zero cost) to generate its own image with the same prompt — same art direction, new scene. The title does NOT change: it’s the same song, and a different name would mislead the archive and search; the `VERSêO` badge distinguishes the two. If the local server is down, nothing breaks — the version falls back to the shared background and the command displays a message. To redo this for an existing production:
 
 ```bash
 bash $S arte <slug> --versao 2 --nova     # generates a new image for version 2
@@ -142,9 +142,9 @@ bash $S arte <slug> --versao 2            # just recomposes the art over the raw
 
 ### The cloud (V2): Hugging Face + `musicavideo-pub`
 
-The local dashboard (`INEMA MUSICAVIDEO V1.x.x`) exists only where the archive exists. The showcase is the other half: final files go to a public Hugging Face dataset, and the public dashboard runs on Vercel, in its own repo
-([musicavideo-pub](https://github.com/inematds/musicavideo-pub),
-`INEMA MUSICAVIDEO V2.x.x`). These are two apps — starting one doesn’t shut down the other.
+The local dashboard (`ARCKHÉ MUSICAVIDEO V1.x.x`) exists only where the archive exists. The showcase is the other half: final files go to a public Hugging Face dataset, and the public dashboard runs on Vercel, in its own repo
+([musicavideo-pub](https://github.com/linnoff88-dev/musicavideo-pub),
+`ARCKHÉ MUSICAVIDEO V2.x.x`). These are two apps — starting one doesn’t shut down the other.
 
 ```bash
 bash $S nuvem MVD-014            # approves the upload (same as the card button)
@@ -172,7 +172,7 @@ bash $S publica-hf --manifesto   # only the manifest, without re-uploading any f
 | part | default | cost | alternatives |
 |---|---|---|---|
 | music | `kie:suno-v4.5` | ~US$ 0,08 (includes 2 tracks) | — |
-| cover art | `agnes:agnes-image-2.1-flash` | **US$ 0** | `inemaimg:flux2-klein` (local server) |
+| cover art | `agnes:agnes-image-2.1-flash` | **US$ 0** | `ARCKHÉimg:flux2-klein` (local server) |
 | video | `agnes:agnes-video-2.5-flash` | **US$ 0** | `kling:kling-v2_5`, `fal:kling-v3-turbo` |
 
 The cover art and video defaults are intentionally free: **runs on any VPS**, with no account anywhere. Switching is a flag —
@@ -200,7 +200,7 @@ A provider without a key doesn’t throw an error when it’s time to generate: 
 
 ---
 
-## In the Telegram bot (inemaccbot)
+## In the Telegram bot (ARCKHÉccbot)
 
 This repo is plugged into the bot as a FLOW: `/musicavideo <your description>`. Since 2026-08-21, the four stages run **without an agent** — `flow.json` declares the command for each one (`plano`, `faz musica`, `faz` cover + video, `pacote`), and the bot executes them. Mechanics are detailed in [SKILL.md](SKILL.md); in-chat help is `/musicavideo help`, from this repo’s [HELP.md](HELP.md).
 

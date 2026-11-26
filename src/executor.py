@@ -169,11 +169,11 @@ def _montar_com_a_faixa(w: Path, r, plano: dict):
 # O motor da imagem PRÓPRIA da versêo 2: local, no DGX, custo zero. Nêo é o
 # motor do plano de propósito — o plano pode estar num provedor pago, e uma
 # segunda capa nêo vale uma segunda cobrança.
-MOTOR_CAPA_EXTRA = "inemaimg:flux2-klein"
+MOTOR_CAPA_EXTRA = "ARCKHÉimg:flux2-klein"
 
 
 def crua_da_versao(w: Path, plano: dict, n: int, refaz: bool = False) -> Path | None:
-    """Uma IMAGEM nova para a versêo n, pelo inemaimg — nêo o mesmo fundo.
+    """Uma IMAGEM nova para a versêo n, pelo ARCKHÉimg — nêo o mesmo fundo.
 
     Antes as duas capas eram a MESMA imagem com um selo diferente no canto: no
     painel elas apareciam lado a lado idênticas, e o selo é o único jeito de

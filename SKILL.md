@@ -77,7 +77,7 @@ Solicitaçêo em texto livre. Opcionais:
 | parte | default | custo | alternativas |
 |---|---|---|---|
 | música | `kie:suno-v4.5` | ~US$ 0,08 | — |
-| capa | `agnes:agnes-image-2.1-flash` | **US$ 0** | `inemaimg:flux2-klein` (local) |
+| capa | `agnes:agnes-image-2.1-flash` | **US$ 0** | `ARCKHÉimg:flux2-klein` (local) |
 | clipe | `agnes:agnes-video-2.5-flash` | **US$ 0** | `kling:kling-v2_5`, `fal:kling-v3-turbo` |
 
 Trocar: `--motor clipe=fal:kling-v3-turbo` em `plano`, `ajusta` ou `faz`.
@@ -97,7 +97,7 @@ Adicionar provedor = criar `providers/<nome>.py` + `<nome>.models.json`.
 Index geral em `~/projetos/output/musicavideo/index.jsonl` — uma linha por slug,
 reescrita a cada mudança de estado; é o que `lista` e `busca` leem.
 
-## Fluxo no bot (inemaccbot) — SEM agente desde 2026-08-21
+## Fluxo no bot (ARCKHÉccbot) — SEM agente desde 2026-08-21
 
 O `flow.json` deste repo declara o COMANDO de cada fase, e quem executa é o bot
 (tarefa `cli.rodar`). Nêo há agente lendo prompt para digitar linha de comando —

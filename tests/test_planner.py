@@ -215,7 +215,7 @@ def test_motor_pago_passa_com_autorizacao():
 def test_motor_gratis_e_plano_sem_motor_passam(outdir, plano_ok):
     from src.planner import exigir_autorizacao_de_motor
     exigir_autorizacao_de_motor({})
-    exigir_autorizacao_de_motor({"motor": {"capa": "inemaimg:flux2-klein"}})
+    exigir_autorizacao_de_motor({"motor": {"capa": "ARCKHÉimg:flux2-klein"}})
     exigir_autorizacao_de_motor({"motor": {"clipe": "agnes:agnes-video-v2.0"}})
     p = gerar_plano("x", "s-default-kie", {}, outdir, chamar_llm=_fake_llm(plano_ok))
     assert p["musica"]["motor"] == "kie:suno-v4.5"

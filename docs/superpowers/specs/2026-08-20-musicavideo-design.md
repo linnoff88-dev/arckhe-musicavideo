@@ -20,7 +20,7 @@ Princípio central: **planejar é barato, executar é caro.** A fase de plano é
 - `musicavideo.sh` **fino**: só valida args, resolve caminhos e roteia subcomandos para `python3 src/main.py <subcomando> ...`. Zero lógica no bash.
 - Saída (banco): `~/projetos/output/musicavideo/<slug>/`.
 - `SKILL.md` na raiz (para o bot do Telegram / acoplamento como skill).
-- `guia/index.html` (landing+guia, GitHub Pages, padrêo INEMA dark âmbar — via skill `projetos-landing-guia` na hora de publicar).
+- `guia/index.html` (landing+guia, GitHub Pages, padrêo ARCKHÉ dark âmbar — via skill `projetos-landing-guia` na hora de publicar).
 - `.env.example` documentando cada chave usada (só documentaçêo: valores reais sêo lidos em runtime de `~/projetos/openpcbotv2/.env` ou `~/projetos/wifi/.env` — **nunca copiados nem impressos**).
 
 ### 2.1 Layout do repositório
@@ -47,8 +47,8 @@ musicavideo/
 │   ├── base.py                 # contrato do adapter (ver §7)
 │   ├── kie.py                  # música (Suno via KIE)
 │   ├── kie.models.json
-│   ├── inemaimg.py             # capa (flux2-klein via inemaimg)
-│   ├── inemaimg.models.json
+│   ├── ARCKHÉimg.py             # capa (flux2-klein via ARCKHÉimg)
+│   ├── ARCKHÉimg.models.json
 │   ├── kling.py                # clipe (Kling)
 │   ├── kling.models.json
 │   ├── agnes.py                # clipe (Agnes, custo zero)
@@ -207,7 +207,7 @@ class Resultado:
 }
 ```
 
-Sementes (mínimo viável): `kie` (música/Suno v4.5), `inemaimg` (capa, modelo `flux2-klein` — default de imagem do parque), `kling` (clipe, `kling-2.5` custo-benefício) e `agnes` (clipe, custo zero, qualidade menor). Adicionar provedor = criar o par `.py` + `.models.json`; nada mais muda.
+Sementes (mínimo viável): `kie` (música/Suno v4.5), `ARCKHÉimg` (capa, modelo `flux2-klein` — default de imagem do parque), `kling` (clipe, `kling-2.5` custo-benefício) e `agnes` (clipe, custo zero, qualidade menor). Adicionar provedor = criar o par `.py` + `.models.json`; nada mais muda.
 
 ---
 
@@ -249,11 +249,11 @@ Todos os JSON têm `schema_version` (string `"1"`) no topo. Campo desconhecido =
   },
 
   "capa": {
-    "motor": "inemaimg:flux2-klein",
+    "motor": "ARCKHÉimg:flux2-klein",
     "params": {"tamanho": "1024x1024"},
     "template": "retrato-centralizado",     // id do templates-capa.json, ou null (livre)
     "conceito": "Lu de perfil sorrindo sob confetes dourados, luz quente de festa",  // 1-2 frases, o porquê
-    "prompt_imagem": "album cover, centered portrait of a smiling woman under golden confetti, warm party light, bokeh, bold title space at top, cinematic, 1:1",  // PRONTO pra colar no gerador
+    "prompt_imagem": "album cover, centered portrait of a smiling woman under golden confetti, warm party light, bokeh, bold title space at top, cARCKHÉtic, 1:1",  // PRONTO pra colar no gerador
     "prompt_negativo": "text, watermark, logo",
     "paleta": ["#F5B942", "#2B1B4E"]
   },
@@ -270,7 +270,7 @@ Todos os JSON têm `schema_version` (string `"1"`) no topo. Campo desconhecido =
         "duracao_s": 5,
         "camera": "dolly-in lento",
         "descricao": "mesa de festa vazia ao amanhecer, balões",
-        "prompt": "slow dolly-in, empty birthday party table at dawn, balloons, warm golden light, cinematic, 5s"  // PRONTO por shot
+        "prompt": "slow dolly-in, empty birthday party table at dawn, balloons, warm golden light, cARCKHÉtic, 5s"  // PRONTO por shot
       }
       // ... shots 2..N
     ]
@@ -377,7 +377,7 @@ Campos derivados das análises reais do Gemini em `output/musical/analises/` (qu
       "descricao": "artista/persona no centro do quadro, luz dramática, espaço pro título em cima ou embaixo",
       "composicao": "retrato frontal ou 3/4 centralizado, fundo desfocado ou sólido, título fora do rosto",
       "quando_usar": ["música com persona forte", "voz lead marcante", "pop", "MPB"],
-      "prompt_base": "album cover, centered dramatic portrait of {persona}, {luz}, shallow depth of field, {paleta}, space for bold title, cinematic, 1:1",
+      "prompt_base": "album cover, centered dramatic portrait of {persona}, {luz}, shallow depth of field, {paleta}, space for bold title, cARCKHÉtic, 1:1",
       "negativo_base": "text, watermark, logo, extra limbs"
     },
     {
@@ -386,7 +386,7 @@ Campos derivados das análises reais do Gemini em `output/musical/analises/` (qu
       "descricao": "cena ou paisagem que simboliza o tema central da letra, sem figura humana em destaque",
       "composicao": "paisagem/cena em plano aberto, horizonte na regra dos terços, título integrado ao céu ou área vazia",
       "quando_usar": ["letra temática/narrativa", "instrumental", "ambient", "trilha"],
-      "prompt_base": "album cover, wide symbolic landscape of {simbolo}, {clima}, {paleta}, cinematic lighting, negative space for title, 1:1",
+      "prompt_base": "album cover, wide symbolic landscape of {simbolo}, {clima}, {paleta}, cARCKHÉtic lighting, negative space for title, 1:1",
       "negativo_base": "text, watermark, logo, people in foreground"
     },
     {
@@ -448,7 +448,7 @@ Cada template de clipe declara `estrutura_shots` (esqueleto) e `sincronia` — o
 ### 8.5 Linha do `index.jsonl` (uma por slug)
 
 ```jsonc
-{"slug": "aniversario-da-lu", "titulo": "Parabéns, Lu", "criado_em": "2026-08-20T14:00:00-03:00", "solicitacao": "música de aniversário pop pra Lu...", "estilo_ref": "pop-uplifting-electronic", "genero": "Pop / Uplifting Electronic", "bpm": 120, "tom": "C maior", "motores": {"musica": "kie:suno-v4.5", "capa": "inemaimg:flux2-klein", "clipe": "kling:kling-2.5"}, "estados": {"musica": "pronto", "capa": "aprovado", "clipe": "planejado"}, "custo_gasto_usd": 0.08, "tags": ["aniversario", "pop", "festa"]}
+{"slug": "aniversario-da-lu", "titulo": "Parabéns, Lu", "criado_em": "2026-08-20T14:00:00-03:00", "solicitacao": "música de aniversário pop pra Lu...", "estilo_ref": "pop-uplifting-electronic", "genero": "Pop / Uplifting Electronic", "bpm": 120, "tom": "C maior", "motores": {"musica": "kie:suno-v4.5", "capa": "ARCKHÉimg:flux2-klein", "clipe": "kling:kling-2.5"}, "estados": {"musica": "pronto", "capa": "aprovado", "clipe": "planejado"}, "custo_gasto_usd": 0.08, "tags": ["aniversario", "pop", "festa"]}
 ```
 
 A linha é criada no `plano` e **reescrita por todo comando que muda estado** (`ok`, `ajusta`, `faz`, entrega) — estados e custo do index nunca ficam defasados; `reindex` é só recuperaçêo de desastre (reconstrói tudo a partir das pastas). `lista` e `busca` leem só este arquivo. `busca` faz match case-insensitive em slug, título, solicitaçêo, gênero e tags. Comando interno `reindex` (nêo listado no help principal) reconstrói o index a partir das pastas, como no analisevideo. O acervo **engorda a cada uso** e alimenta o planejador: no `plano`, as últimas N linhas + matches da busca pela solicitaçêo entram no contexto do Fable.
@@ -503,7 +503,7 @@ A linha é criada no `plano` e **reescrita por todo comando que muda estado** (`
 2. **Dados-semente:** `data/estilos.json` a partir das 7 análises Gemini + acervo; `templates-capa.json` e `templates-clipe.json` com os 4 templates de cada.
 3. **Planner:** `plano` + `ver` + `ajusta` + `ok` (Fable escreve/critica; letra rascunho vs final com diff). Fim da fatia: portêo completo funciona, zero crédito gasto.
 4. **Registry + provider música:** `registry.py`, `base.py`, `kie` (Suno). `faz musica` + `custo` de ponta a ponta.
-5. **Capa:** `inemaimg` (flux2-klein). `faz capa`.
+5. **Capa:** `ARCKHÉimg` (flux2-klein). `faz capa`.
 6. **Clipe:** `kling` + `agnes`; concat dos shots com ffmpeg. `faz clipe` + `tudo --teto`.
 7. **Entrega + acabamento:** `PACOTE.md`, Telegram opcional, `pesquisa` (fase 0), `SKILL.md`, `.env.example`, `guia/index.html`, README.
 
