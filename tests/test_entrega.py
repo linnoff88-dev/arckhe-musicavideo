@@ -125,7 +125,7 @@ def test_fecho_manda_a_capa_de_novo_com_titulo_e_link(outdir, plano_ok, monkeypa
     campo, nome, legenda = chamadas[-1]
     assert (campo, nome) == ("photo", "capa.png")
     assert legenda.startswith(plano["titulo"])
-    assert legenda.endswith("http://painel/musicavideo/teste-rock/clipe.mp4")
+    assert legenda.endswith("http://painel/arckhe-musicavideo/teste-rock/clipe.mp4")
     assert [c[0] for c in chamadas][-3:] == ["photo", "video", "photo"]
 
 

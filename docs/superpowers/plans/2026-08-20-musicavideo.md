@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** CLI `musicavideo` que transforma uma solicitaçêo em texto livre em MÚSICA + CAPA + CLIPE, em fases com portêo de aprovaçêo por parte (`plano`→`ver`/`ajusta`/`ok`→`faz`→entrega), banco em `~/projetos/output/musicavideo/<slug>/`, provedores plugáveis com custo estimado antes de gastar.
+**Goal:** CLI `musicavideo` que transforma uma solicitaçêo em texto livre em MÚSICA + CAPA + CLIPE, em fases com portêo de aprovaçêo por parte (`plano`→`ver`/`ajusta`/`ok`→`faz`→entrega), banco em `~/projetos/output/arckhe-musicavideo/<slug>/`, provedores plugáveis com custo estimado antes de gastar.
 
 **Architecture:** molde `analisevideo` (`.sh` fino roteando pra `python3 src/main.py`, banco por slug + `index.jsonl`, SKILL.md, guia GitHub Pages) + padrêo de provedores do `bench-studio-br` (adapter `providers/<nome>.py` + `<nome>.models.json` declarativo, registry mesclado, indisponível-com-motivo). `estado.json` é a fonte de verdade (máquina de estados por parte); `plano.json` é o contrato fechado entre planejador (Fable via `claude -p`) e executor (providers).
 
 **Tech Stack:** python3 (stdlib apenas: `urllib`, `json`, `dataclasses`, `pathlib`, `subprocess`, `difflib`) + bash + `pytest` para testes + `ffmpeg`/`ffprobe` para concat/verificaçêo de vídeo. Zero dependências pip em runtime.
 
-**Spec:** `/home/nmaldaner/projetos/musicavideo/docs/superpowers/specs/2026-08-20-musicavideo-design.md`
+**Spec:** `/home/nmaldaner/projetos/arckhe-musicavideo/docs/superpowers/specs/2026-08-20-musicavideo-design.md`
 
 ## Decisões pós-spec (vencem o spec onde conflitarem)
 
@@ -23,7 +23,7 @@
 
 - **python3 + bash, stdlib only.** HTTP via `urllib.request`, nunca `requests`. Único binário externo: `ffmpeg`/`ffprobe`.
 - **Chaves de API lidas em runtime de `~/projetos/openpcbotv2/.env` e `~/projetos/wifi/.env` (nesta ordem), NUNCA impressas, logadas, copiadas pro repo ou pra saída.** Fatos medidos: `AGNES_API_KEY` está em `openpcbotv2/.env`; `KIE_API_KEY` em `wifi/.env`; `FAL_KEY` em `wifi/.env`. Nenhum outro `.env` é autorizado (nêo usar `agnes-nei/.env`).
-- **Saída sempre em `~/projetos/output/musicavideo/<slug>/`** (`OUT_DIR = Path.home()/"projetos/output/musicavideo"`, sobrescritível por env `MUSICAVIDEO_OUT` só para testes).
+- **Saída sempre em `~/projetos/output/arckhe-musicavideo/<slug>/`** (`OUT_DIR = Path.home()/"projetos/output/musicavideo"`, sobrescritível por env `MUSICAVIDEO_OUT` só para testes).
 - **Provedor sem chave/servidor = indisponível COM MOTIVO legível**, nunca exceçêo na hora de gerar; `faz` de parte indisponível marca a parte `erro` e as outras seguem (exit 2).
 - **Nada de UI web, nada de lote, nada de pós-ediçêo de vídeo** além do concat simples via ffmpeg.
 - **Todo JSON tem `schema_version: "1"`; campo desconhecido = erro de validaçêo.**
@@ -35,7 +35,7 @@
 ## File Structure
 
 ```
-musicavideo/
+arckhe-musicavideo/
 ├── musicavideo.sh              # roteador fino bash: valida $1, resolve raiz, exec python3 src/main.py "$@"
 ├── SKILL.md                    # interface pro bot/skill (comandos, exemplos, saída)
 ├── .env.example                # documenta KIE_API_KEY, AGNES_API_KEY, FAL_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (sem valores)
@@ -77,7 +77,7 @@ musicavideo/
 
 ### Task 1: Esqueleto do repo + git + roteador bash + dispatch
 
-**Files:** Create `/home/nmaldaner/projetos/musicavideo/musicavideo.sh`, `/home/nmaldaner/projetos/musicavideo/src/main.py`, `/home/nmaldaner/projetos/musicavideo/tests/conftest.py`, `/home/nmaldaner/projetos/musicavideo/tests/test_main.py`, `/home/nmaldaner/projetos/musicavideo/.gitignore`
+**Files:** Create `/home/nmaldaner/projetos/arckhe-musicavideo/musicavideo.sh`, `/home/nmaldaner/projetos/arckhe-musicavideo/src/main.py`, `/home/nmaldaner/projetos/arckhe-musicavideo/tests/conftest.py`, `/home/nmaldaner/projetos/arckhe-musicavideo/tests/test_main.py`, `/home/nmaldaner/projetos/arckhe-musicavideo/.gitignore`
 **Interfaces:** Produces: `src/main.py` com `main(argv: list[str]) -> int` e dict `COMANDOS`; `conftest.py` com fixture `outdir` (tmp, seta `MUSICAVIDEO_OUT`); convençêo `OUT_DIR` via `MUSICAVIDEO_OUT`.
 
 - [x] **Step 1: git init + autoria local**
@@ -2158,7 +2158,7 @@ musicavideo/
 ### Task 17: Repo remoto + push (conta linnoff88-dev)
 
 **Files:** — (operaçêo git/gh)
-**Interfaces:** Consumes: repo local com todos os commits. Produces: `github.com/linnoff88-dev/musicavideo` com branch main publicada; GitHub Pages da raiz (guia acessível em `https://linnoff88-dev.github.io/arckhe-/guia/`).
+**Interfaces:** Consumes: repo local com todos os commits. Produces: `github.com/linnoff88-dev/arckhe-musicavideo` com branch main publicada; GitHub Pages da raiz (guia acessível em `https://linnoff88-dev.github.io/arckhe-musicavideo/guia/`).
 
 - [x] **Step 1: Conferir autoria:** `git config user.email` deve ser `linnoff88-dev@gmail.com`; `git log --format='%an %ae %cn %ce' | sort -u` só pode mostrar linnoff88-dev.
 - [x] **Step 2: Criar remoto e push:**
@@ -2168,14 +2168,14 @@ musicavideo/
   git push -u origin main
   ```
   (Se o push HTTPS falhar por escopo workflow — nêo é o caso, nêo há `.github/workflows/` — o contorno padrêo é push via SSH; NUNCA `gh auth refresh -s workflow`.)
-- [x] **Step 3: Habilitar Pages (branch main, raiz):** `gh api -X POST repos/linnoff88-dev/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/' || gh api -X PUT repos/linnoff88-dev/musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/'`
-- [x] **Step 4: Verificar:** `git ls-remote origin main` responde; após alguns minutos `curl -sI https://linnoff88-dev.github.io/arckhe-/guia/ | head -1` retorna 200 (se demorar, registrar e seguir — Pages propaga sozinho).
+- [x] **Step 3: Habilitar Pages (branch main, raiz):** `gh api -X POST repos/linnoff88-dev/arckhe-musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/' || gh api -X PUT repos/linnoff88-dev/arckhe-musicavideo/pages -f 'source[branch]=main' -f 'source[path]=/'`
+- [x] **Step 4: Verificar:** `git ls-remote origin main` responde; após alguns minutos `curl -sI https://linnoff88-dev.github.io/arckhe-musicavideo/guia/ | head -1` retorna 200 (se demorar, registrar e seguir — Pages propaga sozinho).
 
 ---
 
 ### Task 18: Teste de ponta a ponta REAL (Agnes grátis + Kie autorizado 1x)
 
-**Files:** — (execuçêo real; saída em `~/projetos/output/musicavideo/<slug>/`)
+**Files:** — (execuçêo real; saída em `~/projetos/output/arckhe-musicavideo/<slug>/`)
 **Interfaces:** Consumes: o CLI completo. **Autorizaçêo: UMA geraçêo no kie (US$ ~0,08); Agnes é US$ 0.** Solicitaçêo combinada: *"uma música de virada, rock feminino, sobre quem constrói em silêncio e agora cobra"*.
 
 - [x] **Step 1: Plano (zero crédito):**
@@ -2194,7 +2194,7 @@ musicavideo/
   ```
 - [x] **Step 3: Verificar critérios (spec §11):**
   ```bash
-  S=~/projetos/output/musicavideo/virada-rock-feminino
+  S=~/projetos/output/arckhe-musicavideo/virada-rock-feminino
   ls -la "$S"/faixa.mp3 "$S"/capa.png "$S"/clipe.mp4 "$S"/PACOTE.md
   ffprobe -v quiet -show_format "$S"/clipe.mp4 | grep duration
   ./musicavideo.sh custo virada-rock-feminino

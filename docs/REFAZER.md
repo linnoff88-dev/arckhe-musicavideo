@@ -52,7 +52,7 @@ Mais `/status <ref>`, `/dados <ref>`, `/refazer <ref>` (só fase falhada) e
 ## 2. No terminal, depois de pronto
 
 ```bash
-S=/home/nmaldaner/projetos/musicavideo/musicavideo.sh
+S=/home/nmaldaner/projetos/arckhe-musicavideo/musicavideo.sh
 SLUG=quero-contar-a-historia-da-africa-por-ou
 ```
 

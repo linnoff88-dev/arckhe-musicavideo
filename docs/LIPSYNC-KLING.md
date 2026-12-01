@@ -2,7 +2,7 @@
 
 Anotações para continuar os testes de deixar a cantora do clipe cantando de verdade.
 A ideia é sincronizar a boca com a voz da música pela assinatura Kling AI do Nei.
-Os primeiros testes foram feitos em 09 e 10/10/2026, na música **Stay** (`~/projetos/output/musicavideo/stay-kling/`).
+Os primeiros testes foram feitos em 09 e 10/10/2026, na música **Stay** (`~/projetos/output/arckhe-musicavideo/stay-kling/`).
 
 ## Por que pelo site
 

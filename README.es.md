@@ -14,7 +14,7 @@ Mejoras solicitadas y aún pendientes: [`docs/MELHORIAS.md`](docs/MELHORIAS.md).
 
 | | |
 |---|---|
-| **Guía de uso** (landing + paso a paso) | https://linnoff88-dev.github.io/arckhe-/guia/es/ |
+| **Guía de uso** (landing + paso a paso) | https://linnoff88-dev.github.io/arckhe-musicavideo/guia/es/ |
 | **Las fases, paso a paso** | [docs/FASES.md](docs/FASES.md) |
 | **Rehacer: cambiar lo que ya se hizo** (todos los comandos y flags) | [docs/REFAZER.md](docs/REFAZER.md) |
 | **Cómo funciona por dentro** | [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md) |
@@ -54,7 +54,7 @@ Aquí **el plan es el producto**: un `plano.json` de esquema cerrado donde la es
 ## Instalación
 
 ```bash
-git clone https://github.com/linnoff88-dev/musicavideo.git && cd musicavideo
+git clone https://github.com/linnoff88-dev/arckhe-musicavideo.git && cd musicavideo
 sudo apt install ffmpeg          # concat, montaje y hoja de contacto
 # solo python3 stdlib — no requiere pip install
 ```
@@ -142,7 +142,7 @@ bash $S arte <slug> --versao 2            # solo recompone el arte sobre la imag
 
 ### La nube (V2): Hugging Face + `musicavideo-pub`
 
-El panel local (`ARCKHÉ MUSICAVIDEO V1.x.x`) solo existe donde está la colección. La vitrina es la otra mitad: los finales van a un dataset público de Hugging Face y el panel público se ejecuta en Vercel, en un repositorio propio ([musicavideo-pub](https://github.com/linnoff88-dev/musicavideo-pub),
+El panel local (`ARCKHÉ MUSICAVIDEO V1.x.x`) solo existe donde está la colección. La vitrina es la otra mitad: los finales van a un dataset público de Hugging Face y el panel público se ejecuta en Vercel, en un repositorio propio ([musicavideo-pub](https://github.com/linnoff88-dev/arckhe-musicavideo-pub),
 `ARCKHÉ MUSICAVIDEO V2.x.x`). Son dos aplicaciones; activar una no desactiva la otra.
 
 ```bash
@@ -205,7 +205,7 @@ Lo que llega al chat en cada etapa de aprobación: el `PLANO.md` para que lo lea
 ## Resultado
 
 ```
-~/projetos/output/musicavideo/
+~/projetos/output/arckhe-musicavideo/
 ├── index.jsonl              # 1 línea por canción — lista/busca leen de aquí
 └── <slug>/
     ├── plano.json           # el contrato

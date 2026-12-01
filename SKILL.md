@@ -5,7 +5,7 @@ description: Solicitaçêo em texto livre vira MÚSICA + CAPA + CLIPE, em fases,
 
 # musicavideo — da solicitaçêo ao pacote (música + capa + clipe)
 
-`bash /home/nmaldaner/projetos/musicavideo/musicavideo.sh <subcomando>`
+`bash /home/nmaldaner/projetos/arckhe-musicavideo/musicavideo.sh <subcomando>`
 
 **Princípio:** planejar é barato, executar é caro. A fase de plano nêo gasta
 nada e é onde a qualidade se decide. Só o `faz` gasta — e sempre mostra o custo
@@ -14,7 +14,7 @@ estimado antes.
 ## Comandos
 
 ```bash
-S=/home/nmaldaner/projetos/musicavideo/musicavideo.sh
+S=/home/nmaldaner/projetos/arckhe-musicavideo/musicavideo.sh
 
 # COM PORTêO (o caminho normal)
 bash $S plano "<solicitaçêo>" [slug] [--estilo X] [--letra arq [--letra-final]] [--pesquisa]
@@ -92,9 +92,9 @@ Adicionar provedor = criar `providers/<nome>.py` + `<nome>.models.json`.
 
 ## Saída
 
-`~/projetos/output/musicavideo/<slug>/`: `plano.json`, `PLANO.md`, `estado.json`,
+`~/projetos/output/arckhe-musicavideo/<slug>/`: `plano.json`, `PLANO.md`, `estado.json`,
 `faixa.mp3`, `capa.png`, `clipe.mp4`, `PACOTE.md`, `raw/` (respostas cruas).
-Index geral em `~/projetos/output/musicavideo/index.jsonl` — uma linha por slug,
+Index geral em `~/projetos/output/arckhe-musicavideo/index.jsonl` — uma linha por slug,
 reescrita a cada mudança de estado; é o que `lista` e `busca` leem.
 
 ## Fluxo no bot (ARCKHÉccbot) — SEM agente desde 2026-08-21

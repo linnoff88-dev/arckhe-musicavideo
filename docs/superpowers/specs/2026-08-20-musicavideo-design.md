@@ -18,7 +18,7 @@ Princípio central: **planejar é barato, executar é caro.** A fase de plano é
 
 - Repositório: `~/projetos/musicavideo`.
 - `musicavideo.sh` **fino**: só valida args, resolve caminhos e roteia subcomandos para `python3 src/main.py <subcomando> ...`. Zero lógica no bash.
-- Saída (banco): `~/projetos/output/musicavideo/<slug>/`.
+- Saída (banco): `~/projetos/output/arckhe-musicavideo/<slug>/`.
 - `SKILL.md` na raiz (para o bot do Telegram / acoplamento como skill).
 - `guia/index.html` (landing+guia, GitHub Pages, padrêo ARCKHÉ dark âmbar — via skill `projetos-landing-guia` na hora de publicar).
 - `.env.example` documentando cada chave usada (só documentaçêo: valores reais sêo lidos em runtime de `~/projetos/openpcbotv2/.env` ou `~/projetos/wifi/.env` — **nunca copiados nem impressos**).
@@ -26,7 +26,7 @@ Princípio central: **planejar é barato, executar é caro.** A fase de plano é
 ### 2.1 Layout do repositório
 
 ```
-musicavideo/
+arckhe-musicavideo/
 ├── musicavideo.sh              # roteador fino (bash)
 ├── SKILL.md                    # interface pro bot/skill
 ├── .env.example                # chaves documentadas (sem valores)
@@ -64,7 +64,7 @@ musicavideo/
 ### 2.2 Layout da pasta de saída de um slug
 
 ```
-~/projetos/output/musicavideo/
+~/projetos/output/arckhe-musicavideo/
 ├── index.jsonl                 # 1 linha por slug (ver §8.5)
 └── <slug>/
     ├── plano.json              # contrato (ver §8.1)

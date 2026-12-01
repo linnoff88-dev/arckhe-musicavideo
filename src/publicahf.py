@@ -167,9 +167,9 @@ def _url_hf(repo: str, slug: str, rel: str) -> str:
 
 
 def _reescreve(valor, slug: str, repo: str):
-    """`musicavideo/slug/capa.png?v=123` -> a URL do HF.
+    """`arckhe-musicavideo/slug/capa.png?v=123` -> a URL do HF.
 
-    O prefixo é `musicavideo/` porque o painel local serve a partir da PASTA DE
+    O prefixo é `arckhe-musicavideo/` porque o painel local serve a partir da PASTA DE
     SAÍDA, um nível acima do acervo — as URLs dele nascem com o nome do acervo
     na frente. Reescrever esperando só o slug deixa passar a URL local intacta,
     e o navegador da vitrine tenta buscar um caminho relativo que nêo existe
@@ -178,8 +178,8 @@ def _reescreve(valor, slug: str, repo: str):
     Recursivo: o dicionário do coletor tem URL em vários níveis (capa, capas,
     faixas, versões, docs).
     """
-    if isinstance(valor, str) and valor.startswith(f"musicavideo/{slug}/"):
-        rel = valor[len(f"musicavideo/{slug}/"):].split("?")[0]
+    if isinstance(valor, str) and valor.startswith(f"arckhe-musicavideo/{slug}/"):
+        rel = valor[len(f"arckhe-musicavideo/{slug}/"):].split("?")[0]
         return _url_hf(repo, slug, rel)
     if isinstance(valor, list):
         return [_reescreve(v, slug, repo) for v in valor]

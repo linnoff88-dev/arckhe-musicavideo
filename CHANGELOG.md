@@ -240,5 +240,5 @@ carrega o último; major zera o resto.
 - Capa de versêo saía com garatuja de texto: o prompt ia cru para o flux, sem o
   `prompt_sem_tipografia` que já existia.
 - Namespace do Hugging Face é `linnoff88-dev` (maiúsculo), nêo o login do GitHub.
-- URL do painel nasce com `musicavideo/` na frente: a reescrita para o HF
+- URL do painel nasce com `arckhe-musicavideo/` na frente: a reescrita para o HF
   ignorava esse prefixo e a vitrine mostrava capa quebrada.

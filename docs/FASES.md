@@ -8,7 +8,7 @@ por dentro, o que fica no disco, o que custa e onde você decide.
 > ele delega para o `src/main.py`. Vale a pena registrar por quê: em 2026-08-21
 > o prompt que um modelo escreveu para a fase do bot mandava rodar o binário
 > inexistente, e a fase falhou duas vezes por isso. Se quiser o atalho de
-> verdade, `alias musicavideo='bash ~/projetos/musicavideo/musicavideo.sh'`.
+> verdade, `alias musicavideo='bash ~/projetos/arckhe-musicavideo/musicavideo.sh'`.
 
 Referência rápida do ciclo inteiro:
 

@@ -41,11 +41,11 @@ def test_producao_antiga_sem_versionado_sobe_o_clipe_mp4(tmp_path):
 
 
 def test_url_local_vira_url_do_hf(tmp_path):
-    """O painel serve da PASTA DE SAÍDA, entêo a URL nasce com `musicavideo/` na
+    """O painel serve da PASTA DE SAÍDA, entêo a URL nasce com `arckhe-musicavideo/` na
     frente. Reescrever esperando só o slug deixava a URL local passar e a
     vitrine mostrava capa quebrada."""
-    dado = {"capa": "musicavideo/p/capa.png?v=1",
-            "faixas": [{"url": "musicavideo/p/faixa-1.mp3?v=2", "nome": "faixa-1.mp3"}],
+    dado = {"capa": "arckhe-musicavideo/p/capa.png?v=1",
+            "faixas": [{"url": "arckhe-musicavideo/p/faixa-1.mp3?v=2", "nome": "faixa-1.mp3"}],
             "titulo": "nêo é URL"}
     saida = publicahf._reescreve(dado, "p", "Conta/repo")
     base = "https://huggingface.co/datasets/Conta/repo/resolve/main/p/"
@@ -78,7 +78,7 @@ def test_manifesto_nao_leva_o_video_da_analise(tmp_path, monkeypatch):
     """`fonte.mp4` é vídeo de terceiros baixado do YouTube: re-hospedar é
     redistribuiçêo. A análise vale pelo texto."""
     monkeypatch.setattr(publicahf.painel, "coletar", lambda raiz: {
-        "musicavideo": [{"slug": "p", "capa": "musicavideo/p/capa.png?v=1", "doc": "x"}],
+        "musicavideo": [{"slug": "p", "capa": "arckhe-musicavideo/p/capa.png?v=1", "doc": "x"}],
         "analisevideo": [{"slug": "a", "video": "analisevideo/a/fonte.mp4",
                           "doc": "texto da análise", "url": "https://youtu.be/abc123"}]})
     man = publicahf.manifesto(tmp_path, "Conta/repo", ["p"])
@@ -369,10 +369,10 @@ def test_manifesto_so_mostra_a_faixa_publicada(tmp_path, monkeypatch):
     nuvem.marcar_publicado(w, faixa="1")
     monkeypatch.setattr(publicahf.painel, "coletar", lambda raiz: {
         "musicavideo": [{"slug": "p", "titulo": "P",
-                         "faixas": [{"n": "1", "url": "musicavideo/p/faixa-1.mp3"},
-                                    {"n": "2", "url": "musicavideo/p/faixa-2.mp3"}],
-                         "versoes": [{"n": "1", "clipe": "musicavideo/p/clipe-1.mp4"},
-                                     {"n": "2", "clipe": "musicavideo/p/clipe-2.mp4"}]}],
+                         "faixas": [{"n": "1", "url": "arckhe-musicavideo/p/faixa-1.mp3"},
+                                    {"n": "2", "url": "arckhe-musicavideo/p/faixa-2.mp3"}],
+                         "versoes": [{"n": "1", "clipe": "arckhe-musicavideo/p/clipe-1.mp4"},
+                                     {"n": "2", "clipe": "arckhe-musicavideo/p/clipe-2.mp4"}]}],
         "analisevideo": []})
     man = publicahf.manifesto(tmp_path, "Conta/repo", ["p"])
     item = man["musicavideo"][0]

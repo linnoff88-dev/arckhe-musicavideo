@@ -14,7 +14,7 @@ Requested improvements that haven’t been made yet: [`docs/MELHORIAS.md`](docs/
 
 | | |
 |---|---|
-| **User guide** (landing page + step-by-step instructions) | https://linnoff88-dev.github.io/arckhe-/guia/en/ |
+| **User guide** (landing page + step-by-step instructions) | https://linnoff88-dev.github.io/arckhe-musicavideo/guia/en/ |
 | **The stages, step by step** | [docs/FASES.md](docs/FASES.md) |
 | **Redo: change what’s already been done** (all commands and flags) | [docs/REFAZER.md](docs/REFAZER.md) |
 | **How it works under the hood** | [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md) |
@@ -53,7 +53,7 @@ Here, **the plan is the product**: a `plano.json` with a fixed schema where the 
 ## Installation
 
 ```bash
-git clone https://github.com/linnoff88-dev/musicavideo.git && cd musicavideo
+git clone https://github.com/linnoff88-dev/arckhe-musicavideo.git && cd musicavideo
 sudo apt install ffmpeg          # concat, assembly, and contact sheet
 # python3 stdlib only — no pip install
 ```
@@ -143,7 +143,7 @@ bash $S arte <slug> --versao 2            # just recomposes the art over the raw
 ### The cloud (V2): Hugging Face + `musicavideo-pub`
 
 The local dashboard (`ARCKHÉ MUSICAVIDEO V1.x.x`) exists only where the archive exists. The showcase is the other half: final files go to a public Hugging Face dataset, and the public dashboard runs on Vercel, in its own repo
-([musicavideo-pub](https://github.com/linnoff88-dev/musicavideo-pub),
+([musicavideo-pub](https://github.com/linnoff88-dev/arckhe-musicavideo-pub),
 `ARCKHÉ MUSICAVIDEO V2.x.x`). These are two apps — starting one doesn’t shut down the other.
 
 ```bash
@@ -209,7 +209,7 @@ At each approval gate, the chat receives the `PLANO.md` for you to read and appr
 ## Output
 
 ```
-~/projetos/output/musicavideo/
+~/projetos/output/arckhe-musicavideo/
 ├── index.jsonl              # 1 line per song — list/search read from here
 └── <slug>/
     ├── plano.json           # the contract

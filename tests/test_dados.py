@@ -120,7 +120,7 @@ def test_url_de_artefato_leva_a_data_para_furar_cache(tmp_path):
     (base / "index.jsonl").write_text(
         '{"slug": "cancao", "titulo": "C", "criado_em": "2026-08-23"}\n', encoding="utf-8")
     capa = coletar(tmp_path)["musicavideo"][0]["capa"]
-    assert capa.startswith("musicavideo/cancao/capa.png?v=")
+    assert capa.startswith("arckhe-musicavideo/cancao/capa.png?v=")
     assert capa.split("=")[-1].isdigit()
 
 
@@ -222,10 +222,10 @@ def test_card_recebe_a_miniatura_da_capa(tmp_path, monkeypatch):
         Image.new("RGB", (1024, 1024), (30, 30, 30)).save(w / nome)
     garantir_miniaturas(w)
     x = coletar(tmp_path)["musicavideo"][0]
-    assert x["thumb"].startswith("musicavideo/p/capa-thumb.jpg")
+    assert x["thumb"].startswith("arckhe-musicavideo/p/capa-thumb.jpg")
     assert {f["n"]: f["thumb"].split("?")[0] for f in x["faixas"]} == {
-        "1": "musicavideo/p/capa-v1-thumb.jpg",
-        "2": "musicavideo/p/capa-v2-thumb.jpg"}
+        "1": "arckhe-musicavideo/p/capa-v1-thumb.jpg",
+        "2": "arckhe-musicavideo/p/capa-v2-thumb.jpg"}
 
 
 def test_derivado_herda_o_mvd_de_quem_o_gerou(tmp_path, monkeypatch):

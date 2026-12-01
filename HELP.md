@@ -49,7 +49,7 @@ Os valores que valem quando você nêo diz nada:
 | pesquisa prévia | **desligada** (opt-in) | `--pesquisa` |
 | letra | o planejador escreve | `--letra <arq>`, e `--letra-final` para ela virar lei |
 | idioma da letra | **pt-BR** | `--idioma en-US` |
-| pasta de saída | `~/projetos/output/musicavideo/<slug>/` | `MUSICAVIDEO_OUT` |
+| pasta de saída | `~/projetos/output/arckhe-musicavideo/<slug>/` | `MUSICAVIDEO_OUT` |
 | slug | derivado da solicitaçêo, com `-2`, `-3` se repetir | 2º argumento do `plano` |
 
 O plano é sempre de graça: quem gasta é só a fase `musica`, e o custo estimado
@@ -144,7 +144,7 @@ janela por cima); clicar em qualquer outro ponto do card abre como antes. Nas
 análises há também **"assistir no canal ↗"**, que leva ao vídeo original.
 
 Cada card tem **"mandar para a lixeira"**: nêo apaga, MOVE para
-`output/musicavideo/.lixo/`. Engano tem volta, e esvaziar a lixeira é decisêo
+`output/arckhe-musicavideo/.lixo/`. Engano tem volta, e esvaziar a lixeira é decisêo
 de terminal (`rm -rf`), nunca de clique — ainda mais com `--lan`, onde a página
 está aberta pra rede.
 
@@ -334,7 +334,7 @@ O que chega no chat quando cada portêo abre:
 
 O clipe vai por link e nêo anexado porque mp4 de música passa dos 50 MB que o
 Telegram aceita como documento. Tudo também fica em
-`~/projetos/output/musicavideo/<slug>/`.
+`~/projetos/output/arckhe-musicavideo/<slug>/`.
 
 O Suno entrega DUAS faixas. A que vale é a `faixa-1.mp3`, e o clipe é montado
 com as duas (`clipe-1.mp4`, `clipe-2.mp4`) — trocar depois é `aprova <slug>
@@ -428,6 +428,6 @@ Todos os comandos e todas as flags: **docs/REFAZER.md**.
 ## DOCS
 
 Refazer o que já foi feito: docs/REFAZER.md
-Guia de uso: https://linnoff88-dev.github.io/arckhe-/guia/
+Guia de uso: https://linnoff88-dev.github.io/arckhe-musicavideo/guia/
 As fases em detalhe: docs/FASES.md · Por dentro: docs/COMO-FUNCIONA.md
 Interface para o bot: SKILL.md

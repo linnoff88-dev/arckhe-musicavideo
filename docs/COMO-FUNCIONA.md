@@ -111,7 +111,7 @@ Duas regras que valem sempre:
 
 ## 3. A busca e o acervo
 
-Tudo vive em `~/projetos/output/musicavideo/index.jsonl` — **uma linha por
+Tudo vive em `~/projetos/output/arckhe-musicavideo/index.jsonl` — **uma linha por
 música**, reescrita a cada mudança de estado (nunca fica defasada).
 
 ```bash

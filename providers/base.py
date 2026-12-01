@@ -95,7 +95,7 @@ def http_json(url: str, metodo: str = "GET", corpo: dict | None = None,
     raise ProviderError(f"esgotou tentativas em {url}")
 
 
-UA = "Mozilla/5.0 (X11; Linux x86_64) musicavideo/1.0"
+UA = "Mozilla/5.0 (X11; Linux x86_64) arckhe-musicavideo/1.0"
 
 
 def baixar(url: str, destino: Path, timeout: int = 300, tentativas: int = 3) -> Path:

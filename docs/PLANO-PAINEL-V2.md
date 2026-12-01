@@ -195,7 +195,7 @@ Publicar é um comando só, rodado quando você sabe que mudou algo.
 - **O que se importa na Vercel:** o **repositório `linnoff88-dev/musicavideo-pub`**,
   com o app na **raiz** — ou seja, *Root Directory* = `./`, o default. Por isso o
   app tem repo próprio e nêo uma subpasta deste: a Vercel importa um repo, e um
-  app no fundo de `~/projetos/musicavideo/algum/lugar` obrigaria a apontar a
+  app no fundo de `~/projetos/arckhe-musicavideo/algum/lugar` obrigaria a apontar a
   raiz na mêo e arrastaria os 15 GB do acervo para dentro do build. O `output/`
   nunca entra no repo do app — ele lê o HF por HTTPS. Feita a importaçêo uma
   vez, publicar é `git push` e nada mais.
