@@ -206,7 +206,7 @@ arckhe-musicavideo/
           "params": {"tamanho": "1024x1024"},
           "template": "retrato-centralizado",
           "conceito": "Mulher de perfil em contraluz âmbar, punho fechado",
-          "prompt_imagem": "album cover, three-quarter portrait of a determined woman in amber backlight, closed fist, cARCKHÉtic, space for bold title, 1:1",
+          "prompt_imagem": "album cover, three-quarter portrait of a determined woman in amber backlight, closed fist, cinematic, space for bold title, 1:1",
           "prompt_negativo": "text, watermark, logo, front-facing symmetric pose",
           "paleta": ["#E8A13C", "#1A1A2E"]
         },
@@ -218,10 +218,10 @@ arckhe-musicavideo/
           "decupagem": [
             {"n": 1, "secao": "intro", "duracao_s": 5, "camera": "dolly-in lento",
              "descricao": "oficina escura ao amanhecer, ferramentas na bancada",
-             "prompt": "slow dolly-in, dark workshop at dawn, tools on a bench, warm amber light, cARCKHÉtic, 5s"},
+             "prompt": "slow dolly-in, dark workshop at dawn, tools on a bench, warm amber light, cinematic, 5s"},
             {"n": 2, "secao": "refrêo", "duracao_s": 5, "camera": "orbit",
              "descricao": "mulher ergue a cabeça sob luz forte",
-             "prompt": "slow orbit around a woman raising her head under strong stage light, amber and teal, cARCKHÉtic, 5s"}
+             "prompt": "slow orbit around a woman raising her head under strong stage light, amber and teal, cinematic, 5s"}
           ]
         }
       }

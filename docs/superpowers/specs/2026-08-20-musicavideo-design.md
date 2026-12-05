@@ -253,7 +253,7 @@ Todos os JSON têm `schema_version` (string `"1"`) no topo. Campo desconhecido =
     "params": {"tamanho": "1024x1024"},
     "template": "retrato-centralizado",     // id do templates-capa.json, ou null (livre)
     "conceito": "Lu de perfil sorrindo sob confetes dourados, luz quente de festa",  // 1-2 frases, o porquê
-    "prompt_imagem": "album cover, centered portrait of a smiling woman under golden confetti, warm party light, bokeh, bold title space at top, cARCKHÉtic, 1:1",  // PRONTO pra colar no gerador
+    "prompt_imagem": "album cover, centered portrait of a smiling woman under golden confetti, warm party light, bokeh, bold title space at top, cinematic, 1:1",  // PRONTO pra colar no gerador
     "prompt_negativo": "text, watermark, logo",
     "paleta": ["#F5B942", "#2B1B4E"]
   },
@@ -270,7 +270,7 @@ Todos os JSON têm `schema_version` (string `"1"`) no topo. Campo desconhecido =
         "duracao_s": 5,
         "camera": "dolly-in lento",
         "descricao": "mesa de festa vazia ao amanhecer, balões",
-        "prompt": "slow dolly-in, empty birthday party table at dawn, balloons, warm golden light, cARCKHÉtic, 5s"  // PRONTO por shot
+        "prompt": "slow dolly-in, empty birthday party table at dawn, balloons, warm golden light, cinematic, 5s"  // PRONTO por shot
       }
       // ... shots 2..N
     ]
@@ -377,7 +377,7 @@ Campos derivados das análises reais do Gemini em `output/musical/analises/` (qu
       "descricao": "artista/persona no centro do quadro, luz dramática, espaço pro título em cima ou embaixo",
       "composicao": "retrato frontal ou 3/4 centralizado, fundo desfocado ou sólido, título fora do rosto",
       "quando_usar": ["música com persona forte", "voz lead marcante", "pop", "MPB"],
-      "prompt_base": "album cover, centered dramatic portrait of {persona}, {luz}, shallow depth of field, {paleta}, space for bold title, cARCKHÉtic, 1:1",
+      "prompt_base": "album cover, centered dramatic portrait of {persona}, {luz}, shallow depth of field, {paleta}, space for bold title, cinematic, 1:1",
       "negativo_base": "text, watermark, logo, extra limbs"
     },
     {
@@ -386,7 +386,7 @@ Campos derivados das análises reais do Gemini em `output/musical/analises/` (qu
       "descricao": "cena ou paisagem que simboliza o tema central da letra, sem figura humana em destaque",
       "composicao": "paisagem/cena em plano aberto, horizonte na regra dos terços, título integrado ao céu ou área vazia",
       "quando_usar": ["letra temática/narrativa", "instrumental", "ambient", "trilha"],
-      "prompt_base": "album cover, wide symbolic landscape of {simbolo}, {clima}, {paleta}, cARCKHÉtic lighting, negative space for title, 1:1",
+      "prompt_base": "album cover, wide symbolic landscape of {simbolo}, {clima}, {paleta}, cinematic lighting, negative space for title, 1:1",
       "negativo_base": "text, watermark, logo, people in foreground"
     },
     {

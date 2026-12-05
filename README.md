@@ -36,7 +36,7 @@ Aqui **o plano é o produto**: um `plano.json` de esquema fechado onde a estrutu
 da música, o conceito da capa e a decupagem do clipe são decididos **juntos**,
 olhando dois bancos medidos de material real — estilos musicais (BPM, tom,
 instrumentação, voz) e referências visuais vindas do
-[analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta em hex, câmera,
+[analisevideo](https://github.com/linnoff88-dev/arckhe-analisevideo) (paleta em hex, câmera,
 cortes por minuto). A execução é só a consequência — e é plugável.
 
 **Planejar é barato, executar é caro.** Toda a qualidade se decide antes do
@@ -84,7 +84,7 @@ sudo apt install ffmpeg          # concat, montagem e folha de contato
 ```
 
 Chaves lidas em runtime de `~/projetos/openpcbotv2/.env` ou `~/projetos/wifi/.env`
-(veja [.env.example](.env.example)). Nada é copiado para o repositório.
+(veja [https://linnoff88-dev.github.io/arckhe-musicavideo/](https://linnoff88-dev.github.io/arckhe-musicavideo/)). Nada é copiado para o repositório.
 
 ---
 
@@ -143,7 +143,7 @@ sendo o nome da pasta; o MVD é o nome que se diz em voz alta.
 
 **O painel** (`painel [--porta N] [--lan]`) sobe um servidor local em :5400 — só leitura,
 sem chave nenhuma — com duas abas: os pacotes do musicavideo e as análises do
-[analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta, look, ritmo,
+[analisevideo](https://github.com/linnoff88-dev/arckhe-analisevideo) (paleta, look, ritmo,
 tags, analise.md). Busca em tudo, na hora — a página é montada a cada request,
 então nunca fica velha. Por padrão só em `127.0.0.1`; `--lan` publica na rede local (sem senha — quem
 alcançar a porta vê o acervo inteiro).

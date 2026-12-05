@@ -26,7 +26,7 @@ Requested improvements that haven’t been made yet: [`docs/MELHORIAS.md`](docs/
 
 Asking a generic agent to “make a song about X” gets you some song, cover art that doesn’t fit it, and no video. The three come out disconnected because there was never a shared plan.
 
-Here, **the plan is the product**: a `plano.json` with a fixed schema where the song structure, cover concept, and video shot breakdown are decided **together**, using two measured databases of real material — musical styles (BPM, key, instrumentation, vocals) and visual references from [analisevideo](https://github.com/linnoff88-dev/analisevideo) (hex palette, camera, cuts per minute). Execution is just the result — and it’s pluggable.
+Here, **the plan is the product**: a `plano.json` with a fixed schema where the song structure, cover concept, and video shot breakdown are decided **together**, using two measured databases of real material — musical styles (BPM, key, instrumentation, vocals) and visual references from [analisevideo](https://github.com/linnoff88-dev/arckhe-analisevideo) (hex palette, camera, cuts per minute). Execution is just the result — and it’s pluggable.
 
 **Planning is cheap; execution is expensive.** All the quality decisions are made before the first cent is spent.
 
@@ -59,7 +59,7 @@ sudo apt install ffmpeg          # concat, assembly, and contact sheet
 ```
 
 Keys are read at runtime from `~/projetos/openpcbotv2/.env` or `~/projetos/wifi/.env`
-(see [.env.example](.env.example)). Nothing is copied into the repository.
+(see [https://linnoff88-dev.github.io/arckhe-musicavideo/](https://linnoff88-dev.github.io/arckhe-musicavideo/)). Nothing is copied into the repository.
 
 ---
 
@@ -112,7 +112,7 @@ bash $S publica-hf              # uploads the approved production to Hugging Fac
 
 **Each production has a number: `MVD-001`, `MVD-002`, …** Assigned once, in creation order, recorded in `estado.json`, and never renumbered — even when the folder is deleted. It’s what appears on the card, what search accepts, and what commands understand in place of the slug (`arte MVD-014 --versao 2`). The slug remains the folder name; MVD is the name you say out loud.
 
-**The dashboard** (`painel [--porta N] [--lan]`) starts a local server on :5400 — read-only, with no keys — with two tabs: musicavideo packages and [analisevideo](https://github.com/linnoff88-dev/analisevideo) analyses (palette, look, rhythm, tags, analise.md). Searches everything instantly — the page is built on every request, so it never goes stale. By default, it’s only available at `127.0.0.1`; `--lan` makes it available on the local network (no password — anyone who can reach the port can see the entire archive).
+**The dashboard** (`painel [--porta N] [--lan]`) starts a local server on :5400 — read-only, with no keys — with two tabs: musicavideo packages and [analisevideo](https://github.com/linnoff88-dev/arckhe-analisevideo) analyses (palette, look, rhythm, tags, analise.md). Searches everything instantly — the page is built on every request, so it never goes stale. By default, it’s only available at `127.0.0.1`; `--lan` makes it available on the local network (no password — anyone who can reach the port can see the entire archive).
 
 **It stays up on its own.** The dashboard is the workbench: being down because you forgot to run the command is a defect, not a saving. A user systemd service keeps it running from boot.
 

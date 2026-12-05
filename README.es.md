@@ -26,7 +26,7 @@ Mejoras solicitadas y aún pendientes: [`docs/MELHORIAS.md`](docs/MELHORIAS.md).
 
 Pedirle a un agente genérico «haz una canción sobre X» da como resultado cualquier tema, una portada que no conecta con él y ningún videoclip. Los tres quedan desconectados porque nunca hubo un plan común.
 
-Aquí **el plan es el producto**: un `plano.json` de esquema cerrado donde la estructura de la música, el concepto de la portada y el desglose del videoclip se deciden **juntos**, consultando dos bancos de material real medido: estilos musicales (BPM, tono, instrumentación, voz) y referencias visuales provenientes de [analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta en hex, cámara, cortes por minuto). La ejecución es solo la consecuencia, y se puede conectar con distintos motores.
+Aquí **el plan es el producto**: un `plano.json` de esquema cerrado donde la estructura de la música, el concepto de la portada y el desglose del videoclip se deciden **juntos**, consultando dos bancos de material real medido: estilos musicales (BPM, tono, instrumentación, voz) y referencias visuales provenientes de [analisevideo](https://github.com/linnoff88-dev/arckhe-analisevideo) (paleta en hex, cámara, cortes por minuto). La ejecución es solo la consecuencia, y se puede conectar con distintos motores.
 
 **Planificar es barato; ejecutar es caro.** Toda la calidad se decide antes del primer centavo.
 
@@ -60,7 +60,7 @@ sudo apt install ffmpeg          # concat, montaje y hoja de contacto
 ```
 
 Las claves se leen en runtime desde `~/projetos/openpcbotv2/.env` o `~/projetos/wifi/.env`
-(consulta [.env.example](.env.example)). No se copia nada al repositorio.
+(consulta [https://linnoff88-dev.github.io/arckhe-musicavideo/](https://linnoff88-dev.github.io/arckhe-musicavideo/)). No se copia nada al repositorio.
 
 ---
 
@@ -113,7 +113,7 @@ bash $S publica-hf              # sube la aprobada a Hugging Face
 
 **Cada producción tiene un número: `MVD-001`, `MVD-002`, …** Se asigna una sola vez, en orden de creación, se guarda en `estado.json` y nunca se vuelve a numerar, ni siquiera cuando se borra la carpeta. Es lo que aparece en la tarjeta, lo que acepta la búsqueda y lo que entienden los comandos en lugar del slug (`arte MVD-014 --versao 2`). El slug sigue siendo el nombre de la carpeta; MVD es el nombre que se dice en voz alta.
 
-**El panel** (`painel [--porta N] [--lan]`) inicia un servidor local en :5400 — solo lectura, sin ninguna clave — con dos pestañas: los paquetes de musicavideo y los análisis de [analisevideo](https://github.com/linnoff88-dev/analisevideo) (paleta, look, ritmo, tags, analise.md). Busca en todo, al instante: la página se genera con cada request, así que nunca queda desactualizada. Por defecto, solo en `127.0.0.1`; `--lan` lo publica en la red local (sin contraseña: quien pueda acceder al puerto verá toda la colección).
+**El panel** (`painel [--porta N] [--lan]`) inicia un servidor local en :5400 — solo lectura, sin ninguna clave — con dos pestañas: los paquetes de musicavideo y los análisis de [analisevideo](https://github.com/linnoff88-dev/arckhe-analisevideo) (paleta, look, ritmo, tags, analise.md). Busca en todo, al instante: la página se genera con cada request, así que nunca queda desactualizada. Por defecto, solo en `127.0.0.1`; `--lan` lo publica en la red local (sin contraseña: quien pueda acceder al puerto verá toda la colección).
 
 **Se mantiene en línea por sí solo.** El panel es la mesa de trabajo: que esté fuera de línea por olvidar ejecutar el comando es un defecto, no un ahorro. Un servicio de systemd del usuario lo mantiene activo desde el arranque.
 

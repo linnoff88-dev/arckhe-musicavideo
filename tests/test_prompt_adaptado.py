@@ -8,7 +8,7 @@ from providers.base import (adaptar_prompt, regras_de_prompt, parece_portugues,
 RAIZ = Path(__file__).resolve().parents[1]
 AGNES = json.loads((RAIZ / "providers/agnes.models.json").read_text())
 ORIGINAL = ("Static wide shot at night on a vast dark African plain, a small campfire "
-            "in the lower third, ember sparks drifting upward, cARCKHÉtic 24fps, no text")
+            "in the lower third, ember sparks drifting upward, cinematic 24fps, no text")
 
 
 def test_sem_regras_o_texto_passa_intacto():
@@ -29,7 +29,7 @@ def test_25_tira_o_fps_que_e_heranca_do_v20():
     """`frame_rate` nao existe na 2.5 — pedir fps no texto e' lixo do v2.0."""
     regras = regras_de_prompt(AGNES, "agnes-video-2.5-flash")
     saida = adaptar_prompt(regras, ORIGINAL)
-    assert "24fps" not in saida and "cARCKHÉtic" not in saida
+    assert "24fps" not in saida and "cinematic" not in saida
     assert saida.endswith("drifting upward, no text")   # sem virgula orfa
     assert "ember sparks" in saida                       # nao comeu o resto
 

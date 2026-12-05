@@ -25,7 +25,7 @@ ADAPTAÇêO DO TEXTO (nêo só dos números): cada modelo declara no
 `agnes.models.json` um bloco `prompt` — `remover`, `acrescentar`, `idioma` —
 aplicado em `_um_shot`, o único ponto por onde a cascata inteira passa. O v2.0
 é IDENTIDADE de propósito (o acervo foi escrito para ele); a 2.5 remove
-`cARCKHÉtic 24fps`, que é referência a um campo (`frame_rate`) que ela recusa.
+`cinematic 24fps`, que é referência a um campo (`frame_rate`) que ela recusa.
 Sem bloco, o texto passa intacto. O `acrescentar` da 2.5 está VAZIO: tirar
 referência a parâmetro morto é traduçêo, acrescentar guarda criativa seria
 engenharia de prompt sem mediçêo.

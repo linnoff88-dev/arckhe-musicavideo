@@ -137,13 +137,13 @@ def gravar_raw(workdir: Path, nome: str, payload: dict) -> None:
 # exceçêo: saía do planejador e ia byte por byte para qualquer API.
 #
 # Só que ele nunca foi neutro. Sai em inglês porque a Agnes recusa português
-# com 400; termina em "cARCKHÉtic 24fps" porque o v2.0 tem `frame_rate` (o 2.5
+# com 400; termina em "cinematic 24fps" porque o v2.0 tem `frame_rate` (o 2.5
 # recusa esse campo); e carrega defesas contra defeitos medidos NO v2.0. Trocar
 # de motor mantinha a redaçêo escrita para o motor antigo.
 #
 # Aqui cada modelo declara, no seu `.models.json`, o que fazer com o texto:
 #
-#   "prompt": {"remover": ["cARCKHÉtic 24fps"], "acrescentar": [], "idioma": "en"}
+#   "prompt": {"remover": ["cinematic 24fps"], "acrescentar": [], "idioma": "en"}
 #
 # Sem bloco `prompt` o texto passa intacto — que é o comportamento de sempre,
 # e é de propósito o default.
