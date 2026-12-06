@@ -1,4 +1,4 @@
-[![arckhe-musicavideo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-musicavideo/)
+[![arckhe-musicavideo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-musicavideo/guia/)
 
 # 🎬 musicavideo
 
@@ -84,7 +84,7 @@ sudo apt install ffmpeg          # concat, montagem e folha de contato
 ```
 
 Chaves lidas em runtime de `~/projetos/openpcbotv2/.env` ou `~/projetos/wifi/.env`
-(veja [https://linnoff88-dev.github.io/arckhe-musicavideo/](https://linnoff88-dev.github.io/arckhe-musicavideo/)). Nada é copiado para o repositório.
+(veja [https://linnoff88-dev.github.io/arckhe-musicavideo/guia/](https://linnoff88-dev.github.io/arckhe-musicavideo/guia/)). Nada é copiado para o repositório.
 
 ---
 

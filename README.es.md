@@ -60,7 +60,7 @@ sudo apt install ffmpeg          # concat, montaje y hoja de contacto
 ```
 
 Las claves se leen en runtime desde `~/projetos/openpcbotv2/.env` o `~/projetos/wifi/.env`
-(consulta [https://linnoff88-dev.github.io/arckhe-musicavideo/](https://linnoff88-dev.github.io/arckhe-musicavideo/)). No se copia nada al repositorio.
+(consulta [https://linnoff88-dev.github.io/arckhe-musicavideo/guia/](https://linnoff88-dev.github.io/arckhe-musicavideo/guia/)). No se copia nada al repositorio.
 
 ---
 

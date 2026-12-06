@@ -59,7 +59,7 @@ sudo apt install ffmpeg          # concat, assembly, and contact sheet
 ```
 
 Keys are read at runtime from `~/projetos/openpcbotv2/.env` or `~/projetos/wifi/.env`
-(see [https://linnoff88-dev.github.io/arckhe-musicavideo/](https://linnoff88-dev.github.io/arckhe-musicavideo/)). Nothing is copied into the repository.
+(see [https://linnoff88-dev.github.io/arckhe-musicavideo/guia/](https://linnoff88-dev.github.io/arckhe-musicavideo/guia/)). Nothing is copied into the repository.
 
 ---
 
